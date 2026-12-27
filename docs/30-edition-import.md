@@ -1,0 +1,64 @@
+# 30 | Let the weekly email bring its own website draft
+
+December 27, 2026 · Proposed companion JSON agreement and rehearsal · No executable code or live import
+
+[Local action experience](29-local-action.md) · [Source checks](26-meeting-sources.md) · [Weekly edition](28-weekly-edition.md)
+
+## Change the starting point
+
+The weekly email is already prepared with an LLM. Start by retaining that workflow. Ask for two outputs from one reviewed set of agenda notes, the familiar five-section EveryAction email and a companion JSON file containing structured public meeting material. This changes the first pilot proposed in 28. Staff can rehearse importing an existing week's work before building a WordPress writing environment or a full calendar collector.
+
+Avoid asking a second model to reconstruct records by reading formatted email. Have the writer assemble the decisions once, then render the email and file from that same set. Let an editor amend the source material and regenerate both before approval. Later, WordPress could provide a starter file of official meeting identifiers, open issues and known sources for the next week's drafting session. Keep a manual upload path even if the process becomes largely automated.
+
+## What to ask the weekly writer for
+
+Suggested addition to the existing weekly instructions:
+
+> Alongside the normal email, produce one companion JSON file for the same Pacific week and revision. Include reviewed jurisdiction coverage, the meetings used and each selected item with its official evidence. Use the supplied directory identifiers when available. Preserve item numbering, factual Issue Summary and Why it matters from the email. Add a short web title and optional draft talking points. Distinguish verified facts from proposed advocacy. Identify gaps and changed sources. Leave unsupported facts unknown. Never invent meeting IDs, times, voting stages, positions, recipients, comment methods or deadlines. Include no personal data, CRM tokens, HTML, scripts, credentials or internal strategy. Reconcile the item counts, dates, numbers and links across both outputs. Flag differences for review.
+
+The agreement below defines the information to carry. A formal schema and sample files belong to a later implementation step.
+
+| Group | Information needed | Handling |
+|---|---|---|
+| Edition | Format version, edition key, week start and end, timezone, revision, prepared time, scope and expected meeting/item counts | Distinguish a complete edition from a partial correction. Keep a stable edition key across revisions. |
+| Coverage | Jurisdiction, actual bodies checked, check time, agency link and status | Distinguish missing source, packet pending, no meeting found and reviewed with no selection. Do not infer full coverage from highlights. |
+| Meeting | File-local reference, known source ID if supplied, jurisdiction, body, sitting type, Pacific date, optional start, status, location, official detail and agenda links | A local reference only connects rows in this upload. It cannot establish identity across weeks. |
+| Item | Meeting reference, official item number as text, exact title, file number when available, decision stage, document URL, revision and page or section | Preserve numbers like 7.A and leading zeros. Mark a missing locator for verification. |
+| Editorial draft | Short public title, Issue Summary, Why it matters, proposed priority, related issue suggestions, suggested talking points and question to ask | Staff approve public analysis, SCCA position and homepage eligibility separately. |
+| Participation | Official instructions URL, method, cutoff with timezone, evidence for each, suggested action type and known campaign reference if supplied | Treat as suggestions. Only staff may bind an approved form or confirm general-comment eligibility. |
+| Changes | Prior record reference where known, reason for correction, evidence and questions to resolve | Missing rows never instruct deletion. Keep review notes out of public output. |
+
+Unknown time means unknown. Publication date, retrieval time, meeting start, written comment deadline and action expiration have separate meanings. Keep an official agenda occurrence distinct from a staff-created standing issue. A draft can suggest a new priority for review without receiving pin privileges.
+
+## What the editor does in WordPress
+
+1. Open **Command Center → This week → Import email companion**. Choose the file and confirm the week. Show the current published edition alongside the incoming revision. Uploading alone changes no public content.
+2. Check structure and safety. Require an authorized user, recognized version, bounded file and field sizes, valid dates, unique references, valid parent relationships and plain text. Reject malformed or executable content. Review unfamiliar source domains before any retrieval. Keep rejected uploads private and provide field-level error messages. Never let incoming text control system actions.
+3. Show a dry run grouped by jurisdiction and meeting. For example, “12 selections match, 2 are new, 1 time conflicts, 1 packet needs review, 3 staff pins unchanged.” Separate simple text differences from changes that could send somebody to the wrong room or recipient.
+4. Open a conflict to see **Official source / Current staff version / Incoming draft** with timestamps and the relevant evidence. Accept fields individually, retain corrections, link an existing issue or defer. Keep the last approved version intact. If an urgent conflict makes live guidance unreliable, offer an explicit pause and public notice.
+5. Preview the regional schedule, each local action list, talking points and the corresponding email entries. Compare every selected item's body, number, title, time, deadline, source and action against the final email. Any change made only in EveryAction requires reconciliation before declaring the two versions aligned.
+6. Approve selected records and publish a named revision. Show held items and coverage gaps. Refresh affected caches and verify links as a signed-out visitor. Record who approved what. Keep a reversible history. Publishing the website cannot send a campaign message or mark the email sent.
+
+## Combining the scheduler, the writer and the staff
+
+| Situation | Proposed result |
+|---|---|
+| Official calendar has a meeting the email omits | Keep it in the calendar if verified. Make no editorial selection. |
+| Email finds a special meeting missed by the collector | Create a candidate with its official link and flag the coverage miss. Staff can verify manually. |
+| Same file uploaded twice | Recognize identical content and show the earlier result. No duplicate records or alerts. |
+| New revision has a renumbered item | Match by official identifiers and evidence. Show likely matches using body, subject and file number. Require review when uncertain. |
+| New issue reappears at another body | Link the continuing issue to a new decision. Keep each occurrence's evidence and deadlines. |
+| Staff corrected a time or pinned a priority | Preserve those choices. A conflicting observation goes to review. A missing pin in the file has no effect. |
+| A file omits an item after an earlier export | Ask whether the selection changed. Require evidence for withdrawal or cancellation. |
+| An older revision arrives after a newer one | Offer comparison only. Require deliberate restoration and recheck live deadlines. |
+| A packet changes after publication | Reopen the affected decisions, identify emailed and public destinations, review a correction and preserve the sent snapshot. |
+
+Keep raw observations and reviewed facts distinct. A model and a calendar may both repeat the same outdated packet. Agreement does not independently verify a deadline. A staff pin controls prominence, never the underlying meeting facts.
+
+## First rehearsal
+
+Use a past edition with two items at one meeting and a separate standing priority. Prepare the normal email and companion together. Have another editor compare the file with the actual official agenda. Import privately, choose a jurisdiction, open both item pages and review one disabled test form. Make a staff correction and pin the priority. Repeat the upload. Then revise the packet, renumber one item, withdraw another and close the written comment route while leaving a verified in-person option.
+
+Success means zero duplicate meetings, preserved staff work, matching email and web facts, no unsupported recipient or agenda claim, a useful phone view, and a clear explanation of every held item. Measure minutes spent on retyping, verification and corrections separately. An import that saves typing while increasing verification work needs another pass. Rehearse rollback without reactivating closed actions.
+
+The first useful milestone is an editor who can turn one completed weekly email into a reviewed local action list without entering its facts twice. Automatic monitoring can then catch what changed between drafting and the meeting.
