@@ -1,5 +1,6 @@
 <?php
 // Standalone smoke test. Stop at the first render call after selection.
+function wp_list_pluck($rows,$field){return array_column($rows,$field);}
 function scca_slots(){}
 function get_header(){}
 function get_page_by_path($slug){return null;}

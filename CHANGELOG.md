@@ -1,5 +1,9 @@
 # Changelog
 
+## Site Core 0.3.0-alpha.1 · December 27, 2026
+
+[Stage 1](docs/31-organizing-foundation.md) adds governing bodies, agenda items, weekly editions, placements, outcomes, jurisdiction keys, shared issue tags, staff editing and relationship validation. Unscheduled legacy records retain existing eligibility rules. Added plugin-only packaging and local integration coverage. No theme or server changes.
+
 ## Staging · 0.3.0-alpha.1.10 · December 27, 2026
 
 [What works, dead ends and next steps](docs/23-alpha-hybrid.md) · [Deferred production cutover](docs/24-cutover.md)

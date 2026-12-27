@@ -2,6 +2,12 @@
 
 **December 27, 2026 · Active branch `codex/restored-site-recovery` · [Draft PR 1](https://github.com/mattcallaway/new_scca_theme/pull/1)**
 
+## Stage 1 development checkpoint · December 27, 2026
+
+[Stage 1 organizing foundation](docs/31-organizing-foundation.md) · [Site Core 0.3.0-alpha.1 plugin ZIP](dist/scca-site-core-0.3.0-alpha.1.zip)
+
+Built from 7c55e0e. The plugin candidate is newer than the last observed staging install. See the linked QA log and upgrade notes before testing. Existing public meeting fields remain in use. The new internal records are independent of the older starter importer. Next define the companion JSON contract.
+
 ## 1. Resume here
 
 The goal is a dependable organizing site where residents can understand a local issue, act, and find the next public decision. [README](README.md) tracks outcomes and history. This file describes how to reproduce and extend the implementation. The work is still in alpha.

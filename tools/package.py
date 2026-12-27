@@ -4,7 +4,10 @@ import re, zipfile, sys, hashlib, subprocess, os
 base = Path(__file__).resolve().parents[1]
 out = Path(sys.argv[1] if len(sys.argv)>1 else base / 'dist')
 out.mkdir(parents=True, exist_ok=True)
-for folder, name in [('plugins/scca-site-core','scca-site-core'),('theme/scca-action','scca-action-theme')]:
+components = [('plugins/scca-site-core','scca-site-core'),('theme/scca-action','scca-action-theme')]
+if sys.argv[2:] == ['--plugin-only']:
+    components = components[:1]
+for folder, name in components:
     root = base / folder
     header = root/('style.css' if name=='scca-action-theme' else 'scca-site-core.php')
     version = re.search(r'(?m)^ *\*? *Version: *([0-9a-zA-Z.-]+)',header.read_text()).group(1)

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SCCA Site Core
  * Description: Organizing records, manual Meetings to Watch and homepage controls.
- * Version: 0.2.1
+ * Version: 0.3.0-alpha.1
  * Requires PHP: 7.2.24
  * Requires at least: 6.6
  * Text Domain: scca-site-core
@@ -47,6 +47,7 @@ function scca_valid_date($str) {
 function scca_open($id) {
     if (!isset(scca_types()[get_post_type($id)]) || get_post_status($id)!=='publish' ||
         get_post_field('post_password',$id) || scca_info($id,'paused')) return false;
+    if (get_post_type($id)==='scca_meeting' && !in_array(get_post_meta($id,'_scca_org_status',true),['','scheduled'],true)) return false;
     $today=scca_clock()->format('Y-m-d');
     $date=scca_info($id,'date');
     if (in_array(get_post_type($id),['scca_meeting','scca_event'],true) && (!$date || $date<$today)) return false;
@@ -131,6 +132,8 @@ add_action('save_post',function($id,$post){
         update_post_meta($id,'_scca_'.$key,wp_slash((string)$v));
     }
 },10,2);
+require_once __DIR__.'/organizing.php';
+require_once __DIR__.'/organizing-admin.php';
 require_once __DIR__.'/admin.php';
 require_once __DIR__.'/display.php';
 require_once __DIR__.'/hybrid.php';

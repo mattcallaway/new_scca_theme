@@ -225,3 +225,7 @@ See docs/18-recovery-candidate.md. Ordinary posts require editorial selection to
 
 ## December 27, 2026 · Signed-out navigation
 Adopt a compact menu below 1280 px so the approved logo, Donate, search and nested navigation can coexist without wrapping. Keep a separate utility row on wider screens. The earlier 1050 px breakpoint wrapped, and the uninitialized expanded tree displaced the lead by 493 px on desktop. Use a scoped visitor preview for repeatable checks and keep it out of public packages. See [observations](25-visitors.md). This is a staging implementation decision, not a new production content assignment.
+
+## December 27, 2026 · Stage 1 data architecture
+
+Use [Site Core internal records](31-organizing-foundation.md) and revisioned protected metadata alongside existing public posts. Keep jurisdictions as stable directory keys and issue tags as a shared taxonomy. Preserve the manual meeting workflow and separate new internal records from the public theme until editorial review and import reconciliation exist. Stage 1 is locally tested only.

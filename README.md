@@ -4,7 +4,13 @@
 
 [Staging site](https://gomadr.com/) · [Production reference](https://scconservationaction.org/) · [Draft PR 1](https://github.com/mattcallaway/new_scca_theme/pull/1) · [Engineering handoff](HANDOFF.md) · [Selected hybrid](design/hybrid/README.md)
 
-The development branch is `codex/restored-site-recovery`. The two ZIPs in `dist/` are historical 0.2.1 packages. Do not use the old theme ZIP to reproduce the current site. There is no approved 0.3.0 production release.
+The development branch is `codex/restored-site-recovery`. The two 0.2.1 ZIPs in `dist/` are historical 0.2.1 packages. Do not use the old theme ZIP to reproduce the current site. There is no approved 0.3.0 production release.
+
+## Development candidate · December 27, 2026
+
+[Stage 1 organizing foundation](docs/31-organizing-foundation.md) · [Site Core 0.3.0-alpha.1 plugin ZIP](dist/scca-site-core-0.3.0-alpha.1.zip)
+
+Local tests passed on WordPress 7.2 with PHP 7.4.33 and 8.4.29. The candidate adds staff records and relationships. Staging remains at the previously documented version. JSON upload and new homepage presentation are subsequent stages.
 
 ## What a resident can do today
 
