@@ -42,3 +42,5 @@ body{--r:#993e21;--g:#00543b;--s:Georgia,serif;font:17px/1.5 Arial,sans-serif;co
  #primary>ul{gap:0 16px}
  #primary.ready>ul>li>.sub-menu{position:absolute;top:100%;left:var(--shift,0px);width:310px;max-height:60vh;overflow:auto;z-index:1001;background:white;padding:8px 16px;box-shadow:0 6px 18px #103f3230;border:1px solid var(--rule);border-top:3px solid var(--leaf)}
 }
+.weekly-list{overflow-wrap:anywhere}.weekly-list ul{padding-inline-start:1.15em}.weekly-list li{margin-block:.65rem}.weekly-list a{text-decoration:underline}
+.sample-note,.placeholder small{font:700 12px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.055em}.placeholder small{display:block;margin-bottom:5px}

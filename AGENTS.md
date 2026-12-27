@@ -28,3 +28,6 @@ Read in order:
 ## Review output
 
 Each later visual proposal must state: task, content hierarchy, design contract conformance, real assets, mobile order, edge cases, contrast/keyboard considerations, rejected defaults, any deliberate exception and next decision. A later build must also include rendered evidence, source-integrity and functional tests, integration safety and QA results. No “looks premium” acceptance criterion.
+
+## Staging content policy
+On the testing server, fill empty editorial areas with visibly identified Lorem ipsum placeholders so reviewers can judge layout and density. This includes Meetings to Watch when no upcoming staff selections exist, lead stories, participation, history and empty content areas. Prefer real content immediately when available. Keep the weekly calendar accessible. Never invent dates, agencies, positions, events, donation targets or calls to action. Never save sample records to WordPress. Use tools/staging-theme.py with the test hostname and a separate ZIP destination. Never deploy a preview ZIP to production. Check the public release contains no staging-preview.php and disable preview settings before cutover.

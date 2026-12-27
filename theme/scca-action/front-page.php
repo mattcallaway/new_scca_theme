@@ -1,15 +1,8 @@
 <?php
 if(!function_exists('scca_slots')){require get_theme_file_path('index.php');return;}
-// Preserve legacy pages and stored builder data. Only replace the weekly
-// widget when the restored public calendar is available on this installation.
 $sca_calendar=get_page_by_path('city-county-board-calendar');
 $sca_calendar_url=$sca_calendar && $sca_calendar->post_status==='publish' && !$sca_calendar->post_password
     ? get_permalink($sca_calendar) : false;
-if($sca_calendar_url){
-    add_filter('pre_do_shortcode_tag',function($result,$tag){
-        return $tag==='mid_meetings_this_week' && $result===false ? '' : $result;
-    },10,2);
-}
 get_header();
 $c=scca_config();
 $today=scca_clock()->format('Y-m-d');
@@ -25,9 +18,9 @@ $action=sca_slot('action','scca_action');
 $org=sca_slot('organize','scca_partner');
 $history=sca_slot('history');
 $archive=sca_slot('news');
-$show=scca_placeholder();
+$show=sca_preview_content();
 // Use an explicitly assigned history item only. Keep participation slots independent.
-if(!$lead && !$show && $history && $history->ID !== (int)$c['lead'])$lead=$history;
+if(!$lead && $history && $history->ID !== (int)$c['lead'])$lead=$history;
 if($lead && $history && $history->ID === $lead->ID)$history=null;
 $placed=wp_list_pluck(array_filter([$lead,$history,$action,$org]),'ID');
 $news=array_filter($news,function($post)use($placed){
@@ -61,10 +54,28 @@ if(scca_info($r->ID,'end')) echo '<strong>Through '.esc_html(scca_info($r->ID,'e
 sca_copy($r);if($r)sca_cta($r,$key==='action'?'btn':'more'); ?>
 </section><?php endforeach; ?>
 </div>
-<section class="dec" id="meetings"><div class="ey">Pacific time</div><h2><?php echo esc_html(sca_label('decisions')); ?></h2>
-<?php if(!$meetings){
-    if($show)sca_lorem();
-    else echo '<p>No upcoming selections. Check the official calendars for agendas and changes.</p>';
+<section class="dec" id="meetings"><div class="ey">Pacific time</div><h2><?php echo esc_html($meetings ? sca_label('decisions') : 'Meetings to Watch'); ?></h2>
+<?php
+// Render the restored widget in the decision column when no staff picks exist.
+$weekly='';
+if(!$meetings && shortcode_exists('mid_meetings_this_week')){
+    $weekly=trim(do_shortcode('[mid_meetings_this_week]'));
+}
+if($weekly!=='' || $meetings){
+    add_filter('pre_do_shortcode_tag',function($result,$tag){
+        return $tag==='mid_meetings_this_week' && $result===false ? '' : $result;
+    },10,2);
+}
+if(!$meetings && $show){
+    echo '<p class="sample-note">Layout preview · No selected meetings</p>';
+    foreach(['Lorem ipsum dolor sit amet','Consectetur adipiscing elit','Sed do eiusmod tempor'] as $sample){
+        echo '<div class="date"><strong><i>DATE</i>—</strong><div><b>'.esc_html($sample).'</b><small>Placeholder · Time pending</small></div></div>';
+    }
+}
+if($weekly!==''){
+    echo '<div class="weekly-list">'.$weekly.'</div>';
+}elseif(!$meetings){
+    if(!$show)echo '<p>No upcoming selections. Check the official calendars for agendas and changes.</p>';
     echo '<p><a href="https://sonoma-county.legistar.com/Calendar.aspx">Sonoma County calendar ↗</a></p><p><a href="https://www.srcity.org/1375/Council-Meeting-Agendas-Minutes-Videos">Santa Rosa council agendas ↗</a></p>';
 }
 foreach(array_slice($meetings,0,4) as $r):
@@ -77,7 +88,8 @@ $when=new DateTimeImmutable(scca_info($r->ID,'date'),new DateTimeZone('America/L
 if($src=scca_info($r->ID,'source'))echo '<a href="'.esc_url($src).'">Agenda ↗</a> ';
 if(scca_destination($r->ID))sca_cta($r); ?></div></div>
 <?php endforeach; ?>
-<a class="more" href="<?php echo esc_url($sca_calendar_url ?: get_post_type_archive_link('scca_meeting')); ?>"><?php echo esc_html(sca_label('calendar')); ?> →</a></section>
+<?php if(stripos($weekly,'View Full Calendar')===false): ?>
+<a class="more" href="<?php echo esc_url($sca_calendar_url ?: get_post_type_archive_link('scca_meeting')); ?>"><?php echo esc_html(sca_label('calendar')); ?> →</a><?php endif; ?></section>
 </div>
 <?php if($news || $show || $archive): ?>
 <section class="stream"><div class="row"><h2><?php echo esc_html(sca_label('news')); ?></h2>

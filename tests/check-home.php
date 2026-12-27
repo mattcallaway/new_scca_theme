@@ -13,7 +13,7 @@ function get_posts($args){
     return [(object)['ID'=>4799,'post_name'=>'blue-green-eggs-ham-2026','post_title'=>'Blue Green Eggs & Ham 2026']];
 }
 function sca_slot($key,$fallback=''){return null;}
-function scca_placeholder(){return false;}
+function sca_preview_content(){return false;}
 class SelectionComplete extends Exception {}
 function current_user_can($cap){throw new SelectionComplete();}
 foreach([[0,'',[],0],[42,'2026-12-26',[],0],[42,'2026-12-27',[get_post(99)],42],[0,'',[get_post(99)],99]] as $case){

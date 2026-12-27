@@ -117,3 +117,5 @@ See docs/18-recovery-candidate.md. Ordinary posts require editorial selection to
 Alpha 1 diagnostic procedure is in docs/19-alpha-trace.md. The temporary plugin is separate from the release packages.
 
 See docs/21-alpha-navigation.md for staging alpha.1.2 status. Site Core remains 0.2.1. Native global layout tested only in preview.
+
+Alpha.1.4 supersedes the calendar suppression in alpha.1.2. Test build verified three sample selection rows, weekly output, one calendar link and a visible fallback footer in the authenticated staging homepage. See AGENTS.md for staging-only placeholder rules.

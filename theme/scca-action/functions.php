@@ -54,8 +54,18 @@ function sca_directory(){
         if(scca_eligible($id)) printf('<a href="%s">%s</a>',esc_url(get_permalink($id)),esc_html(get_the_title($id)));
     }
 }
+function sca_preview_content(){
+    $marker=__DIR__.'/staging-preview.php';
+    if(is_file($marker)){
+        $host=require $marker;
+        return $host && $host===wp_parse_url(home_url('/'),PHP_URL_HOST);
+    }
+    return function_exists('wp_get_environment_type') &&
+        in_array(wp_get_environment_type(),['local','development','staging'],true) &&
+        function_exists('scca_placeholder') && scca_placeholder();
+}
 function sca_lorem(){
-    if(function_exists('scca_placeholder') && scca_placeholder()) echo '<p class="placeholder">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>';
+    if(sca_preview_content()) echo '<p class="placeholder"><small>Placeholder</small> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>';
 }
 function sca_slot($key,$fallback=''){
     $id=scca_config()['slots'][$key]??0;
@@ -99,3 +109,12 @@ function sca_recovery_links(){
     if($url && $url!==home_url('/'))echo ' · <a href="'.esc_url($url).'">News</a>';
     echo '</p>';
 }
+
+// Some builder templates call wp_footer() without loading theme footer.php.
+function sca_render_footer_once(){
+    static $rendered=false;
+    if($rendered || is_admin())return;
+    $rendered=true;
+    get_template_part('footer','content');
+}
+add_action('wp_footer','sca_render_footer_once',1);
