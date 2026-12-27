@@ -229,3 +229,7 @@ Adopt a compact menu below 1280 px so the approved logo, Donate, search and nest
 ## December 27, 2026 · Stage 1 data architecture
 
 Use [Site Core internal records](31-organizing-foundation.md) and revisioned protected metadata alongside existing public posts. Keep jurisdictions as stable directory keys and issue tags as a shared taxonomy. Preserve the manual meeting workflow and separate new internal records from the public theme until editorial review and import reconciliation exist. Stage 1 is locally tested only.
+
+## December 27, 2026 · Stage 2 weekly companions
+
+[Stage 2](32-weekly-uploader.md) imports drafts only. Simulate dates in the private preview, preserve historical evidence, route conflicting updates to staff and guard rollback against edited or reused drafts. Public placements remain separate.

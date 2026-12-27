@@ -1,5 +1,9 @@
 # Changelog
 
+## Site Core 0.3.0-alpha.2 · December 27, 2026
+
+[Weekly JSON](docs/32-weekly-uploader.md) adds companion validation, temporary editor previews, date rehearsal, draft import, duplicate checks, protected source evidence, history and guarded rollback. No deployment.
+
 ## Site Core 0.3.0-alpha.1 · December 27, 2026
 
 [Stage 1](docs/31-organizing-foundation.md) adds governing bodies, agenda items, weekly editions, placements, outcomes, jurisdiction keys, shared issue tags, staff editing and relationship validation. Unscheduled legacy records retain existing eligibility rules. Added plugin-only packaging and local integration coverage. No theme or server changes.

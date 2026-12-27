@@ -2,6 +2,12 @@
 
 **December 27, 2026 · Active branch `codex/restored-site-recovery` · [Draft PR 1](https://github.com/mattcallaway/new_scca_theme/pull/1)**
 
+## Stage 2 development checkpoint · December 27, 2026
+
+[Weekly uploader guide and QA](docs/32-weekly-uploader.md) · [Site Core 0.3.0-alpha.2 ZIP](dist/scca-site-core-0.3.0-alpha.2.zip) · [Companion schema](plugins/scca-site-core/companion.schema.json)
+
+Built from 2b8eb95. Locally tested only. The Weekly JSON menu handles the original two companions. Existing records require manual reconciliation. Keep the separate historical starter importer away from restored data. Verify the draft workflow on the test server before connecting public placement and participation controls.
+
 ## Stage 1 development checkpoint · December 27, 2026
 
 [Stage 1 organizing foundation](docs/31-organizing-foundation.md) · [Site Core 0.3.0-alpha.1 plugin ZIP](dist/scca-site-core-0.3.0-alpha.1.zip)

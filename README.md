@@ -8,9 +8,9 @@ The development branch is `codex/restored-site-recovery`. The two 0.2.1 ZIPs in 
 
 ## Development candidate · December 27, 2026
 
-[Stage 1 organizing foundation](docs/31-organizing-foundation.md) · [Site Core 0.3.0-alpha.1 plugin ZIP](dist/scca-site-core-0.3.0-alpha.1.zip)
+[Weekly uploader guide and QA](docs/32-weekly-uploader.md) · [Site Core 0.3.0-alpha.2 ZIP](dist/scca-site-core-0.3.0-alpha.2.zip) · [Companion schema](plugins/scca-site-core/companion.schema.json)
 
-Local tests passed on WordPress 7.2 with PHP 7.4.33 and 8.4.29. The candidate adds staff records and relationships. Staging remains at the previously documented version. JSON upload and new homepage presentation are subsequent stages.
+Open SCCA → Weekly JSON to review and import draft records. The current-week rehearsal preserves historical dates. No public homepage or server changes. See the [Stage 1 foundation](docs/31-organizing-foundation.md) for record ownership.
 
 ## What a resident can do today
 
