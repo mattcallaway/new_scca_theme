@@ -82,13 +82,13 @@ No payment details, volunteer data or member records in the public content model
 
 ### Minimal viable content implementation
 
-1. Existing pages/posts remain intact. Build an editorial article and archive style first.
+1. Existing pages/posts remain intact. Prioritize the organizing homepage, issue/action and weekly agenda-item flow; retain readable article/archive styles.
 2. Pilot a durable Issue record type if normal pages + metadata do not meet required relationship/aggregation needs.
 3. Pilot Event metadata (reuse existing event plugin if it already meets needs) to distinguish date/state from article publish date.
 4. Pilot Meetings to Watch and Action Alert fields, using existing calendar as a source and editor review for public agenda interpretations.
 5. Election cycle may be a normal page with structured repeating blocks initially. Escalate to structured records only if filtering/scale demand it and link handling is safe.
 6. News gets kind, topic, jurisdiction and related issue as needed; no need to migrate every article into a new type.
-7. Permit source-linked public outcomes; confirm the smallest model that covers the real workload.
+7. Permit source-linked public outcomes. Pilot coalition directory and role-bearing initiative relationships, reusable approved form bindings and placement slots; choose the smallest model covering the actual organizing workflow. See [07](07-organizing-hub-and-action-modules.md).
 
 ### Query and date rules
 
@@ -107,7 +107,7 @@ No payment details, volunteer data or member records in the public content model
 - Consistent field labels and validation. Show preview of cards and actual archive output before publishing.
 - Review archive status and source links as part of editor checklist.
 - Global header/footer and tokens should have a defined maintainer. Avoid competing template overrides in database and Git: document what changes are allowed in UI and how updates are exported/versioned.
-- Avoid a giant editable homepage with arbitrary HTML and many separate manually curated lists. Use one feature selection and generated sections.
+- Avoid a giant editable homepage with arbitrary HTML and duplicate lists. Use a constrained placement editor for record references, ordered slots, optional scheduled promotion/expiry, preview and revision. Keep weekly meetings and support routes prominent. Validate record eligibility independently of editorial placement.
 - If editor needs freeform article or event-specific layout, offer patterns rather than requiring code.
 - Maintain revision history and safe access controls; no blanket escalation of editor privileges.
 
@@ -118,6 +118,8 @@ No payment details, volunteer data or member records in the public content model
 | Theme/page builder | Homepage public DOM shows builder-like identifiers | Active theme/child theme, stored builder metadata, custom CSS, widgets/templates, shortcode usage; document private details securely | Preserve builder during migration until representative fixtures work under replacement |
 | Local meeting calendar | Public calendar filters and homepage agenda feed | Source/provider, original code/plugin, sync schedule/timezone, parsed time fields, failure paths, current cache, data owner | Retain functionality; separate public all-meetings feed from staff-selected agenda brief |
 | Membership and donation | Existing support/donation destinations and some external action-form links | Current service/provider, authorized form/embed URLs, tracking requirements, recipient language, sandbox/test flow | Preserve links/form IDs via approved configuration; do not collect credit cards in WP |
+| EveryAction advocacy and reusable actions | Account/package and sharing options not yet verified | Inventory approved URLs, supported link/embed methods, owner, purpose, confirmation/consent, safe test method | Reusable form binding; link baseline with supported accessible embeds and hosted fallback; no arbitrary scripts/CRM/payment data in WP |
+| Weekly edition and partner records | Public fields and partner permissions unconfirmed | Review authorized public weekly items, stable links, evidence and roles | Ordered agenda item references with public issue/action links; verified partner relations and curated feature eligibility; no auto-send/publish |
 | Volunteer/newsletter/RSVP | Board Watcher CTA, event RSVP, action alerts | Approved destinations, privacy/consent, submissions ownership, confirmations, external service dependency | Reuse service; use accessible fallback link; never test real member submission without explicit approved plan |
 | Contact form | Form fields and CAPTCHA publicly visible | Actual form handling, routing owner, spam protection, expected validation and notification | Re-render or retain plugin, test using authorized safe staging address |
 | SEO/analytics | Existing indexed routes/archives | Current SEO plugin/config and analytics access, canonical metadata, sitemap, consent rules, inbound traffic reporting | Baseline, preserve metadata where appropriate; aggregate privacy-conscious measurements only |

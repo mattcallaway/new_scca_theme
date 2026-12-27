@@ -7,11 +7,13 @@ Read in order:
 2. [DESIGN.md](DESIGN.md) for the SCCA design contract, deliberate visual vocabulary and prohibited generic defaults.
 3. [Current-site audit](docs/01-current-site-audit.md) and [information architecture](docs/02-information-architecture.md) for evidence and user tasks.
 4. [Experience design](docs/03-experience-design.md), [technical architecture](docs/04-technical-architecture.md) and [roadmap](docs/05-roadmap-and-decisions.md) for scope and constraints.
-5. [Design research and review gate](docs/06-design-research-and-review.md) before preparing or reviewing visual work.
+5. [Organizing hub and action modules](docs/07-organizing-hub-and-action-modules.md) for the user-directed organizing purpose, placement rules and workflows; this supersedes publication-first framing.
+6. [Design research and review gate](docs/06-design-research-and-review.md) before preparing or reviewing visual work.
 
 ## Core design instructions (do not override casually)
 
-- Design an original local civic editorial publication using approved SCCA brand and genuine local assets. Avoid generic AI-produced layouts: redundant labels/copy, enormous centered slogan heroes, identical icon cards, gratuitous rounded boxes, gradients, glass, glow, decorative animation and fake statistics. Use typography, alignment, editorial rules and purposeful spacing.
+- Design an original information- and action-first organizing hub using approved SCCA brand and genuine local assets. Avoid generic AI-produced layouts: redundant labels/copy, enormous centered slogan heroes, identical icon cards, gratuitous rounded boxes, gradients, glass, glow, decorative animation and fake statistics. Use typography, alignment, editorial rules and purposeful spacing.
+- Make weekly selected agenda items, current issue campaigns, coalition initiatives and events first-class reusable records. Staff must be able to promote eligible records without code or duplication. Keep verified membership/donation routes easy to find, use approved EveryAction bindings and hosted fallbacks, and honor expiration/cancellation across every module. Do not make news the primary site structure.
 - Before any page, identify the visitor's main task, real content and information hierarchy. Sketch two genuinely different layouts. Explain the specific SCCA connection and which real assets are needed. Do not jump from a vague prompt to code.
 - Use the project's own reviewed design tokens. Values in DESIGN.md are provisional until approved. Read approved decisions before changing them; log and explain any exception or change. Use visual references for principles, not as layouts/assets to copy.
 - Keep necessary context, dates, source links, instructions, error states, statuses and accessibility labels. Cut empty text, not relevant information.

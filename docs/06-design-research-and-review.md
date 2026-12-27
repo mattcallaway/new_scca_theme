@@ -42,7 +42,7 @@ Collect actual approved SCCA assets before choosing exact look:
 
 Evaluate these layout directions with same actual content and user tasks:
 
-**A. Civic briefing (recommended):** compact identity, real lead headline or decision, a column of upcoming public meetings, ruled news/issue lists. Steady editorial rhythm. Human warmth through genuine photographs, quotes only when attributable, and organizing stories.
+**A. Modular organizing front door (recommended):** compact identity, reviewed lead issue/action/event/coalition initiative, prominent linked Meetings to Watch items, concrete actions, issues, events and coalition directory; persistent member support. Employ editorial rhythm and real assets without newspaper positioning. See [07](07-organizing-hub-and-action-modules.md).
 
 **B. County field guide:** topic and jurisdiction discovery, practical issue indexes, locality and photographs, prominent participation paths. Useful for searching history and policy background. Guard against becoming a tourist guide or map-heavy decoration.
 
@@ -56,7 +56,7 @@ The first planning sketch and initial experience plan were meant to illustrate h
 
 Changes to the planning baseline:
 - A text-first issue directory or compact linked index takes precedence over identical issue cards.
-- A simple editorial lead/meeting composition takes precedence over boxed sections. Use rules and columns rather than bordered panels around unrelated things.
+- A simple actionable lead/meeting composition takes precedence over boxed sections; reusable placements and current opportunities are the primary product, not an article feed. Use rules and columns rather than bordered panels around unrelated things.
 - Header and footer serve actual navigation needs; don't overdecorate an already long menu.
 - Do not use “Happening Now,” “Current Priority Issue,” or other placeholders as automatic duplicate labels. A meaningful section title is appropriate where readers need it.
 - Real and specifically relevant SCCA assets matter more than generic green landscapes, even when the latter look attractive.

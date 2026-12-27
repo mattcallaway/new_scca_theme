@@ -4,7 +4,7 @@
 
 ## 1. Design positioning
 
-A credible local civic and environmental publication with the warmth of a grassroots organization. Not a municipal government portal, a generic corporate charity template, a high-pressure conversion funnel, or a partisan campaign microsite.
+A credible local environmental organizing hub for action, coalition building and public education, using strong civic editorial craft rather than a newspaper layout. See [organizing hub](07-organizing-hub-and-action-modules.md). Not a municipal government portal, a generic corporate charity template, a high-pressure conversion funnel, or a partisan campaign microsite.
 
 The site should be pleasant, legible, quick and useful to a reader scanning today's local issues. Design for text-heavy policy information without producing walls of undifferentiated type. Use a strong headline, short brief, key facts, dates and clear action. Put visual interest in local photography, maps only when location genuinely matters, timelines and editorial typography. Do not use giant decorative headings, generic stock graphics or repeated category labels.
 
@@ -23,48 +23,47 @@ The site should be pleasant, legible, quick and useful to a reader scanning toda
 ### Desktop
 
 ```text
-[SCCA logo]  Issues  Meetings & Decisions  Elections  News  Take Action  About   [Search] [Donate]
----------------------------------------------------------------------------------------------
-Grassroots political and environmental action in Sonoma County [approved mission, compact]
----------------------------------------------------------------------------------------------
-Happening now                                 | This week in local government
-One real, dated issue and summary             | Wed | Body | decision item
-Status + last verified                        | Thu | Body | decision item
-Read about the issue / specific action        | Full civic calendar
----------------------------------------------------------------------------------------------
-Current issues [compact editorial list / linked topic index; no identical card grid]
----------------------------------------------------------------------------------------------
-Latest updates                                | Upcoming events / current action alerts
----------------------------------------------------------------------------------------------
-A verified victory or organizing story          Ways to get involved
----------------------------------------------------------------------------------------------
-Full footer directory
+[SCCA logo] Issues  Take Action  Meetings  Events  Coalitions  [Other routes] [Search] [Donate]
+Approved compact mission / Join or Renew route
+-------------------------------------------------------------------------------------------
+Featured priority (issue, campaign, event,      | Meetings to Watch This Week
+decision, or coalition initiative)              | Date/body: exact selected agenda item
+Plain stakes and clear action or detail           | Why it matters / Issue / Agenda / Participate
+-------------------------------------------------------------------------------------------
+Active actions / concrete participation opportunities
+-------------------------------------------------------------------------------------------
+Current issues and campaigns                     Upcoming events and coalition initiatives
+-------------------------------------------------------------------------------------------
+Member support / verified impact                 Contextual updates and educational resources
+Full site directory (including elections and archives)
 ```
 
 ### Mobile (priority order)
 
 ```text
-Logo/organization name           Search   Menu
-Brief mission
-Happening now
-Upcoming decisions and Meetings to Watch
-Explore current issues
-Latest updates
-Current actions and upcoming events
-Election guidance when active
-Impact / Donate / join
-Footer and contact
+Logo / Search / Donate / Menu
+Compact purpose
+Featured priority + action
+Meetings to Watch This Week
+Active actions
+Current issues
+Upcoming events and coalition initiatives
+Member support / Join or Renew
+Updates, educational resources and elections (current guidance promoted when appropriate)
+Footer
 ```
 
-If a verified election, emergency action deadline or major event is the lead, the homepage editor may select it as the featured record instead of hardcoding a temporary banner. Mobile order is semantic HTML order; do not visually reorder in a way that conflicts with screen-reader and keyboard order.
+If an eligible issue, action campaign, coalition initiative, election, decision or major event is the lead, the homepage editor may select it as the featured record instead of hardcoding a temporary banner. Mobile order is semantic HTML order; do not visually reorder in a way that conflicts with screen-reader and keyboard order.
 
-Header should remain useful without taking up a large fraction of small screens. Sticky behavior only if tested for zoom, keyboard focus, browser back, scrolling and anchored headings; don't use sticky donation overlays or obstructive popups.
+Keep a visible Donate route and clear Join/Renew route. Header should remain useful without taking up a large fraction of small screens. Sticky behavior only if tested for zoom, keyboard focus, browser back, scrolling and anchored headings; don't use sticky donation overlays or obstructive popups.
 
 ## 4. Component inventory
 
 | Component | Required content | Interaction and failure behavior |
 |---|---|---|
-| Site header | logo, short navigation, search, donate | Mobile menu with focus management, Escape close and clear current path. No hover-only controls |
+| Site header | logo, short navigation, search, donate, membership path | Mobile menu with focus management, Escape close and clear current path. No hover-only controls |
+| Coalition initiative/listing | approved partner identity, role, initiative/issue, date/status, public destination | Explicit attribution; no automatic endorsement; text-first directory |
+| Reusable action/form | purpose, specific CTA, destination, active state, verified deadline, approved form binding | Hosted fallback, only approved supported embed, closed/unknown states, no raw arbitrary code |
 | Issue summary feature | title, plain summary, key status, reviewed date, topic, CTA | One primary link or action and no repeated destination. Do not render unverified “current” labels |
 | Compact issue listing | title, summary, status, jurisdiction/topic | One clear title link; default to unboxed editorial list, no duplicate nested links; works with or without image |
 | Meeting/decision row | date, time or unknown, body, item, stakes, verified source | Agenda and participation link separate; flag past/canceled/unknown. Avoid date duplication |
@@ -159,9 +158,9 @@ Use real representative text in local or staging prototypes with no private mate
 
 ## 8. Prototype options for review
 
-- A: Editorial civic briefing: short intro + lead story/issue + weekly decisions. Recommended first design because it answers the user's information-first goal.
+- A: Modular organizing front door: featured priority and action, weekly selected agenda items, active campaigns and coalition initiatives. Recommended first design; purpose is action and education, not a news feed.
 - B: Issue directory-first: compact lead and dominant topic/jurisdiction browse. Useful if public-site traffic is mostly seeking historical references.
-- C: Event/action-heavy: urgent priorities and immediate participation. Better as a seasonal homepage mode, not default all year.
+- C: Action-forward bulletin: compact list of urgent or timely participation opportunities plus information and source context. Useful as an alternative composition or seasonal emphasis; never omit weekly meetings, coalition routes or member support.
 - D: Conventional nonprofit landing page: hero, broad appeal, mission and donation. Do not recommend as baseline; it sacrifices civic utility.
 
 Compare A and B with five real tasks, not visual preference alone. Use the same verified content and actual approved assets. Deliberate variations in composition matter more than color swaps. The craft review adds a third bulletin direction if useful. Build clickable low-fidelity wireframes after information architecture is reviewed; no live site changes at this stage.

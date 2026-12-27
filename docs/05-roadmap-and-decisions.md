@@ -20,13 +20,13 @@ Work in reviewable increments. No need to solve every future feature to get the 
 
 ## 2. Decision register
 
-Use IDs in PRs and later decisions. Status PROPOSED/OPEN/APPROVED/REJECTED/DEFERRED. Preserve prior rationale rather than silently changing it.
+Use IDs in PRs and later decisions. Status PROPOSED/OPEN/APPROVED/REJECTED/DEFERRED; USER-DIRECTED identifies explicit product requirements, not approval of implementation details. Preserve prior rationale rather than silently changing it.
 
 | ID | Decision | Current recommendation | Status / open question |
 |---|---|---|---|
-| D01 | What kind of site is this? | Information-first civic publication and organizing hub, with support and donation as clear but not dominant actions | PROPOSED, validate positioning |
-| D02 | Homepage | A compact mission + current issue/decision + weekly meetings briefing + unique current articles and actions | PROPOSED, test vs issue-index-first variant |
-| D03 | Navigation | Issues; Meetings & Decisions; Elections; News; Take Action; About; Donate + search | PROPOSED, determine direct Events placement |
+| D01 | What kind of site is this? | Information- and action-first organizing hub for coalition building and public education, with easily found member support; not a newspaper | USER-DIRECTED, details PROPOSED |
+| D02 | Homepage | Modular featured priorities + prominent current weekly meeting items + active actions, issues, events, coalition work and support; updates subordinate | USER-DIRECTED, layout PROPOSED |
+| D03 | Navigation | Issues; Take Action; Meetings; Events; Coalitions; Elections/About; Donate + search; Updates as secondary candidate | PROPOSED, test exact header and membership access |
 | D04 | Brand | Retain logo and Sonoma County identity, simplify typography/layout; local imagery where meaningful | PROPOSED, actual asset/tone review needed |
 | D05 | Theme | Native block theme direction, hybrid fallback if legacy dependencies justify | OPEN until backend/staging compatibility |
 | D06 | Data portability | Core WP content and small separately versioned site functionality plugin for persistent record schema if needed | PROPOSED; reuse installed capabilities first |
@@ -43,6 +43,13 @@ Use IDs in PRs and later decisions. Status PROPOSED/OPEN/APPROVED/REJECTED/DEFER
 | D17 | Repository visibility | Public repo holds only safe project planning and non-sensitive code/fixtures | OBSERVED public at discovery; proposed data-handling boundary |
 | D18 | Launch | No live changes until staged validation and explicit go/no-go | REQUIRED project constraint |
 | D19 | Distinct visual identity and anti-generic quality gate | Own SCCA civic-editorial contract, use real assets, sketch before code, review all templates and mobile; avoid default-card visual monoculture | REQUIRED user constraint; exact tokens/direction PROPOSED pending approval |
+| D20 | Modular promotion | Canonical records; editable slots, ordering, review, schedule and expiry; no autoplay | USER-DIRECTED, detailed rules PROPOSED |
+| D21 | Meetings to Watch | Prominent weekly edition, direct selected item links to issues, agendas and participation; distinct full calendar | USER-DIRECTED, workflow PROPOSED |
+| D22 | EveryAction | Reusable verified form bindings for advocacy, RSVP and support; hosted fallback and tested supported embeds | USER-DIRECTED, account capability UNKNOWN |
+| D23 | Coalitions | Discoverable partner directory, roles and reviewed initiatives/feature placement | USER-DIRECTED, permission/governance OPEN |
+| D24 | Member support | Persistent Donate, clear Join/Renew; no donation gate | USER-DIRECTED, program routes OPEN |
+
+See [07 Organizing hub](07-organizing-hub-and-action-modules.md) for priority, acceptance scenarios and proposed detailed requirements.
 
 ## 3. Next phase: read-only discovery checklist
 
@@ -110,8 +117,12 @@ Separate private manifest containing IDs/paths/details from sanitized public pla
 | PA11 | P1 | Search and browsing | Define intended filters, result ordering by content type, status and archive treatment; verify native search capability |
 | PA12 | P1 | Deliberate brand/visual system and craft review | Approved SCCA assets, reference board, color/type roles and token review, two distinct wireframes, actual mobile/edge state checks; reject generic composition |
 | PA13 | P2 | Impact and resource curation | Verify public historic achievements, partner credit and source links; proposed resource directory and review cadence |
-| PA14 | P2 | Future publication workflows | Define whether public Meetings to Watch/briefing can be reused from existing editorial workflow. No auto-publishing private draft or unreviewed feed |
+| PA14 | P2 | Future draft assistance | Explore import/generation of drafts from authorized input beyond MVP manually curated public edition; no auto-publishing private draft or unreviewed feed |
 | PA15 | P2 | Analytics and feedback | Choose aggregate metrics, safe data boundaries and feedback mechanism |
+| PA16 | P1 | Modular priorities and current actions | Preview scheduled placements; feature an event then initiative; expired action removed everywhere without duplication |
+| PA17 | P1 | Weekly agenda items and approved email/web workflow | Current and archived editions, exact linked items, sources, issues/actions; no old edition misrepresented or private email republished |
+| PA18 | P1 | Coalition and member support | Verified relationship roles, discoverable directory, partner-led feature, direct mobile Donate and Join/Renew path |
+| PA19 | P0 | Verify EveryAction integration | Inventory approved destinations and supported methods privately; confirm ownership and safe test plan; no live submission |
 
 P0 = avoid accuracy/service disruption or blocking foundational decision. P1 = central to the information-first redesign. P2 = refinement or later capability. Reprioritize based on audited dependencies.
 
@@ -119,7 +130,9 @@ P0 = avoid accuracy/service disruption or blocking foundational decision. P1 = c
 
 ### MVP (subject to planning approval)
 - Unified accessible navigation and search.
-- Compact information-first homepage with verified current priority and curated meetings/decisions.
+- Modular information/action-first homepage with reviewed, schedulable lead and secondary priorities; prominent current weekly edition and exact agenda item links.
+- Campaign/action pages and reusable approved EveryAction bindings, link baseline and tested supported embeds.
+- Coalition directory, attributed initiatives and partner/issue/event relations; persistent donate and clear join/renew routes.
 - Canonical issue page format plus related article linkages.
 - Reliable news/archive/issue browse pages.
 - Upcoming and past event distinction; active action expiry.
@@ -130,7 +143,7 @@ P0 = avoid accuracy/service disruption or blocking foundational decision. P1 = c
 
 ### Phase 2 (only if proven valuable)
 - Rich decision timeline, outcome records and region/jurisdiction hub pages.
-- Public weekly briefing archive and deeper Board Watcher educational toolkit.
+- Deeper Board Watcher educational toolkit and optional weekly briefing draft assistance; the dated public weekly archive is part of MVP.
 - Improved search indexing/synonyms, bilingual support, richer resource directory.
 - Safe publication integration from separately maintained public data sources with editorial review.
 - Public-facing verified aggregate outcomes and report-card interface, only if approved methodology/evidence available.
@@ -159,7 +172,7 @@ P0 = avoid accuracy/service disruption or blocking foundational decision. P1 = c
 
 ## 7. Review questions for SCCA
 
-- Are current issues and local government monitoring more central than events/news, or should they receive equal weight? Which task usually brings people back?
+- Which action, issue, meeting, event or coalition records should be eligible for featured placement and who reviews them? Which organizing task usually brings people back? News supports, rather than defines, this hub.
 - Is “Meetings & Decisions” clear, or should “Meetings to Watch” be the prominent public label? Does Elections need a permanent main-nav place?
 - How much public historical research and source documentation belongs on the website? Which records should remain internal?
 - What is the minimum editorial data staff can realistically maintain each week?
@@ -172,4 +185,4 @@ P0 = avoid accuracy/service disruption or blocking foundational decision. P1 = c
 
 ## 8. Immediate recommended next task
 
-Complete P1: observe the existing WordPress admin in a read-only session, produce a private inventory of implementation dependencies and a sanitized content/migration map. Then prioritize actual current public issues and design two low-fidelity desktop/mobile homepage variants and one issue/meeting pair. Do not build the theme yet. This keeps planning grounded in both the public experience and the actual existing WordPress workflow.
+Complete P1: observe the existing WordPress admin in a read-only session, produce a private inventory of implementation dependencies and a sanitized content/migration map. Then model real approved public issues, a weekly edition, selected agenda items, actions and a coalition initiative. Design two low-fidelity desktop/mobile organizing-home variants and one issue/meeting/action flow; verify current form workflows privately. Do not build the theme yet. This keeps planning grounded in both the public experience and the actual existing WordPress workflow.

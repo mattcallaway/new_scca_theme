@@ -2,7 +2,7 @@
 
 **Status:** proposal for planning review. No specific SCCA position, design or implementation is approved by this document.
 
-## 1. Product concept: a civic information hub
+## 1. Product concept: an organizing hub
 
 A great SCCA website starts with three questions:
 
@@ -10,7 +10,7 @@ A great SCCA website starts with three questions:
 2. What does SCCA think, why, and what evidence supports it?
 3. What can I do, and when?
 
-The homepage is the front door; issue pages become the durable body of knowledge. News and updates provide chronology; meetings, alerts and events supply opportunities; election pages clearly express approved decisions by cycle. Organizational and history pages provide credibility. Every element should be useful to at least one resident task.
+The homepage is the organizing front door; issue pages become durable knowledge connected to active campaigns, weekly selected agenda items, events and coalition work. Updates provide chronology, not the site’s central structure. Election pages clearly express approved decisions by cycle. Membership support is a persistent route. See [07 Organizing hub](07-organizing-hub-and-action-modules.md) for the user-directed requirements and module model. Organizational and history pages provide credibility. Every element should be useful to at least one resident task.
 
 Do not make an internal political research database publicly accessible through this site. A future approved publishing interface could reuse selected, source-verified public information from other projects, but the public site is not their back end.
 
@@ -27,8 +27,8 @@ These are task-oriented design hypotheses, not personas inferred from analytics,
 | Reporter, student or researcher | Search -> issue, article or archived election -> source links and chronology | Can distinguish public evidence, SCCA analysis and verified outcome |
 | Volunteer | Take Action -> Board Watchers, events or volunteer | Knows scope of involvement, next step and expected commitment |
 | Donor / existing member | Donate or membership -> approved existing payment/renewal flow | Identifies recipient, contribution options and confirmation; can navigate back |
-| Local partner | About -> coalitions/partners -> public contact/event | Knows ways to collaborate without implying automatic agreement on all issues |
-| Staff/editor | admin -> create a record once -> preview and publish -> appears in relevant archives/home automatically | No editing four disconnected modules or duplicating dates and CTAs |
+| Local partner | Coalitions -> partner/initiative -> public contact, issue, action or event | Knows ways to collaborate without implying automatic agreement on all issues |
+| Staff/editor | admin -> create a record once -> select placement, preview and publish -> appears in relevant archives/modules automatically | No editing four disconnected modules or duplicating dates and CTAs |
 
 Validate with actual observed tasks and voluntary usability sessions. Do not create individually targeted political experiences.
 
@@ -41,22 +41,25 @@ Keep top-level labels short. Use persistent search, a clear Donate button and mo
 | Issues | Explore topics; active issues; all issues; archive; issue detail |
 | Meetings & Decisions | Curated Meetings to Watch; full local government calendar; Board Watchers; how to comment; decisions archive (later) |
 | Elections | Current cycle; endorsed candidates and ballot positions; election archive; endorsement process explanation |
-| News | News, statements, policy updates, stories, filter by topic/jurisdiction, all articles |
+| Events | Upcoming SCCA, joint and partner-led events; past events |
+| Coalitions | Partner directory, joint and partner-led initiatives, related issues/events/actions |
+| News / Updates (secondary candidate) | Statements, policy updates, stories, filter by topic/jurisdiction, all articles |
 | Take Action | Current alerts, volunteer, Board Watchers, events, subscribe; jobs if appropriate |
 | About | Mission, organizing, history, victories, staff & board, land acknowledgement, coalition/resource links, contact |
-| Donate | Single persistent CTA; membership/ways to give/renew within the approved flow |
+| Donate / Membership | Persistent Donate CTA; clear Join/Renew route and approved support flow |
 
-Home via linked logo. Potential utility navigation includes Events, Contact, Resources, Subscribe. Do not hide major content behind an icon alone; search must carry accessible text. Make all previously accessible top-level destinations reachable. Whether Events needs primary navigation and whether Meetings and Elections fit in the final header should be tested with actual tasks. Keep election access year-round; use timing to decide prominence rather than relabeling it repeatedly.
+Home via linked logo. Potential utility navigation includes Contact, Resources, Subscribe and News/Updates. Do not hide major content behind an icon alone; search must carry accessible text. Make all previously accessible top-level destinations reachable. Test how Events, Meetings, Coalitions and Elections fit in the final header without burying their routes. Keep election access year-round; use timing to decide prominence rather than relabeling it repeatedly.
 
 ### Proposed route tree (not a migration map)
 
 Existing URLs take precedence. Introduce new routes only after collision check and redirect planning.
 
-- / (editorial briefing)
+- / (modular organizing hub)
 - /issues/ (hub)
   - /issues/topic/{topic}/ (browse topic)
   - /issues/{issue-slug}/ (canonical issue)
 - /meetings/ (curated weekly brief)
+  - /meetings/week/{week}/ (stable published edition and item anchors; provisional)
   - existing /city-county-board-calendar/ (all meetings)
   - /meetings/{record}/ (if canonical local meeting objects are justified)
   - /board-watchers/ (participation guide)
@@ -66,7 +69,8 @@ Existing URLs take precedence. Introduce new routes only after collision check a
 - /news/ (or retain existing /topics/news/ as canonical)
   - existing article slugs (leave intact)
 - /events/ (upcoming/past index; resolve with existing /topics/events/)
-- /take-action/ (current opportunities)
+- /take-action/ (current opportunities and campaigns)
+- /coalitions/ (partner directory and initiatives; proposed)
 - /about-us/ (existing hub)
   - existing subordinate paths
 - /our-victories/ (existing)
@@ -80,20 +84,19 @@ Never implement overlapping WordPress rewrite paths without a route collision au
 
 ## 4. Homepage information hierarchy
 
-Editorial priority, not a fixed grid. Proposed modules in order:
+Proposed modular organizing hierarchy, not fixed design. See [07](07-organizing-hub-and-action-modules.md) for placement rules, lifecycle, fallback and examples.
 
-1. **Header:** existing logo with readable organization name, main navigation, search, donate.
-2. **Compact mission/introduction:** plain-language SCCA purpose (approved wording pending), accompanied by a local image only if it does not delay the briefing. Short path to About.
-3. **Happening now:** one featured current issue or timely public decision (manual selection from approved records with expiration), latest verified date, plain-language stakes, one action or read-more path. If no selected feature, use up to three current issues, not an empty giant banner.
-4. **This week in local government:** up to three verified upcoming, editorially selected agenda items or meetings. Show jurisdiction, day, time or “time to be confirmed,” decision subject and action deadline if applicable. Link to full civic calendar. Do not imply that the complete feed is SCCA's selected priorities.
-5. **Explore issues:** up to six verified active issue records grouped or decorated by topic, with short summary and status. If no active issue is verified, label as recent coverage rather than inventing an active campaign.
-6. **Latest updates:** 3–5 unique recent articles, each linked to relevant issue where available. Use real publish date and editorially written summary; do not render the same post again elsewhere.
-7. **Take action / upcoming events:** active public-comment alerts, volunteer, subscribe, future events only. Past events move to archive automatically.
-8. **Election module:** during an active election cycle, featured current dated recommendations can occupy section 3 or 4; otherwise a link to the archived cycle, outcomes if verified, and the standing Elections index. Do not expose stale Vote Yes/No calls as live guidance.
-9. **Impact and support:** one verified outcome/story with partner credit and a clear link to membership/donate, plus participation alternatives.
-10. **Footer:** consolidated site directory, address/contact only as approved, organizational links and disclosures, privacy and accessibility, copyright, membership/subscription.
+1. **Header:** identity, action-oriented routes, search, persistent Donate and clear Join/Renew path.
+2. **Priority feature:** one curated eligible issue, action campaign, decision, event or coalition initiative, with plain stakes, verified state and specific CTA or educational link.
+3. **Meetings to Watch This Week:** prominent current published weekly edition and selected agenda items, with official body/date/time, exact item, summary and why it matters, related issue, source and participation path; link the edition and separate full calendar. Label past editions and missing current edition honestly.
+4. **Take Action:** active reviewed actions with purpose and verified deadline, including approved EveryAction email advocacy/meeting participation or signup destinations when available.
+5. **Current issues:** durable issue and campaign index; compact text-first summaries, status and next milestone.
+6. **Upcoming events and coalition work:** verified events, featured joint/partner-led initiatives with explicit roles, and links to full directories.
+7. **Member support:** visible Join/Renew/Donate and participation alternatives, with a verified impact story when useful.
+8. **Updates, elections, educational resources:** contextual, unique dated information; use current election guidance where verified, never old endorsements as current calls to action.
+9. **Footer:** site directory, approved support/contact/disclosure links, subscription and privacy/accessibility.
 
-No duplicate canonical record between modules unless the repetition is an explicit related link rather than a repeated card. If modules have no content, collapse them gracefully or use a meaningful empty state. A fresh homepage should not require custom layout edits every week.
+Staff can select, reorder and schedule eligible records without layout code. The weekly meeting route, support and primary navigation remain visible as priorities shift. Avoid autoplay and duplicate canonical cards. Respect publication and real-world expiry/cancellation independently of promotion, preview changes, and collapse optional empty regions. News is supporting content, not the primary product.
 
 ## 5. Taxonomies and semantic separation
 
@@ -130,9 +133,14 @@ Use native WP title, slug, excerpt, body, revisions, featured image, publish dat
 | Election cycle | A dated archive and source of truth for current election views | election date/type, jurisdiction scope, cycle label, publication status, reviewed date | race/measure records, slate, guide, verified official result links |
 | Endorsement | A dated organizational position, not inherently an ongoing campaign | cycle ID, race/measure ID, jurisdiction/district, type, public approved position (endorse/support/oppose/no position as appropriate), rationale, public announcement date/link, phase | approved related article, result from official source, outcome status; no private voter, supporter or questionnaire records |
 | Outcome / victory | Verified outcome and SCCA's role, not simply a promotional statistic | title, date, outcome, public source, contribution wording, attribution, current significance | issue and related updates, partner credit; partial/ongoing status |
+| Campaign/initiative | Organized effort with actionable purpose | title, issue, owning organization, public purpose, state, review, timeframe | action, meeting, event, partner |
+| Weekly edition | Reviewed current-week agenda selection | week/date range, publication/review state, ordered item references | stable item anchors, prior editions |
+| Partner | Discoverable public coalition relationship | approved public name, description, website, relationship verification, review | dated role, initiative, issue, event |
+| Form binding | Reusable approved action destination | purpose/type, verified hosted URL, supported method, owner, review | actions/events/support; never submissions |
+| Placement | Configurable priority slot | record reference, slot, order, schedule/expiry, approval | eligible issue, campaign, action, meeting, event or coalition initiative |
 | Resource | Directory listing or how-to reference | title, descriptive destination, kind, jurisdiction/topic if relevant, verified date | organization, issue, accessibility or public process notes |
 
-Position, election cycle, outcome and resource may initially be structured fields/blocks or pages. Do not create unnecessary standalone record types for a small archive. Start with two or three repeatable content types and add others when editorial workflow and volume justify it. Never automatically generate endorsements from candidate surveys, outcomes from articles, or official approval from publishing status.
+Position, election cycle, outcome and resource may initially be structured fields/blocks or pages. Do not create unnecessary standalone record types for a small archive. Choose the minimum implementation after piloting these concepts; placement, form binding, campaign or partner relationship may be structured fields rather than separate CPTs. Do not omit organizing capabilities merely to minimize types. Never automatically generate endorsements from candidate surveys, outcomes from articles, or official approval from publishing status.
 
 ### Relationship example (hypothetical shape, not policy status)
 
@@ -180,6 +188,6 @@ The system may auto-hide expired CTAs and time-sensitive homepage placement, but
 3. Confirm current vs historical election conventions, public announcement approval, and outcome source policy.
 4. Determine owning editor and review cadence by record kind. Use a small workflow, not an enterprise newsroom process.
 5. Inventory the existing calendar and rebuild only if preservation with better presentation is infeasible.
-6. Clarify which newsletters/weekly briefs are intended for public archival publication. If not public, do not publish automatically.
+6. Establish the authorized public Meetings to Watch edition and item-link workflow with approved public summaries only. Keep personalized email, private data and unapproved drafts out; do not auto-send or auto-publish.
 7. Confirm whether bilingual or multilingual support is in scope and who would review translations.
 8. Decide what content to keep unchanged, refresh, consolidate, archive, or redirect. Preserve direct links by default.

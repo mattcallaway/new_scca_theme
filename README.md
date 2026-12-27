@@ -1,4 +1,4 @@
-# Sonoma County Conservation Action | Information-first WordPress redesign
+# Sonoma County Conservation Action | Information- and action-first WordPress redesign
 
 **Status: discovery and planning only. Started December 27, 2026.**
 
@@ -8,18 +8,18 @@ This repository is the design and planning workspace for [scconservationaction.o
 
 Make SCCA's website the easiest place for Sonoma County residents to understand local environmental issues, see what decisions are coming, discover SCCA's documented positions and find a meaningful way to participate.
 
-Build a living civic information hub with a recognizable SCCA identity, not just a nonprofit brochure, a timeline of unrelated posts, or a donation funnel. Residents should understand why an issue matters before they are asked to act. Members should be able to find timely opportunities to organize. The website should be useful even when a visitor cannot give money.
+Build a living, member-supported organizing hub for action, coalition building and public education, with a recognizable SCCA identity. It is not a newspaper, brochure, post feed or donation funnel. Education and participation are coequal; current priorities, this week’s selected agenda items, active campaigns, events, coalition work and support routes are visible and connected. Modular promotion lets staff move approved records into prominence without recreating them. Membership and donation remain easy to find, and people can participate without giving. See [07 Organizing hub](docs/07-organizing-hub-and-action-modules.md) for the user-directed requirements and proposed workflow.
 
 ## Design principles
 
 - Information first; photography in support of the content rather than competing with it.
 - Distinct original SCCA civic-editorial identity is a required design gate. Read [DESIGN.md](DESIGN.md) before visual work; reject generic AI-default layouts, redundant UI copy and decorative filler.
-- Clear purpose, current priorities, next decisions, evidence and concrete action.
+- Clear purpose, flexible current priorities, next decisions, evidence and concrete action; weekly meeting items link to relevant issues and approved actions.
 - Give each issue, event, and endorsement a canonical home; relate news and updates to it instead of duplicating content.
 - Clearly distinguish active, historical, closed, and unknown states. Never treat old advocacy as a current position without review.
 - Accessible, responsive, fast, searchable, and resilient when integrations fail.
 - Sustainable editing for a small organizing team. Avoid one-off homepage HTML and page-builder dependence.
-- Protect existing permalinks, archives, and established donation/RSVP workflows.
+- Protect existing permalinks, archives, and established donation/RSVP workflows. Reuse approved EveryAction form links and supported embeds; make coalition partners and initiatives discoverable.
 - No sensitive data in this public repository. Store backend inventory, private member records, credentials, unpublished materials and internal organizational decisions in appropriately restricted locations.
 
 ## Planning documents
@@ -32,6 +32,7 @@ Build a living civic information hub with a recognizable SCCA identity, not just
 | [04 Technical architecture and migration](docs/04-technical-architecture.md) | Theme/plugin boundary, editorial workflow, integrations, staged migration and QA |
 | [05 Roadmap and decisions](docs/05-roadmap-and-decisions.md) | Planning sequence, prioritized backlog, decisions, acceptance criteria |
 | [06 Design research and review](docs/06-design-research-and-review.md) | User-supplied design references, original design exploration, quality gates |
+| [07 Organizing hub and action modules](docs/07-organizing-hub-and-action-modules.md) | Primary product direction, modular promotion, weekly meetings, EveryAction, coalitions, membership, acceptance tests |
 | [DESIGN.md](DESIGN.md) | Project visual contract, candidate token values, editorial composition, anti-generic standards |
 | [AGENTS.md](AGENTS.md) | Standing project-specific instructions for future agents and reviews |
 

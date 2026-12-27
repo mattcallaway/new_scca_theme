@@ -1,14 +1,14 @@
-# SCCA design contract | Local civic editorial
+# SCCA design contract | Grassroots organizing hub
 
-**Version 0.1, December 27, 2026.** Planning specification. The user's requirement for distinct, non-generic design is binding. The creative choices and sample tokens below are proposed for review, not approved brand standards. No theme implementation or live-site changes.
+**Version 0.2, December 27, 2026.** Planning specification. The user's requirement for distinct, non-generic design is binding. The creative choices and sample tokens below are proposed for review, not approved brand standards. No theme implementation or live-site changes.
 
 ## 1. Identity and purpose
 
-SCCA is a long-established local environmental and grassroots political organizing organization. Its website should read as a useful, independent civic publication: informed, local, clear, engaged, and genuinely human. The visitor should identify the organization's purpose and see a relevant local issue or decision quickly. It should remain valuable even if the visitor never donates, subscribes, or volunteers.
+SCCA is a long-established local environmental and grassroots political organizing organization. Its website should work as a useful, independent organizing hub for public education, action and coalition building: informed, local, clear, engaged, and genuinely human. The visitor should identify the organization's purpose, see a relevant local issue or decision and know how to take meaningful action quickly. It should remain valuable even if the visitor never donates, subscribes, or volunteers.
 
-**Working art direction:** local civic editorial. Combine the visual authority of a thoughtful regional newspaper, the practical detail of a civic calendar and the warmth of actual grassroots organizing. Use SCCA's own name, existing logo and real organizational assets as the starting materials. References supply principles, not templates, proprietary layouts or visual assets to reproduce.
+**Working art direction:** a distinctive grassroots organizing hub using local civic editorial craft. Use practical schedule and issue hierarchies, specific actions, recognizable graphic identity, and the warmth of actual grassroots organizing. This is not a newspaper; editorial clarity is a technique, not the product. Use SCCA's own name, existing logo and real organizational assets as the starting materials. References supply principles, not templates, proprietary layouts or visual assets to reproduce.
 
-- Lead with useful substance: headline, current issue, upcoming decision, source, dated status.
+- Lead with useful substance: current priority, stakes, upcoming decision, source, dated status and a meaningful action. Membership/donation and coalition routes stay easy to find.
 - Let text hierarchy, alignment, meaningful white space, and editorial rules organize the page. Most content is not a card.
 - Use locally relevant photographs with provenance, rather than generic nature/people stock images or generated photographs of supposedly real events. Where useful original illustrations are proposed, label them honestly.
 - Keep the site recognizable across homepage, article, issue, meeting, election, event, resources and participation pages. Consistency is about the visual system, not making every page the same.
@@ -64,19 +64,19 @@ First pairing to evaluate: **Source Serif 4** for editorial titles, feature head
 
 ## 3. Layout families (distinct jobs, common visual language)
 
-### Homepage: local civic briefing
+### Homepage: modular organizing front door
 
-Compact header with readable SCCA identity, useful navigation, search and a clear Donate control. A concise organizational identifier or mission line when helpful, not a slogan-heavy pitch.
+Compact header with SCCA identity, action-oriented navigation, search, visible Donate and a clear Join/Renew route. Use a compact approved mission identifier where helpful.
 
-Desktop: lead issue, article or verified decision in a wider editorial column, paired with a narrow time-based Meetings to Watch briefing. Headline, meaningful context and explicit next action where applicable. A photograph may accompany the lead if relevant. When no current verified feature is available, use recent coverage with dates, no invented urgency.
+Desktop: a curated lead issue, campaign, meeting item, event or coalition initiative with useful stakes, dated status and a specific action or relevant educational link; paired with a prominent Meetings to Watch This Week area linking selected agenda items, issue context and official participation information. A relevant real photo is optional. When no verified lead exists, use eligible reviewed records or a concise fallback without false urgency.
 
-Below: compact issue directory and latest story lists separated by rules; upcoming actions/events and current election items when verified; one attributable organizing/victory story and unobtrusive participation/support links. Avoid a collection of stacked full-width promo bands. Do not repeat the same item across multiple “latest” modules.
+Below: active actions, compact issue directory, upcoming events, coalition initiatives and support; unique contextual updates and election guidance where relevant. Modules may be reordered/featured according to reviewed priorities, but weekly meetings and support routes remain accessible. Staff select reusable records with scheduling, expiration and validation; no custom homepage HTML, duplicate cards, autoplay or carousels. See [organizing hub](docs/07-organizing-hub-and-action-modules.md) for placement policy.
 
-Mobile: preserve the same task order (lead, upcoming decisions, issues, updates, participation); make meeting and archive routes accessible early. A concise linked logo and functioning menu; no sticky overlay consuming the viewport. Long headings, no image and no selected meetings must still look intentional.
+Mobile: follow the same semantic task order, including actionable next steps and meetings early. Keep giving clearly discoverable in header/mobile navigation. Long titles, no image, no current weekly edition and expired actions must still look intentional.
 
-### Issue page: durable public dossier
+### Issue and campaign page: understand and act
 
-Title, geography, meaningful status and last review; summary of stakes; next verified decision or last known milestone; clearly attributed SCCA position or documented activity; source links; chronological updates. Use a main reading column and modest supporting index/timeline at wide widths. On small screens, inline relevant source/next-decision information in task order. No fake metrics, status badges without source, or identical cards for every source.
+Title, geography, meaningful status and last review; summary of stakes; next verified decision or last known milestone; clearly attributed SCCA position or documented activity; source links; chronological updates. Place active verified campaign actions and linked agenda items early, alongside clear priorities; show coalition roles. Use a main reading column and modest supporting index/timeline at wide widths. On small screens, inline relevant source/next-decision information in task order. No fake metrics, status badges without source, or identical cards for every source.
 
 ### Meeting/decision brief: compact civic agenda
 
@@ -94,9 +94,13 @@ Dates, election cycle, jurisdiction, race or measure, documented recommendation/
 
 Date/time, venue, host, details, active RSVP/action status. The visual priority is actual opportunity and meaningful deadline. Closed items remain readable in archive with no stale CTA. One primary action per purpose, not repeated identical “learn more” or “get involved” buttons.
 
+### Coalition and partner work
+
+A discoverable directory with clear public relationship roles, partner-led or joint initiatives, relevant issues, events, and appropriate external links. Use real approved partner identity; avoid a decorative logo wall or implied blanket endorsement. Partner records can occupy featured placement with clear attribution.
+
 ### About, history and support
 
-Real people, events and institutional history; approved public language and correctly attributed contributions. Use dated records/photographs for history, avoid giant unlabeled statistic strips, decorative awards, quote walls or AI illustrations implying real field work. Keep trusted support links and approved donation language. Design specificity comes from organization, geography, history and work.
+Real people, events and institutional history; approved public language and correctly attributed contributions. Use dated records/photographs for history, avoid giant unlabeled statistic strips, decorative awards, quote walls or AI illustrations implying real field work. Keep persistent Donate and accessible Join/Renew routes, trusted support links and approved donation language. No donation gate or intrusive popup. Design specificity comes from organization, geography, history and work.
 
 ## 4. Components and motion (semantic before cosmetic)
 
@@ -155,4 +159,5 @@ For each later visual prototype or pull request, run the design review in [docs/
 
 ### Change log
 
+- 2026-12-27: User clarified action, coalition building and education as the purpose, not newspaper publication. Updated product and layout hierarchy; retained deliberate editorial craft and candidate tokens. See [organizing hub](docs/07-organizing-hub-and-action-modules.md).
 - 2026-12-27: Added design contract in response to user's requirement for recognizable human art direction and provided anti-generic design references. Proposed local civic editorial direction and candidate tokens; exact visual assets/fonts and layout approval remain pending. No external skills installed.
