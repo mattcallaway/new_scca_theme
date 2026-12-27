@@ -66,7 +66,7 @@ Build a living, member-supported organizing hub for action, coalition building a
 
 Start with [a staff walkthrough](docs/27-command-center-week.md) to see how one revised agenda affects the homepage, two decisions and an email already sent. [Meeting sources](docs/26-meeting-sources.md) covers feed checks, year filters, missing meetings and a private comparison trial. [Weekly edition](docs/28-weekly-edition.md) connects the ten calendar leads, issue histories, EveryAction sections, corrections and Board Watcher follow-up.
 
-The proposed first exercise is a manual rehearsal with two items at one meeting. These notes introduce no new scheduled jobs, publishing behavior or email integration.
+**Updated pilot proposal.** [Local action](docs/29-local-action.md) connects the jurisdiction picker, agenda items and staff-pinned issues to talking points and approved campaigns. [Weekly companion import](docs/30-edition-import.md) starts from the existing LLM-assisted email workflow. Rehearse a paired email and JSON upload with two items at one meeting and a standing issue before automating collection. These are planning notes only.
 
 | Document | Purpose |
 |---|---|
