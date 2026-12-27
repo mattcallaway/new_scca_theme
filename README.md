@@ -62,6 +62,12 @@ Build a living, member-supported organizing hub for action, coalition building a
 
 ## Planning documents
 
+### December 27, 2026 · Proposed weekly organizing workflow
+
+Start with [a staff walkthrough](docs/27-command-center-week.md) to see how one revised agenda affects the homepage, two decisions and an email already sent. [Meeting sources](docs/26-meeting-sources.md) covers feed checks, year filters, missing meetings and a private comparison trial. [Weekly edition](docs/28-weekly-edition.md) connects the ten calendar leads, issue histories, EveryAction sections, corrections and Board Watcher follow-up.
+
+The proposed first exercise is a manual rehearsal with two items at one meeting. These notes introduce no new scheduled jobs, publishing behavior or email integration.
+
 | Document | Purpose |
 |---|---|
 | [01 Current-site audit](docs/01-current-site-audit.md) | Public evidence, route inventory, strengths, issues, and review boundaries |
