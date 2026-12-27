@@ -2,7 +2,7 @@
 
 **Mobile-first requirement.** Design every public page, external form journey and WordPress staff workflow for phones first. Preserve full functionality on larger screens. See [mobile acceptance tests](docs/10-mobile-first.md).
 
-**Version 0.4, December 27, 2026.** Planning specification. The user's requirement for distinct, non-generic design is binding. The creative choices and sample tokens below are proposed for review, not approved brand standards. No theme implementation or live-site changes.
+**Version 0.4, December 27, 2026.** Design specification for the staging prototype. The user's requirement for distinct, non-generic design is binding. The creative choices and sample tokens below are proposed for review, not approved brand standards. See the staging guide for implementation status.
 
 ## 1. Identity and purpose
 

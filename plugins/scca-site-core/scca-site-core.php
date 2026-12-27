@@ -1,0 +1,129 @@
+<?php
+/**
+ * Plugin Name: SCCA Site Core
+ * Description: Organizing records, manual Meetings to Watch and homepage controls.
+ * Version: 0.1.0
+ * Requires PHP: 8.1
+ * Requires at least: 6.6
+ * Text Domain: scca-site-core
+ */
+defined('ABSPATH') || exit;
+
+function scca_types() {
+    return [
+        'scca_issue'=>__('Issues','scca-site-core'),
+        'scca_action'=>__('Take Action','scca-site-core'),
+        'scca_meeting'=>__('Meetings','scca-site-core'),
+        'scca_event'=>__('Events','scca-site-core'),
+        'scca_partner'=>__('Coalitions','scca-site-core')
+    ];
+}
+function scca_register() {
+    foreach (scca_types() as $type=>$label) {
+        register_post_type($type, [
+            'label'=>$label,'public'=>true,'show_in_menu'=>'scca','show_in_rest'=>true,
+            'has_archive'=>true,'rewrite'=>['slug'=>'organize/'.substr($type,5),'with_front'=>false],
+            'supports'=>['title','editor','excerpt','thumbnail','revisions','author']
+        ]);
+    }
+}
+add_action('init','scca_register');
+register_activation_hook(__FILE__,function(){ scca_register(); flush_rewrite_rules(false); });
+register_deactivation_hook(__FILE__,function(){
+    foreach(array_keys(scca_types()) as $type) unregister_post_type($type);
+    flush_rewrite_rules(false);
+});
+
+function scca_info($id,$key) {
+    return (string)get_post_meta($id,'_scca_'.$key,true);
+}
+function scca_clock() {
+    return current_datetime()->setTimezone(new DateTimeZone('America/Los_Angeles'));
+}
+function scca_valid_date($str) {
+    $d=DateTimeImmutable::createFromFormat('!Y-m-d',$str);
+    return $d && $d->format('Y-m-d')===$str;
+}
+function scca_open($id) {
+    if (!isset(scca_types()[get_post_type($id)]) || get_post_status($id)!=='publish' ||
+        get_post_field('post_password',$id) || scca_info($id,'paused')) return false;
+    $today=scca_clock()->format('Y-m-d');
+    $date=scca_info($id,'date');
+    if (in_array(get_post_type($id),['scca_meeting','scca_event'],true) && (!$date || $date<$today)) return false;
+    $end=scca_info($id,'end');
+    return !$end || $end >= $today;
+}
+function scca_records($type,$limit=0) {
+    $q=['post_type'=>$type,'post_status'=>'publish','has_password'=>false,'posts_per_page'=>-1,'no_found_rows'=>true];
+    if(in_array($type,['scca_meeting','scca_event'],true)){
+        $q+=['meta_key'=>'_scca_date','meta_value'=>scca_clock()->format('Y-m-d'),'meta_compare'=>'>=','orderby'=>'meta_value','order'=>'ASC'];
+    }
+    $rows=array_values(array_filter(get_posts($q),fn($r)=>scca_open($r->ID)));
+    if(isset($q['meta_key'])) usort($rows,fn($a,$b)=>scca_info($a->ID,'date').(scca_info($a->ID,'time')?:'99') <=> scca_info($b->ID,'date').(scca_info($b->ID,'time')?:'99'));
+    return $limit?array_slice($rows,0,$limit):$rows;
+}
+function scca_week(){
+    $end=scca_clock()->modify('sunday this week')->format('Y-m-d');
+    return array_filter(scca_records('scca_meeting'),fn($r)=>scca_info($r->ID,'watch') && scca_info($r->ID,'date')<=$end);
+}
+function scca_fields($type) {
+    $f=[];
+    if(in_array($type,['scca_event','scca_meeting'],true)){
+        $f=['date'=>['date','Date (Pacific)'],'time'=>['time','Start time · leave blank if unknown'],'place'=>['text','Location or online instructions']];
+    }
+    if($type==='scca_meeting') $f+=[
+        'watch'=>['checkbox','Include in Meetings to Watch during its week'],
+        'item'=>['text','Agenda item number and official title'],'source'=>['url','Official agenda URL'],
+        'why'=>['textarea','Why it matters · public annotation']
+    ];
+    if($type!=='scca_issue') $f['issue']=['scca_issue','Related issue'];
+    if($type!=='scca_action') $f['action']=['scca_action','Related action'];
+    if($type!=='scca_partner') $f['partner']=['scca_partner','Partner or cohost'];
+    $f+=['url'=>['url','Public HTTPS link or EveryAction form'],'label'=>['text','Link text'],
+        'end'=>['date','Last active day (inclusive, Pacific)'],'paused'=>['checkbox','Pause homepage and participation link'],
+        'note'=>['textarea','Private staff note · editors only']];
+    return $f;
+}
+function scca_link($v) {
+    return str_starts_with($v,'https://') && wp_parse_url($v,PHP_URL_HOST) ? esc_url_raw($v,['https']) : '';
+}
+function scca_picker($name,$value,$types) {
+    echo '<select style="max-width:100%" name="'.esc_attr($name).'"><option value="">—</option>';
+    foreach(get_posts(['post_type'=>$types,'post_status'=>'publish','has_password'=>false,'posts_per_page'=>-1,'orderby'=>'title','order'=>'ASC']) as $r)
+        printf('<option value="%d" %s>%s</option>',$r->ID,selected($r->ID,$value,false),esc_html(get_the_title($r).' · '.scca_types()[$r->post_type].' '.scca_info($r->ID,'date')));
+    echo '</select>';
+}
+add_action('add_meta_boxes',function(){
+    if(!current_user_can('edit_others_posts')) return;
+    add_meta_box('scca-details','SCCA · Organizing details',function($post){
+        wp_nonce_field('scca_record_'.$post->ID,'scca_token');
+        foreach(scca_fields($post->post_type) as $key=>[$kind,$title]){
+            $name='scca_values['.$key.']';
+            $v=scca_info($post->ID,$key);
+            echo '<p><label><strong>'.esc_html($title).'</strong><br>';
+            if(isset(scca_types()[$kind])) scca_picker($name,$v,$kind);
+            elseif($kind==='textarea') printf('<textarea rows="3" class="widefat" name="%s">%s</textarea>',$name,esc_textarea($v));
+            else printf('<input type="%s" name="%s" value="%s" %s>',$kind,$name,$kind==='checkbox'?'1':esc_attr($v),$kind==='checkbox'?checked($v,'1',false):'class="widefat"');
+            echo '</label></p>';
+        }
+    },array_keys(scca_types()),'normal','high');
+});
+add_action('save_post',function($id,$post){
+    if(!isset(scca_types()[$post->post_type],$_POST['scca_token'],$_POST['scca_values']) ||
+       wp_is_post_autosave($id) || !current_user_can('edit_others_posts') || !current_user_can('edit_post',$id) ||
+       !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['scca_token'])),'scca_record_'.$id)) return;
+    $data=wp_unslash($_POST['scca_values']);
+    foreach(scca_fields($post->post_type) as $key=>[$kind]){
+        $v=isset($data[$key]) && is_string($data[$key])?trim($data[$key]):'';
+        $v=match($kind){
+            'url'=>scca_link($v),'date'=>scca_valid_date($v)?$v:'',
+            'time'=>preg_match('/^([01][0-9]|2[0-3]):[0-5][0-9]$/D',$v)?$v:'',
+            'checkbox'=>$v?'1':'','textarea'=>sanitize_textarea_field($v),
+            'text'=>sanitize_text_field($v),
+            default=>absint($v) && get_post_type(absint($v))===$kind?absint($v):''
+        };
+        update_post_meta($id,'_scca_'.$key,wp_slash((string)$v));
+    }
+},10,2);
+require_once __DIR__.'/admin.php';
+require_once __DIR__.'/display.php';

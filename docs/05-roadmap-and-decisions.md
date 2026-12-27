@@ -6,7 +6,7 @@
 
 **Planning baseline:** December 27, 2026. All stages after planning are contingent on explicit approval. No live deployment timeline is promised.
 
-## 1. Project sequence
+**Development update.** The user authorized development on December 27. See [0.1.0 staging guide](13-staging-0.1.0.md). Earlier planning gates remain historical context. The first build uses the hybrid theme option.\n\n## 1. Project sequence
 
 | Stage | Deliverable | Exit gate |
 |---|---|---|

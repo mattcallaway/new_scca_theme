@@ -1,7 +1,6 @@
 # Project instructions for design and development agents
 
-This repository concerns the information-first redesign of Sonoma County Conservation Action's WordPress website. It is in **planning only** until the user explicitly approves a prototype or implementation stage. Do not activate a theme, edit live WordPress content/settings, publish, migrate data, install tools or change integrations under planning authorization.
-
+Development of the staging prototype is authorized. See [current scope](docs/13-staging-0.1.0.md). Keep production deployment, real transactions, server changes and migration separate. Exclude private uploads, backups and credentials from Git.\n
 Read in order:
 1. [README.md](README.md) for project goals and status.
 2. [DESIGN.md](DESIGN.md) for the SCCA design contract, deliberate visual vocabulary and prohibited generic defaults.

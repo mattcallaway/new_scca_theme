@@ -1,0 +1,5 @@
+/dist/
+/theme/scca-action/logo.webp
+*.zip
+*.gz
+.env

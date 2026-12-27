@@ -1,0 +1,83 @@
+/*
+Theme Name: SCCA Action
+Version: 0.1.0
+Requires at least: 6.6
+Requires PHP: 8.1
+Text Domain: scca-action
+Description: Responsive Sonoma County organizing theme for SCCA Site Core.
+*/
+*{box-sizing:border-box}
+:root{--ink:#103f32;--leaf:#116c36;--paper:#f6f6eb;--rule:#c6d6cd}
+body{margin:0;font:1.08rem/1.58 system-ui,sans-serif;color:#22372f;overflow-wrap:anywhere}
+a{color:var(--leaf);font-weight:650;text-underline-offset:.21em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #ba5804;outline-offset:4px}
+img{max-width:100%;height:auto}
+.wrap{width:min(90%,1220px);margin-inline:auto}
+.skip{position:absolute;left:-100vw}.skip:focus{left:8px;top:8px;background:white;z-index:10;padding:12px}
+.bar,.calls,.sectionhead,.foot .wrap,.support .wrap{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.mast{border-bottom:1px solid var(--rule)}
+.bar{position:relative;min-height:82px;padding:12px 0;gap:6px}
+.brand,.custom-logo-link{width:clamp(122px,35vw,218px);margin-right:auto}
+.brand img,.custom-logo{display:block;height:auto;width:100%}
+button,input{font:inherit}
+#toggle,summary{background:white;border:0;color:var(--ink);font-weight:700;font-size:1rem;cursor:pointer;padding:4px;min-height:44px}
+summary{display:grid;place-items:center;width:44px}
+summary::-webkit-details-marker{display:none}
+summary span{position:relative;border:2px solid;border-radius:50%;width:17px;height:17px}
+summary span:after{content:"";position:absolute;width:9px;height:2px;right:-7px;bottom:-4px;transform:rotate(45deg);background:currentColor}
+.find form{position:absolute;top:100%;right:0;background:white;z-index:4;padding:18px;max-width:100%;box-shadow:0 5px 12px #103f3222}
+.find input{max-width:100%;padding:7px}
+#primary{order:5;width:100%}
+#primary.ready:not(.open){display:none}
+#primary ul{list-style:none;margin:0;padding:0}
+#primary a{display:block;text-decoration:none;padding:11px 0;font-size:1rem;color:var(--ink)}
+#primary a:hover,.entry a:hover{text-decoration:underline}
+.scca-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--leaf);color:white;padding:12px 20px;border-radius:4px;font-size:1rem;line-height:1.3;min-height:46px;text-decoration:none;font-weight:700}
+.scca-button:hover{background:#0a4327}
+.bar .scca-button{padding:10px 13px;font-size:.94rem}
+.hero{background:var(--paper)}
+.pitch{padding:34px 0 24px}
+.kicker,small,.when{font-weight:700;color:var(--leaf);font-size:.93rem}
+.kicker{display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:32px;height:3px;background:#00993c}
+h1,h2,h3{line-height:1.12;margin:0;color:var(--ink);letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5vw,4.3rem);margin:.26em 0}
+.pitch h1{line-height:1.03;letter-spacing:-.052em}
+.pitch p{max-width:45ch;margin:16px 0 23px;font-size:clamp(1.06rem,1.45vw,1.23rem)}
+.land img{display:block;width:100%;aspect-ratio:1.63;object-fit:cover;object-position:50% 55%}
+
+.board{display:grid;gap:38px;padding:38px 0 72px}
+h2{font-size:clamp(1.64rem,2.4vw,2.12rem)}
+.sectionhead{border-top:3px solid var(--ink);padding-top:16px;justify-content:space-between;gap:8px}
+.sectionhead a{font-size:.94rem}
+.period{margin:6px 0;color:#466254}
+.entry{border-top:1px solid var(--rule);margin-top:18px;padding:18px 0}
+.entry h3{font-size:1.38rem;margin:6px 0}
+.entry h3 a{color:var(--ink);text-decoration:none}
+.entry p{margin:8px 0}
+.entry>a{display:inline-block;padding:10px 12px 10px 0}
+.support{background:var(--paper);padding:40px 0}
+.support h2,.foot strong{margin-right:auto}
+.foot{background:var(--ink);padding:36px 0;color:white}
+.foot a{color:white}
+.reading{max-width:760px;min-height:48vh;padding:48px 0 80px}
+.reading h1{font-size:clamp(2.1rem,4vw,3.5rem);margin:0 0 30px}
+.reading h2{margin-top:1.4em}
+.reading iframe,.reading input,.reading table{max-width:100%}
+.reading .wp-post-image{display:block;margin:18px auto}
+@media(max-width:380px){.bar{width:96%;gap:2px}.brand,.custom-logo-link{width:110px}.bar .scca-button{padding-inline:7px}#toggle{font-size:.94rem}}
+@media(min-width:800px){
+.lead{display:grid;grid-template-columns:47% 53%;align-items:center}
+.pitch{padding:60px 24px 60px 0}
+.land{align-self:stretch;display:flex;align-items:flex-end}
+.land img{aspect-ratio:auto;max-height:535px;object-fit:cover}
+.board{grid-template-columns:1.2fr 1fr;gap:56px 6%;padding-top:50px}
+
+}
+@media(min-width:1050px){
+.bar{padding:16px 0;gap:16px}
+#primary,#primary.ready:not(.open){display:block;width:auto;order:0}
+#primary ul{display:flex;gap:clamp(16px,2vw,34px);flex-wrap:wrap}
+#toggle{display:none}.bar .scca-button{font-size:1rem;padding:12px 22px}
+}

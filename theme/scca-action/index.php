@@ -1,0 +1,20 @@
+<?php get_header(); ?>
+<div class="reading wrap">
+<?php if(!is_singular()){ ?>
+<h1><?php echo is_search()?'Search results for “'.esc_html(get_search_query()).'”':(is_archive()?wp_kses_post(get_the_archive_title()):'Updates'); ?></h1>
+<?php }
+if(is_post_type_archive(['scca_meeting','scca_event'])){
+    $url=get_post_type_archive_link(get_queried_object()->name);
+    printf('<p><a href="%s">Today and upcoming</a> · <a href="%s">Past dates</a></p>',esc_url($url),esc_url(add_query_arg('scca_past','1',$url)));
+}
+if(!have_posts()){echo '<p>No items found.</p>';get_search_form();}
+while(have_posts()){the_post();if(is_singular()){ ?>
+<article><h1><?php the_title(); ?></h1>
+<?php if(is_singular('post'))echo '<time>'.esc_html(get_the_date()).'</time>';
+the_post_thumbnail('large'); the_content();wp_link_pages(); ?></article>
+<?php }elseif(function_exists('scca_types') && isset(scca_types()[get_post_type()]) && !post_password_required()){
+    if(!scca_open(get_the_ID()))echo '<strong>Inactive or past</strong>';
+    sca_row(get_post());
+}else{ ?><article class="entry"><h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2><?php the_excerpt(); ?></article><?php }}
+if(!is_singular())the_posts_pagination(); ?>
+</div><?php get_footer(); ?>

@@ -1,8 +1,10 @@
 # Sonoma County Conservation Action | Information- and action-first WordPress redesign
 
-**Status: discovery and planning only. Started December 27, 2026.**
+**0.1.0 staging prototype · December 27, 2026**
 
-This repository is the design and planning workspace for [scconservationaction.org](https://scconservationaction.org/). It is not an installable WordPress theme yet. No implementation, changes to the live site, theme activation, or migration have been approved.
+[Installation, test results and known limitations](docs/13-staging-0.1.0.md) · [Changelog](CHANGELOG.md)
+
+Development is underway for the SCCA Action theme and SCCA Site Core plugin. Build the two WordPress ZIPs with `python3 tools/package.py` and check them with `python3 tests/check-release.py`. Use a private test site. Production rollout and migration remain separate decisions.
 
 ## North star
 
@@ -47,4 +49,4 @@ Label claims OBSERVED (directly visible), INFERRED (supported interpretation), U
 
 These documents are proposals, not adopted SCCA policy or final design requirements. Review editorial authority, content and integration ownership, active priorities, public language, and migration safety before implementation. In future, use small planning pull requests and maintain a dated decision log. Avoid adding credentials, production exports, actual subscriber information, or private internal records even temporarily.
 
-The project remains in planning until there is explicit approval to start a prototype.
+The design documents describe the intended product. The staging guide identifies what currently works.
