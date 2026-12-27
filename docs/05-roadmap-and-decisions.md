@@ -1,5 +1,7 @@
 # 05 | Planning roadmap, decision register and acceptance gates
 
+**December 27 snapshot update.** See [backup audit and weekly meetings plan](08-backup-audit-and-meeting-renewal.md) for observed builder dependencies, calendar coverage, date handling and migration checks. This offline review advances P1. Live source health, actual form behavior and media parity still need verification.
+
 **Planning baseline:** December 27, 2026. All stages after planning are contingent on explicit approval. No live deployment timeline is promised.
 
 ## 1. Project sequence
@@ -185,4 +187,4 @@ P0 = avoid accuracy/service disruption or blocking foundational decision. P1 = c
 
 ## 8. Immediate recommended next task
 
-Complete P1: observe the existing WordPress admin in a read-only session, produce a private inventory of implementation dependencies and a sanitized content/migration map. Then model real approved public issues, a weekly edition, selected agenda items, actions and a coalition initiative. Design two low-fidelity desktop/mobile organizing-home variants and one issue/meeting/action flow; verify current form workflows privately. Do not build the theme yet. This keeps planning grounded in both the public experience and the actual existing WordPress workflow.
+Continue P1 from the backup audit. Verify official source coverage, resolve county and city labels, and privately compare builder layouts and support destinations with rendered pages. Then model real approved public issues, a weekly edition, selected agenda items, actions and a coalition initiative. Design two low-fidelity desktop/mobile organizing-home variants and one issue/meeting/action flow; verify current form workflows privately. Do not build the theme yet. This keeps planning grounded in both the public experience and the actual existing WordPress workflow.

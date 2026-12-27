@@ -1,5 +1,7 @@
 # 07 | Organizing hub: priorities, participation and coalition infrastructure
 
+**December 27 snapshot update.** See [backup audit and weekly meetings plan](08-backup-audit-and-meeting-renewal.md) for observed builder dependencies, calendar coverage, date handling and migration checks. This offline review advances P1. Live source health, actual form behavior and media parity still need verification.
+
 **December 27, 2026 | User-directed product correction; detailed requirements proposed for review.** This is planning only. Read with the information architecture, DESIGN.md and technical plan. Where earlier planning suggests a publication-first homepage, this document supersedes that emphasis. No real campaigns, coalition affiliations, forms or meeting items are established or approved by these examples.
 
 ## 1. The product is an organizing hub, not a newspaper

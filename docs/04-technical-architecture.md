@@ -1,5 +1,7 @@
 # 04 | WordPress architecture, integration, migration and quality plan
 
+**December 27 snapshot update.** See [backup audit and weekly meetings plan](08-backup-audit-and-meeting-renewal.md) for observed builder dependencies, calendar coverage, date handling and migration checks. This offline review advances P1. Live source health, actual form behavior and media parity still need verification.
+
 **Status:** proposed technical approach. Confirm WordPress version, active architecture, plugin dependencies, host features and editor needs privately before adopting.
 
 ## 1. Architecture principle

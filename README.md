@@ -33,6 +33,7 @@ Build a living, member-supported organizing hub for action, coalition building a
 | [05 Roadmap and decisions](docs/05-roadmap-and-decisions.md) | Planning sequence, prioritized backlog, decisions, acceptance criteria |
 | [06 Design research and review](docs/06-design-research-and-review.md) | User-supplied design references, original design exploration, quality gates |
 | [07 Organizing hub and action modules](docs/07-organizing-hub-and-action-modules.md) | Primary product direction, modular promotion, weekly meetings, EveryAction, coalitions, membership, acceptance tests |
+| [08 Backup audit and weekly meetings plan](docs/08-backup-audit-and-meeting-renewal.md) | Verified snapshot findings, builder migration, meeting data quality, weekly workflow and test scenarios |
 | [DESIGN.md](DESIGN.md) | Project visual contract, candidate token values, editorial composition, anti-generic standards |
 | [AGENTS.md](AGENTS.md) | Standing project-specific instructions for future agents and reviews |
 
