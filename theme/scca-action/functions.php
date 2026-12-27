@@ -6,7 +6,7 @@ add_action('after_setup_theme',function(){
 });
 add_action('wp_enqueue_scripts',function(){
     wp_enqueue_style('scca-action',get_stylesheet_uri(),[],wp_get_theme()->get('Version'));
-    wp_enqueue_script('scca-toggle',get_theme_file_uri('menu.js'),[],'0.1.0',true);
+    wp_enqueue_script('scca-toggle',get_theme_file_uri('menu.js'),[],'0.1.1',true);
 });
 function sca_nav(){
     if(has_nav_menu('primary'))wp_nav_menu(['theme_location'=>'primary','container'=>false,'depth'=>1]);
@@ -25,7 +25,7 @@ function sca_summary($r){
 }
 function sca_title($r){
     $title=get_the_title($r);
-    return esc_html(str_starts_with($title,'[Demo] ')?substr($title,7):$title);
+    return esc_html(strpos($title,'[Demo] ')===0?substr($title,7):$title);
 }
 function sca_row($r){
     $id=$r->ID;

@@ -6,7 +6,7 @@ base=Path(__file__).resolve().parents[1]
 for filename, root, required in [
     ('scca-site-core','scca-site-core',['admin.php','display.php','scca-site-core.php']),
     ('scca-action-theme','scca-action',['index.php','front-page.php','style.css','theme.json','river.svg','menu.js'])]:
-    with ZipFile(base/'dist'/f'{filename}-0.1.0.zip') as z:
+    with ZipFile(base/'dist'/f'{filename}-0.1.1.zip') as z:
         assert not z.testzip()
         for member in z.namelist():
             assert member.startswith(root+'/') and '..' not in member.split('/')

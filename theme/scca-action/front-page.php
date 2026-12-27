@@ -37,7 +37,7 @@ $start=scca_clock()->modify('monday this week');
 </section>
 <?php foreach($cfg['order'] as $kind){
     $type='scca_'.$kind;
-    $rows=array_filter(scca_records($type,5),fn($r)=>!$lead||$lead->ID!==$r->ID);
+    $rows=array_filter(scca_records($type,5),function($r) use ($lead){return !$lead || $lead->ID!==$r->ID;});
     if(!$rows)continue;
     printf('<section><div class="sectionhead"><h2>%s</h2><a href="%s">View all →</a></div>',esc_html($types[$type]),esc_url(get_post_type_archive_link($type)));
     foreach(array_slice($rows,0,4) as $r)sca_row($r);

@@ -2,8 +2,8 @@
 /**
  * Plugin Name: SCCA Site Core
  * Description: Organizing records, manual Meetings to Watch and homepage controls.
- * Version: 0.1.0
- * Requires PHP: 8.1
+ * Version: 0.1.1
+ * Requires PHP: 7.2.24
  * Requires at least: 6.6
  * Text Domain: scca-site-core
  */
@@ -58,13 +58,17 @@ function scca_records($type,$limit=0) {
     if(in_array($type,['scca_meeting','scca_event'],true)){
         $q+=['meta_key'=>'_scca_date','meta_value'=>scca_clock()->format('Y-m-d'),'meta_compare'=>'>=','orderby'=>'meta_value','order'=>'ASC'];
     }
-    $rows=array_values(array_filter(get_posts($q),fn($r)=>scca_open($r->ID)));
-    if(isset($q['meta_key'])) usort($rows,fn($a,$b)=>scca_info($a->ID,'date').(scca_info($a->ID,'time')?:'99') <=> scca_info($b->ID,'date').(scca_info($b->ID,'time')?:'99'));
+    $rows=array_values(array_filter(get_posts($q),function($r){return scca_open($r->ID);}));
+    if(isset($q['meta_key'])) usort($rows,function($a,$b){
+        $first=scca_info($a->ID,'date').(scca_info($a->ID,'time')?:'99');
+        $second=scca_info($b->ID,'date').(scca_info($b->ID,'time')?:'99');
+        return strcmp($first,$second);
+    });
     return $limit?array_slice($rows,0,$limit):$rows;
 }
 function scca_week(){
     $end=scca_clock()->modify('sunday this week')->format('Y-m-d');
-    return array_filter(scca_records('scca_meeting'),fn($r)=>scca_info($r->ID,'watch') && scca_info($r->ID,'date')<=$end);
+    return array_filter(scca_records('scca_meeting'),function($r) use ($end){return scca_info($r->ID,'watch') && scca_info($r->ID,'date')<=$end;});
 }
 function scca_fields($type) {
     $f=[];
@@ -85,7 +89,7 @@ function scca_fields($type) {
     return $f;
 }
 function scca_link($v) {
-    return str_starts_with($v,'https://') && wp_parse_url($v,PHP_URL_HOST) ? esc_url_raw($v,['https']) : '';
+    return strpos($v,'https://')===0 && wp_parse_url($v,PHP_URL_HOST) ? esc_url_raw($v,['https']) : '';
 }
 function scca_picker($name,$value,$types) {
     echo '<select style="max-width:100%" name="'.esc_attr($name).'"><option value="">—</option>';
@@ -115,13 +119,15 @@ add_action('save_post',function($id,$post){
     $data=wp_unslash($_POST['scca_values']);
     foreach(scca_fields($post->post_type) as $key=>[$kind]){
         $v=isset($data[$key]) && is_string($data[$key])?trim($data[$key]):'';
-        $v=match($kind){
-            'url'=>scca_link($v),'date'=>scca_valid_date($v)?$v:'',
-            'time'=>preg_match('/^([01][0-9]|2[0-3]):[0-5][0-9]$/D',$v)?$v:'',
-            'checkbox'=>$v?'1':'','textarea'=>sanitize_textarea_field($v),
-            'text'=>sanitize_text_field($v),
-            default=>absint($v) && get_post_type(absint($v))===$kind?absint($v):''
-        };
+        switch($kind){
+            case 'url': $v=scca_link($v); break;
+            case 'date': $v=scca_valid_date($v)?$v:''; break;
+            case 'time': $v=preg_match('/^([01][0-9]|2[0-3]):[0-5][0-9]$/D',$v)?$v:''; break;
+            case 'checkbox': $v=$v?'1':''; break;
+            case 'textarea': $v=sanitize_textarea_field($v); break;
+            case 'text': $v=sanitize_text_field($v); break;
+            default: $v=absint($v) && get_post_type(absint($v))===$kind?absint($v):'';
+        }
         update_post_meta($id,'_scca_'.$key,wp_slash((string)$v));
     }
 },10,2);

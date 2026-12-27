@@ -1,6 +1,6 @@
 # Sonoma County Conservation Action | Information- and action-first WordPress redesign
 
-**0.1.0 staging prototype · December 27, 2026**
+**0.1.1 staging prototype · December 27, 2026**
 
 [Installation, test results and known limitations](docs/13-staging-0.1.0.md) · [Changelog](CHANGELOG.md)
 
