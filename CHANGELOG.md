@@ -1,5 +1,17 @@
 # Changelog
 
+## Post-restore review · December 27, 2026
+
+Updated [handoff](HANDOFF.md), [audit](docs/16-restored-site-audit.md), ID-level evidence and [proposed recovery queue](docs/17-recovery-plan.md). The owner restored Updraft backups on staging. Public records matched by ID and slug. Layout compatibility, forms, links and editorial assignments remain open. Documentation only. No 0.3.0 release.
+
+## 0.2.1 · December 27, 2026
+
+[Resumable staging setup](docs/15-hybrid-0.2.1.md). Per-item progress and errors, pause and resume, JPEG starter uploads, retry, upload and site diagnostics, official calendar fallbacks and footer links. Tested on a clean installation and an upgrade. No automatic domain rewrite.
+
+## 0.2.0 · December 27, 2026
+
+[Hybrid theme and Site Core](docs/14-hybrid-0.2.0.md). Published after [three studies](design/review/README.md) and a [hybrid prototype](design/hybrid/README.md). Editorial lead, action and organizing slots, upcoming government column, news links, directory pages, optional starter import and staging placeholders. Removed the generated river asset and release requirement.
+
 ## 0.1.1 · PHP compatibility for staging
 
 Use both updated packages together. Minimum declared PHP is 7.2.24, subject to WordPress core's own requirements. Replaced arrow functions, match expressions and PHP 8 string helpers. No data migration. Keep legacy runtimes isolated from production.

@@ -1,5 +1,7 @@
 # SCCA design contract | Grassroots organizing hub
 
+**December 27, 2026 update.** Use the [selected hybrid](design/hybrid/README.md) for layout and the [restored-site audit](docs/16-restored-site-audit.md) for implementation gaps. Information leads with action and organizing close behind. No AI-generated imagery, including drafts, icons, textures, SVGs and placeholders. Lorem ipsum is allowed only as temporary staging text. The earlier design tokens below remain proposals.
+
 **Mobile-first requirement.** Design every public page, external form journey and WordPress staff workflow for phones first. Preserve full functionality on larger screens. See [mobile acceptance tests](docs/10-mobile-first.md).
 
 **Version 0.4, December 27, 2026.** Design specification for the staging prototype. The user's requirement for distinct, non-generic design is binding. The creative choices and sample tokens below are proposed for review, not approved brand standards. See the staging guide for implementation status.

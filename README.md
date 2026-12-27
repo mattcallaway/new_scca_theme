@@ -4,13 +4,19 @@
 
 [Installation, test results and known limitations](docs/15-hybrid-0.2.1.md) · [Changelog](CHANGELOG.md)
 
+**[Start with HANDOFF.md](HANDOFF.md)** · [Restored-site audit](docs/16-restored-site-audit.md) · [263 record checks](docs/audit-2026-12-27/public-record-checks.csv) · [Open work for 0.3.0](docs/17-recovery-plan.md)
+
+Staging has been restored through Updraft. All 263 public page and post IDs matched, but legacy Nimble layouts still control the global shell and some content is missing from view. Preserve those layouts while testing ownership. Do not seed a restored database automatically. The next release is proposed.
+
+[Design comparison](design/review/README.md) · [Selected hybrid](design/hybrid/README.md) · [Site Core 0.2.1](dist/scca-site-core-0.2.1.zip) · [SCCA Action 0.2.1](dist/scca-action-theme-0.2.1.zip)
+
 Development is underway for the SCCA Action theme and SCCA Site Core plugin. Build the two WordPress ZIPs with `python3 tools/package.py` and check them with `python3 tests/check-release.py`. Use a private test site. Production rollout and migration remain separate decisions.
 
 ## North star
 
 Make SCCA's website the easiest place for Sonoma County residents to understand local environmental issues, see what decisions are coming, discover SCCA's documented positions and find a meaningful way to participate.
 
-Build a living, member-supported organizing hub for action, coalition building and public education, with a recognizable SCCA identity. It is not a newspaper, brochure, post feed or donation funnel. Education and participation are coequal; current priorities, this week’s selected agenda items, active campaigns, events, coalition work and support routes are visible and connected. Modular promotion lets staff move approved records into prominence without recreating them. Membership and donation remain easy to find, and people can participate without giving. See [07 Organizing hub](docs/07-organizing-hub-and-action-modules.md) for the user-directed requirements and proposed workflow.
+Build a living, member-supported organizing hub for action, coalition building and public education, with a recognizable SCCA identity. Information leads, followed closely by action and organizing. Current priorities, this week’s selected agenda items, active campaigns, events, coalition work and support routes are visible and connected. Modular promotion lets staff move approved records into prominence without recreating them. Membership and donation remain easy to find, and people can participate without giving. See [07 Organizing hub](docs/07-organizing-hub-and-action-modules.md) for the user-directed requirements and proposed workflow.
 
 ## Design principles
 
@@ -43,10 +49,18 @@ Build a living, member-supported organizing hub for action, coalition building a
 | [DESIGN.md](DESIGN.md) | Project visual contract, candidate token values, editorial composition, anti-generic standards |
 | [AGENTS.md](AGENTS.md) | Standing project-specific instructions for future agents and reviews |
 
+## Implementation and evidence
+
+- [13 · Historical staging](docs/13-staging-0.1.0.md)
+- [14 · Hybrid implementation](docs/14-hybrid-0.2.0.md)
+- [15 · Import recovery](docs/15-hybrid-0.2.1.md)
+- [16 · Restore audit and visual evidence](docs/16-restored-site-audit.md)
+- [17 · Recovery register and acceptance tests](docs/17-recovery-plan.md)
+
 ## Evidence and collaboration
 
 Label claims OBSERVED (directly visible), INFERRED (supported interpretation), UNKNOWN (not tested), or PROPOSED (a design decision to review). Reference the exact public page and date observed. Add new findings without silently replacing earlier evidence. Preserve existing URLs unless a separately approved redirect plan requires a change.
 
 These documents are proposals, not adopted SCCA policy or final design requirements. Review editorial authority, content and integration ownership, active priorities, public language, and migration safety before implementation. In future, use small planning pull requests and maintain a dated decision log. Avoid adding credentials, production exports, actual subscriber information, or private internal records even temporarily.
 
-The design documents describe the intended product. The staging guide identifies what currently works.
+The design documents describe the intended product. The release guides describe local testing. The restored-site audit records public behavior.

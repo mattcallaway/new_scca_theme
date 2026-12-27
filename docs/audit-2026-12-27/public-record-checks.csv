@@ -1,0 +1,264 @@
+Type,WP ID,Same slug,Original REST text characters,Staging REST text characters,REST text comparison,HTML check,Nimble body locations,Visible text characters in HTML incl. headings,Source domain anchors in HTML,Review
+pages,4663,True,0,0,Same,HTML 200,,11,0,"Thin page, check builder placement and assets | Missing __before_main_wrapper"
+pages,4450,True,0,0,Same,HTML 200,before_content + after_content + loop_end,729,0,Verify EveryAction form in browser | Multiple H1s
+pages,4448,True,0,0,Same,HTML 200,loop_start,3829,0,Multiple H1s
+pages,4356,True,0,0,Same,HTML 200,loop_start + before_content,5095,0,Multiple H1s
+pages,4369,True,0,0,Same,HTML 200,loop_start,4363,0,
+pages,4377,True,0,0,Same,HTML 200,loop_start,5006,0,
+pages,4352,True,0,0,Same,HTML 200,loop_start + before_content,778,0,Multiple H1s
+pages,4337,True,0,0,Same,HTML 200,,25,0,"Thin page, check builder placement and assets"
+pages,4314,True,0,0,Same,HTML 200,,7,0,Verify EveryAction form in browser
+pages,4257,True,0,0,Same,HTML 200,loop_start + before_content + after_content,2365,0,Multiple H1s | Published Lorem ipsum
+pages,4181,True,0,0,Same,HTML 200,,16,0,Verify EveryAction form in browser
+pages,4149,True,0,0,Same,HTML 200,,17,0,"Thin page, check builder placement and assets"
+pages,4103,True,0,0,Same,HTML 200,loop_start + before_content,2389,0,Multiple H1s
+pages,4059,True,0,0,Same,HTML 200,loop_start + before_content + after_content + loop_end,6723,0,Multiple H1s
+pages,4001,True,0,0,Same,HTML 200,before_content + after_content,1401,0,Verify EveryAction form in browser | Multiple H1s
+pages,3993,True,0,0,Same,HTML 200,before_content,785,0,
+pages,3988,True,0,0,Same,HTML 200,loop_start,662,0,Map old homepage sections intentionally
+pages,3918,True,0,0,Same,HTML 200,,13,0,Verify EveryAction form in browser
+pages,3902,True,0,0,Same,HTML 200,,9,0,Verify EveryAction form in browser
+pages,3814,True,6439,6439,Same,REST only,,,,
+pages,3711,True,3782,3782,Same,REST only,,,,
+pages,3518,True,0,0,Same,HTML 200,,11,0,Verify EveryAction form in browser
+pages,3503,True,4056,4056,Same,REST only,,,,
+pages,3463,True,4381,4381,Same,HTML 200,,4394,0,
+pages,3459,True,0,0,Same,HTML 200,,5,0,Verify EveryAction form in browser
+pages,3414,True,1986,1986,Same,REST only,,,,
+pages,3374,True,5193,5190,Different,REST only,,,,"Compare text, forms or domain substitution"
+pages,3338,True,29,29,Same,REST only,,,,
+pages,3328,True,0,0,Same,HTML 200,,16,0,Verify EveryAction form in browser
+pages,3324,True,0,0,Same,HTML 200,,39,0,Verify EveryAction form in browser
+pages,3278,True,0,0,Same,HTML 200,,7,0,Verify EveryAction form in browser
+pages,3276,True,29,29,Same,REST only,,,,
+pages,3268,True,0,0,Same,HTML 200,,4,0,Verify EveryAction form in browser
+pages,3261,True,2638,2638,Same,REST only,,,,
+pages,3256,True,11196,11196,Same,REST only,,,,
+pages,3204,True,0,0,Same,HTML 200,,28,0,"Thin page, check builder placement and assets"
+pages,3168,True,0,0,Same,HTML 200,,12,0,Verify EveryAction form in browser
+pages,3162,True,0,0,Same,HTML 200,,27,0,Verify EveryAction form in browser
+pages,3160,True,0,0,Same,HTML 200,,12,0,Verify EveryAction form in browser
+pages,3148,True,0,0,Same,HTML 200,loop_start + before_content,1268,0,Multiple H1s
+pages,3133,True,1257,1257,Same,REST only,,,,
+pages,3117,True,2202,2202,Same,HTML 200,,2222,0,Multiple H1s
+pages,3105,True,2918,2918,Same,HTML 200,,2931,0,
+pages,3092,True,760,760,Same,REST only,,,,
+pages,2962,True,2064,2064,Same,REST only,,,,
+pages,2925,True,6919,6919,Same,REST only,,,,
+pages,2908,True,4873,4873,Same,REST only,,,,
+pages,2885,True,3990,3990,Same,HTML 200,,4024,0,
+pages,2854,True,5131,5131,Same,REST only,,,,
+pages,2777,True,5125,5125,Same,REST only,,,,
+pages,2609,True,138,138,Same,REST only,,,,
+pages,2607,True,9967,9953,Different,REST only,,,,"Compare text, forms or domain substitution"
+pages,2605,True,13291,13277,Different,REST only,,,,"Compare text, forms or domain substitution"
+pages,2502,True,9221,9221,Same,REST only,,,,
+pages,2494,True,3233,3233,Same,REST only,,,,
+pages,2480,True,2279,2279,Same,REST only,,,,
+pages,2456,True,787,787,Same,REST only,,,,
+pages,2454,True,642,642,Same,REST only,,,,
+pages,2452,True,480,480,Same,REST only,,,,
+pages,2450,True,562,562,Same,REST only,,,,
+pages,2448,True,481,481,Same,REST only,,,,
+pages,2446,True,837,837,Same,REST only,,,,
+pages,2427,True,0,0,Same,HTML 200,,14,0,"Thin page, check builder placement and assets"
+pages,2420,True,0,0,Same,HTML 200,,12,0,Verify EveryAction form in browser
+pages,2409,True,529,529,Same,REST only,,,,
+pages,2399,True,0,0,Same,HTML 200,,6,0,Verify EveryAction form in browser
+pages,2397,True,0,0,Same,HTML 200,,5,0,Verify EveryAction form in browser
+pages,2395,True,0,0,Same,HTML 200,,6,0,Verify EveryAction form in browser
+pages,2293,True,2657,2657,Same,REST only,,,,
+pages,1972,True,0,0,Same,HTML 200,,24,0,Verify EveryAction form in browser
+pages,2272,True,0,0,Same,HTML 200,,14,0,Verify EveryAction form in browser
+pages,2255,True,663,663,Same,REST only,,,,
+pages,2246,True,0,0,Same,HTML 200,,4,0,Verify EveryAction form in browser
+pages,2239,True,795,795,Same,REST only,,,,
+pages,2236,True,0,0,Same,HTML 200,,5,0,Verify EveryAction form in browser
+pages,1988,True,0,0,Same,HTML 200,,23,0,Verify EveryAction form in browser
+pages,1948,True,0,0,Same,HTML 200,,5,0,"Thin page, check builder placement and assets"
+pages,1945,True,4,4,Same,REST only,,,,
+pages,1888,True,0,0,Same,HTML 200,,6,0,Verify EveryAction form in browser
+pages,1768,True,3119,3119,Same,REST only,,,,
+pages,1695,True,1257,1257,Same,REST only,,,,
+pages,1680,True,0,0,Same,HTML 200,,0,0,Verify EveryAction form in browser
+pages,1620,True,3109,3109,Same,REST only,,,,
+pages,1583,True,2421,2421,Same,REST only,,,,
+pages,1575,True,376,376,Same,REST only,,,,
+pages,1556,True,904,904,Same,REST only,,,,
+pages,1545,True,424,424,Same,HTML 200,,452,0,Verify EveryAction form in browser
+pages,1538,True,0,0,Same,HTML 200,,4,0,Verify EveryAction form in browser
+pages,1536,True,0,0,Same,HTML 200,,8,0,Verify EveryAction form in browser
+pages,1533,True,0,0,Same,HTML 200,,8,0,Verify EveryAction form in browser
+pages,1529,True,0,0,Same,HTML 200,,6,0,Verify EveryAction form in browser
+pages,1369,True,2564,2564,Same,REST only,,,,
+pages,1363,True,3189,3189,Same,REST only,,,,
+pages,1006,True,1123,1123,Same,HTML 200,,1133,0,Multiple H1s
+pages,757,True,2172,2172,Same,HTML 200,,2204,0,
+pages,766,True,10973,10973,Same,HTML 200,,10991,0,
+pages,769,True,4934,4934,Same,HTML 200,,4984,0,Multiple H1s
+pages,385,True,19171,19165,Different,HTML 200,,19185,0,"Compare text, forms or domain substitution"
+pages,219,True,1195,1195,Same,REST only,,,,
+pages,163,True,296,291,Different,HTML 200,,306,0,"Compare text, forms or domain substitution"
+pages,204,True,1355,1355,Same,REST only,,,,
+pages,199,True,1908,1908,Same,HTML 200,,1924,0,
+pages,195,True,4454,4454,Same,HTML 200,,4475,0,
+pages,192,True,2708,2708,Same,HTML 200,,2728,0,
+pages,189,True,8849,8849,Same,HTML 200,,8871,0,
+pages,186,True,13929,13929,Same,HTML 200,,13940,0,
+pages,182,True,269,269,Same,HTML 200,,279,0,
+pages,161,True,2034,2034,Same,HTML 200,,2049,0,
+pages,159,True,41254,41254,Same,HTML 200,,41276,0,
+pages,156,True,34361,34361,Same,HTML 200,,34374,0,
+pages,138,True,5000,5000,Same,HTML 200,,5013,0,
+pages,134,True,225,225,Same,REST only,,,,
+pages,129,True,8270,8270,Same,REST only,,,,
+pages,100,True,3699,3699,Same,HTML 200,,3708,0,
+pages,65,True,1859,1859,Same,REST only,,,,
+pages,63,True,7418,7418,Same,HTML 200,loop_start + before_content,9202,0,Multiple H1s
+pages,27,True,10762,9405,Different,HTML 200,,9409,0,"Compare text, forms or domain substitution"
+pages,19,True,1344,1344,Same,REST only,,,,
+pages,4,True,4742,4742,Same,REST only,,,,
+pages,2,True,0,0,Same,HTML 200,,4220,0,
+posts,4799,True,0,0,Same,HTML 200,before_content,1911,2,Verify EveryAction form in browser | Original-domain links | Multiple H1s
+posts,4781,True,0,0,Same,HTML 200,loop_start + before_content,1077,0,Verify EveryAction form in browser | Multiple H1s
+posts,4774,True,0,0,Same,HTML 200,loop_start + before_content,7421,0,Multiple H1s
+posts,4759,True,0,0,Same,HTML 200,loop_start + before_content,4745,0,Multiple H1s
+posts,4750,True,0,0,Same,HTML 200,before_content,1850,0,
+posts,4742,True,5656,5656,Same,HTML 200,,5725,0,
+posts,4737,True,3790,3790,Same,HTML 200,,3883,0,
+posts,4734,True,7357,7357,Same,REST only,,,,
+posts,4684,True,1833,1833,Same,REST only,,,,
+posts,4682,True,2607,2607,Same,REST only,,,,
+posts,4680,True,2546,2546,Same,REST only,,,,
+posts,4677,True,1184,1184,Same,REST only,,,,
+posts,4671,True,1182,1182,Same,REST only,,,,
+posts,4640,True,0,0,Same,HTML 200,loop_start + before_content,373,0,Multiple H1s
+posts,4615,True,0,0,Same,HTML 200,loop_start + before_content,2580,0,Multiple H1s
+posts,4436,True,4124,4124,Same,REST only,,,,
+posts,4423,True,0,0,Same,HTML 200,loop_start + before_content,5834,0,Multiple H1s
+posts,4421,True,4353,4353,Same,REST only,,,,
+posts,4411,True,3395,3395,Same,REST only,,,,
+posts,4409,True,5067,5067,Same,REST only,,,,
+posts,4405,True,3169,3169,Same,REST only,,,,
+posts,4340,True,6230,6230,Same,REST only,,,,
+posts,4331,True,0,0,Same,HTML 200,loop_start + before_content,1010,0,Multiple H1s
+posts,4327,True,2463,2463,Same,REST only,,,,
+posts,4325,True,1552,1552,Same,REST only,,,,
+posts,4323,True,1418,1418,Same,REST only,,,,
+posts,4301,True,0,0,Same,HTML 200,before_content,4277,0,Verify EveryAction form in browser
+posts,4298,True,4845,4845,Same,REST only,,,,
+posts,4252,True,3298,3298,Same,REST only,,,,
+posts,4236,True,1304,1304,Same,REST only,,,,
+posts,4223,True,5309,5309,Same,REST only,,,,
+posts,4228,True,3064,3064,Same,REST only,,,,
+posts,4206,True,3099,3099,Same,REST only,,,,
+posts,4186,True,0,0,Same,HTML 200,loop_start + before_content,6049,0,
+posts,4122,True,0,0,Same,HTML 200,before_content,2213,0,
+posts,4045,True,0,0,Same,HTML 200,before_content + after_content,1282,0,Verify EveryAction form in browser | Multiple H1s
+posts,3973,True,4441,4441,Same,REST only,,,,
+posts,3933,True,1272,1272,Same,REST only,,,,
+posts,3908,True,1704,1704,Same,REST only,,,,
+posts,3856,True,2297,2297,Same,REST only,,,,
+posts,3873,True,1602,1602,Same,REST only,,,,
+posts,3871,True,1693,1693,Same,REST only,,,,
+posts,3865,True,1403,1403,Same,REST only,,,,
+posts,3867,True,2095,2095,Same,REST only,,,,
+posts,3863,True,941,941,Same,REST only,,,,
+posts,3858,True,1510,1510,Same,REST only,,,,
+posts,3861,True,1971,1971,Same,REST only,,,,
+posts,3807,True,2722,2722,Same,REST only,,,,
+posts,3689,True,3286,3286,Same,REST only,,,,
+posts,3684,True,2030,2030,Same,REST only,,,,
+posts,3652,True,2693,2693,Same,REST only,,,,
+posts,3643,True,2060,2060,Same,REST only,,,,
+posts,3446,True,1357,1357,Same,REST only,,,,
+posts,3418,True,1895,1895,Same,REST only,,,,
+posts,3349,True,5450,5450,Same,REST only,,,,
+posts,3282,True,1421,1421,Same,REST only,,,,
+posts,3233,True,705,389,Different,HTML 200,,425,0,"Compare text, forms or domain substitution"
+posts,3245,True,3641,3641,Same,REST only,,,,
+posts,3223,True,2856,2856,Same,REST only,,,,
+posts,3194,True,2884,2884,Same,REST only,,,,
+posts,3189,True,2920,2920,Same,REST only,,,,
+posts,3139,True,815,815,Same,REST only,,,,
+posts,3135,True,1802,1802,Same,REST only,,,,
+posts,3085,True,1258,1258,Same,REST only,,,,
+posts,3078,True,2235,2235,Same,REST only,,,,
+posts,3068,True,0,0,Same,HTML 200,,35,0,Verify EveryAction form in browser
+posts,3001,True,2064,2064,Same,REST only,,,,
+posts,2951,True,783,755,Different,REST only,,,,"Compare text, forms or domain substitution"
+posts,2899,True,15100,15100,Same,REST only,,,,
+posts,2894,True,633,633,Same,REST only,,,,
+posts,2883,True,4002,4002,Same,REST only,,,,
+posts,2877,True,3057,3057,Same,REST only,,,,
+posts,2862,True,1982,1982,Same,REST only,,,,
+posts,2703,True,1594,1594,Same,REST only,,,,
+posts,2666,True,188,188,Same,REST only,,,,
+posts,2656,True,2160,2160,Same,REST only,,,,
+posts,2620,True,445,445,Same,REST only,,,,
+posts,2521,True,2285,2285,Same,REST only,,,,
+posts,2511,True,2792,2792,Same,REST only,,,,
+posts,2474,True,3584,3584,Same,REST only,,,,
+posts,2418,True,1115,1115,Same,REST only,,,,
+posts,2388,True,15989,15989,Same,REST only,,,,
+posts,2378,True,1535,1535,Same,REST only,,,,
+posts,2360,True,2391,2391,Same,REST only,,,,
+posts,2325,True,1013,1013,Same,REST only,,,,
+posts,2303,True,2564,2564,Same,REST only,,,,
+posts,2258,True,6114,6114,Same,REST only,,,,
+posts,2231,True,4846,4846,Same,REST only,,,,
+posts,2133,True,1170,1170,Same,REST only,,,,
+posts,2040,True,2767,2767,Same,REST only,,,,
+posts,1918,True,3435,3435,Same,REST only,,,,
+posts,1902,True,3246,3246,Same,REST only,,,,
+posts,1809,True,2560,2560,Same,REST only,,,,
+posts,1764,True,0,0,Same,HTML 200,,33,0,"Thin page, check builder placement and assets"
+posts,1654,True,27,27,Same,REST only,,,,
+posts,1567,True,3204,3204,Same,REST only,,,,
+posts,1498,True,2431,2431,Same,REST only,,,,
+posts,1491,True,532,532,Same,REST only,,,,
+posts,1464,True,593,579,Different,REST only,,,,"Compare text, forms or domain substitution"
+posts,1423,True,2090,2090,Same,REST only,,,,
+posts,1411,True,881,881,Same,REST only,,,,
+posts,1395,True,281,281,Same,REST only,,,,
+posts,1260,True,985,985,Same,REST only,,,,
+posts,1226,True,2004,2004,Same,REST only,,,,
+posts,1209,True,2211,2211,Same,REST only,,,,
+posts,1189,True,534,534,Same,REST only,,,,
+posts,1140,True,2050,2050,Same,REST only,,,,
+posts,1145,True,3233,3233,Same,REST only,,,,
+posts,1147,True,2158,2158,Same,REST only,,,,
+posts,1134,True,2814,2814,Same,REST only,,,,
+posts,1122,True,493,493,Same,REST only,,,,
+posts,1114,True,612,612,Same,REST only,,,,
+posts,1093,True,2686,2686,Same,REST only,,,,
+posts,1045,True,2235,2235,Same,REST only,,,,
+posts,1023,True,1636,1636,Same,REST only,,,,
+posts,876,True,2454,2454,Same,REST only,,,,
+posts,873,True,967,967,Same,REST only,,,,
+posts,840,True,950,950,Same,REST only,,,,
+posts,824,True,3898,3898,Same,REST only,,,,
+posts,742,True,2124,2124,Same,REST only,,,,
+posts,714,True,1407,1407,Same,REST only,,,,
+posts,665,True,2654,2654,Same,REST only,,,,
+posts,634,True,2890,2890,Same,REST only,,,,
+posts,603,True,1014,1014,Same,REST only,,,,
+posts,833,True,781,781,Same,REST only,,,,
+posts,550,True,2537,2537,Same,REST only,,,,
+posts,503,True,2236,2236,Same,REST only,,,,
+posts,464,True,1081,1081,Same,REST only,,,,
+posts,448,True,4509,4509,Same,REST only,,,,
+posts,434,True,1935,1935,Same,REST only,,,,
+posts,378,True,1256,1256,Same,REST only,,,,
+posts,348,True,1305,1305,Same,REST only,,,,
+posts,338,True,340,340,Same,REST only,,,,
+posts,327,True,3523,3523,Same,REST only,,,,
+posts,315,True,2976,2976,Same,REST only,,,,
+posts,296,True,874,874,Same,REST only,,,,
+posts,244,True,2044,2044,Same,REST only,,,,
+posts,60,True,2248,2248,Same,REST only,,,,
+posts,57,True,2117,2117,Same,REST only,,,,
+posts,55,True,2309,2309,Same,REST only,,,,
+posts,49,True,637,637,Same,REST only,,,,
+posts,47,True,572,572,Same,REST only,,,,
+posts,45,True,1045,1045,Same,REST only,,,,

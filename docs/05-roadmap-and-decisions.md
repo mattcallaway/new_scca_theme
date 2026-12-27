@@ -24,6 +24,23 @@ Work in reviewable increments. No need to solve every future feature to get the 
 
 ## 2. Decision register
 
+### December 27, 2026 · Post-restore addendum
+
+These later entries supersede conflicting planning assumptions below. Earlier entries retain their historical context.
+
+| ID | Decision | Current recommendation | Status |
+|---|---|---|---|
+| D29 | Hybrid layout | Information first, action and organizing close behind. Responsive editorial lead, participation and government decisions. [Visual reference](../design/hybrid/README.md) | USER-DIRECTED, implemented in staging code |
+| D30 | Imagery | No generated imagery at any stage. Remove legacy generated assets from promotion. Verify rights and provenance | USER-DIRECTED, ongoing review |
+| D31 | Staging setup | Staff-managed slots and placeholders, resumable import and visible errors. Keep empty-state filler out of production | Implemented 0.2.0–0.2.1 |
+| D32 | Restore | Use restored IDs and routes as baseline. Starter import is separate from migration. [Observed results](16-restored-site-audit.md) | OBSERVED restoration, PROPOSED reconciliation |
+| D33 | Nimble compatibility | Recover missing placements before retiring modules. Test native shell on protected clone with 4059 and 4663 as controls | PROPOSED |
+| D34 | URL and form repair | Review per-field changes with rollback. Protect provider destinations. Prevent duplicate loaders. No global domain rewrite | PROPOSED |
+| D35 | Calendar | Verify legacy source data, keep full calendar access, curate decisions in Site Core and remove duplicate display only after replacement | PROPOSED |
+| D36 | Release gate | Validate target runtime, provider safety, stored placeholder cleanup and rollback before cutover | OPEN |
+
+### Earlier planning decisions
+
 Use IDs in PRs and later decisions. Status PROPOSED/OPEN/APPROVED/REJECTED/DEFERRED; USER-DIRECTED identifies explicit product requirements, not approval of implementation details. Preserve prior rationale rather than silently changing it.
 
 | ID | Decision | Current recommendation | Status / open question |
@@ -194,6 +211,10 @@ P0 = avoid accuracy/service disruption or blocking foundational decision. P1 = c
 - Should the public repository stay public for code/docs, with a separate private inventory location? Do not commit restricted information while unanswered.
 - What is the acceptable scope of staging and when will the organization consider a prototype, not a production replacement?
 
-## 8. Immediate recommended next task
+## 8. Current next task
+
+Follow the [recovery work queue](17-recovery-plan.md) from the [updated handoff](../HANDOFF.md). The theme is built and staging has been restored. Begin with a reversible compatibility experiment. Production remains separate.
+
+### Superseded pre-build recommendation
 
 Continue P1 from the backup audit. Verify official source coverage, resolve county and city labels, and privately compare builder layouts and support destinations with rendered pages. Then model real approved public issues, a weekly edition, selected agenda items, actions and a coalition initiative. Design two low-fidelity desktop/mobile organizing-home variants and one issue/meeting/action flow; verify current form workflows privately. Do not build the theme yet. This keeps planning grounded in both the public experience and the actual existing WordPress workflow.
