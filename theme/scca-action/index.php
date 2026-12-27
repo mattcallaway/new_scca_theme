@@ -17,6 +17,7 @@ if(is_post_type_archive(['scca_meeting','scca_event'])){
 }
 if(!have_posts()){
     echo '<p>No items found.</p>';
+    if(is_post_type_archive('scca_meeting') && ($calendar=sca_local_page_url('city-county-board-calendar')))printf('<p><a href="%s">View the full city and county calendar →</a></p>',esc_url($calendar));
     sca_recovery_links();
     get_search_form();
 }

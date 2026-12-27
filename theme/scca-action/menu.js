@@ -86,3 +86,23 @@ if (archiveFilter) {
     }
   });
 }
+
+// Restored attachment records may point to files absent on this host.
+(() => {
+  for(const image of document.querySelectorAll('.mast img.custom-logo,.hybrid .story img,.hybrid .visual img,.hybrid .act img,.hybrid .past img')){
+    function unavailable(){
+      const source=image.closest('.mast')?.dataset.logoFallback;
+      if(source && image.src!==source && !image.dataset.usedFallback){
+        image.dataset.usedFallback='true';
+        image.removeAttribute('srcset');
+        image.removeAttribute('sizes');
+        image.alt='Sonoma County Conservation Action';
+        image.src=source;
+      }else if(!source){
+        image.hidden=true;
+      }
+    }
+    image.addEventListener('error',unavailable);
+    if(image.complete && !image.naturalWidth) unavailable();
+  }
+})();

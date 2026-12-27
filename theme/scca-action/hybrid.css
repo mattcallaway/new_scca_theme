@@ -44,3 +44,25 @@ body{--r:#993e21;--g:#00543b;--s:Georgia,serif;font:17px/1.5 Arial,sans-serif;co
 }
 .weekly-list{overflow-wrap:anywhere}.weekly-list ul{padding-inline-start:1.15em}.weekly-list li{margin-block:.65rem}.weekly-list a{text-decoration:underline}
 .sample-note,.placeholder small{font:700 12px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.055em}.placeholder small{display:block;margin-bottom:5px}
+.visual figure{margin:0}.visual figcaption{font:13px/1.4 Arial,sans-serif;color:#486355;margin-top:6px}
+.hybrid .people img{width:calc((100% - 8px)/3);margin:10px 0 0;object-position:center 30%}
+.dec .weekly-list{border-top:1px solid #b6c6b9;margin-top:14px}
+.dec .weekly-list summary{background:transparent;padding:12px 0;cursor:pointer}
+.dec .weekly-list :is(h2,h3){font-size:19px}
+.dec .weekly-list a{font-size:15px;line-height:1.4}
+.hybrid .deck .date b{font:600 16px/1.25 Arial,sans-serif}
+.hybrid .lead h1,.hybrid .act h2,.hybrid .dec h2{margin:0 0 10px}
+.hybrid .act .btn,.hybrid .shortcut .btn{color:#fff}
+.dec .weekly-list summary{display:list-item;width:auto;font-weight:bold;color:var(--ink)}
+.hybrid img[hidden]{display:none}
+.dec .sample-note{font:700 11px/1.45 Arial,sans-serif;letter-spacing:.045em}
+@media(max-width:680px){
+ .shortcut a{display:inline-flex;align-items:center;min-height:44px}
+ .shortcut .more{border:none;text-decoration:underline;text-underline-offset:4px}
+ .visual figure{margin-top:18px}
+}
+/* An empty native body can still be a populated Nimble page. */
+.reading:has(.sektion-wrapper) article .placeholder,
+.reading:has(article form) article .placeholder,
+.reading:has(.ngp-form) article .placeholder,
+main:has(aside[aria-label="Legacy content review"] .sektion-wrapper) .reading article .placeholder{display:none}

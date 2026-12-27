@@ -126,3 +126,19 @@ add_action('wp',function(){
         \Nimble\register_location('__before_main_wrapper',array('priority'=>10));
     }
 });
+
+function sca_local_page_url($path){
+    $page=get_page_by_path($path);
+    return $page && $page->post_status==='publish' && !$page->post_password ? get_permalink($page) : '';
+}
+
+// The legacy widget lists an entire calendar week, including elapsed days.
+function sca_week_context($markup,$today){
+    preg_match_all('~\b(\d{1,2})/(\d{1,2})/(\d{4})\b~',wp_strip_all_tags($markup),$dates,PREG_SET_ORDER);
+    if(!$dates)return 'Weekly calendar';
+    foreach($dates as $parts){
+        if(!checkdate((int)$parts[1],(int)$parts[2],(int)$parts[3]) ||
+            sprintf('%04d-%02d-%02d',$parts[3],$parts[1],$parts[2]) >= $today)return 'This week';
+    }
+    return 'Earlier this week';
+}

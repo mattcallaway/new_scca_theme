@@ -1,5 +1,11 @@
 # Changelog
 
+## Staging · 0.3.0-alpha.1.10 · December 27, 2026
+
+[What works, dead ends and next steps](docs/23-alpha-hybrid.md) · [Deferred production cutover](docs/24-cutover.md)
+
+Theme alpha.1.10 is on staging with Site Core 0.2.1. The hybrid uses host-bound preview content, the approved logo and an expandable weekly list. No production deployment. Earlier entries below describe historical baselines.
+
 ## Post-restore review · December 27, 2026
 
 Updated [handoff](HANDOFF.md), [audit](docs/16-restored-site-audit.md), ID-level evidence and [proposed recovery queue](docs/17-recovery-plan.md). The owner restored Updraft backups on staging. Public records matched by ID and slug. Layout compatibility, forms, links and editorial assignments remain open. Documentation only. No 0.3.0 release.
