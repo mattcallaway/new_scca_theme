@@ -14,7 +14,7 @@ Avoid asking a second model to reconstruct records by reading formatted email. H
 
 Suggested addition to the existing weekly instructions:
 
-> Alongside the normal email, produce one companion JSON file for the same Pacific week and revision. Include reviewed jurisdiction coverage, the meetings used and each selected item with its official evidence. Use the supplied directory identifiers when available. Preserve item numbering, factual Issue Summary and Why it matters from the email. Add a short web title and optional draft talking points. Distinguish verified facts from proposed advocacy. Identify gaps and changed sources. Leave unsupported facts unknown. Never invent meeting IDs, times, voting stages, positions, recipients, comment methods or deadlines. Include no personal data, CRM tokens, HTML, scripts, credentials or internal strategy. Reconcile the item counts, dates, numbers and links across both outputs. Flag differences for review.
+> Alongside the normal email, produce one companion JSON file for the same Pacific week and revision. Include reviewed jurisdiction coverage, the meetings used and each selected item with its official evidence. Use the supplied directory identifiers when available. Preserve item numbering, factual Issue Summary and Why it matters from the email. For each selected agenda item, include an `issue_tags` list using the supplied SCCA tag directory. Use an empty list when no tag fits and flag the item for staff review. Add a short web title and optional draft talking points. Distinguish verified facts from proposed advocacy. Identify gaps and changed sources. Leave unsupported facts unknown. Never invent meeting IDs, times, voting stages, positions, recipients, comment methods or deadlines. Include no personal data, CRM tokens, HTML, scripts, credentials or internal strategy. Reconcile the item counts, dates, numbers and links across both outputs. Flag differences for review.
 
 The agreement below defines the information to carry. A formal schema and sample files belong to a later implementation step.
 
@@ -24,11 +24,18 @@ The agreement below defines the information to carry. A formal schema and sample
 | Coverage | Jurisdiction, actual bodies checked, check time, agency link and status | Distinguish missing source, packet pending, no meeting found and reviewed with no selection. Do not infer full coverage from highlights. |
 | Meeting | File-local reference, known source ID if supplied, jurisdiction, body, sitting type, Pacific date, optional start, status, location, official detail and agenda links | A local reference only connects rows in this upload. It cannot establish identity across weeks. |
 | Item | Meeting reference, official item number as text, exact title, file number when available, decision stage, document URL, revision and page or section | Preserve numbers like 7.A and leading zeros. Mark a missing locator for verification. |
+| Issue tags | `issue_tags` on each agenda item, for example `["water", "open-space"]` or `["smart", "transportation"]` | Use stable lowercase identifiers. Display the approved labels Water, Open Space and SMART. Staff can correct tags before publication. |
 | Editorial draft | Short public title, Issue Summary, Why it matters, proposed priority, related issue suggestions, suggested talking points and question to ask | Staff approve public analysis, SCCA position and homepage eligibility separately. |
 | Participation | Official instructions URL, method, cutoff with timezone, evidence for each, suggested action type and known campaign reference if supplied | Treat as suggestions. Only staff may bind an approved form or confirm general-comment eligibility. |
 | Changes | Prior record reference where known, reason for correction, evidence and questions to resolve | Missing rows never instruct deletion. Keep review notes out of public output. |
 
 Unknown time means unknown. Publication date, retrieval time, meeting start, written comment deadline and action expiration have separate meanings. Keep an official agenda occurrence distinct from a staff-created standing issue. A draft can suggest a new priority for review without receiving pin privileges.
+
+## Finding related decisions across jurisdictions
+
+A single meeting may cover several unrelated topics. Tag each decision separately. For example, a hearing about protecting creekside land can appear under both Water and Open Space while remaining a single entry in the weekly list. A reader can filter by jurisdiction and topic or follow SMART across several jurisdictions. A shared tag suggests related reading and never automatically assigns a campaign, position or recipient.
+
+Use the same directory for staff-pinned issues. Supply approved tags and aliases to the weekly writer. Deduplicate matches, flag unfamiliar labels for review and preserve staff corrections on repeat imports.
 
 ## What the editor does in WordPress
 
