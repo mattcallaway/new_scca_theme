@@ -126,7 +126,9 @@ if(scca_destination($r->ID))sca_cta($r); ?></div></div>
 </div>
 <?php if($news || $show || $archive): ?>
 <section class="stream"><div class="row"><h2><?php echo esc_html(sca_label('news')); ?></h2>
-<?php if($archive)printf('<a href="%s">News archive →</a>',esc_url(get_permalink($archive))); ?></div>
+<?php $news_url=$archive ? get_permalink($archive) : '';
+if(!$news_url && empty($c['slots']['news']) && ($cat=get_category_by_slug('news')))$news_url=get_category_link($cat);
+if($news_url && !is_wp_error($news_url))printf('<a href="%s">All news →</a>',esc_url($news_url)); ?></div>
 <div class="cols"><?php if(!$news && $show)sca_lorem();foreach(array_slice($news,0,3) as $r){
 printf('<article class="story">%s<small>%s</small><h3><a href="%s">%s</a></h3></article>',get_the_post_thumbnail($r,'thumbnail'),esc_html(get_the_date('F j, Y',$r)),esc_url(scca_info($r->ID,'original')?:get_permalink($r)),sca_title($r));
 } ?></div></section><?php endif; ?>

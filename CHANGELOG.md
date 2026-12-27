@@ -32,3 +32,8 @@ See docs/18-recovery-candidate.md. Ordinary posts require editorial selection to
 
 ## 0.3.0-alpha.1.6 (staging)
 Published native layout on staging and added a scoped historical location preview. See docs/22-alpha-layout.md.
+
+## 0.3.0-alpha.1.11 and .12 · December 27, 2026
+- Added a staging-only credentialless visitor preview. Exclude the tool from release packages.
+- Restored the hybrid's utility links, explicit Donate and news archive access from published local destinations. Staff settings take precedence.
+- Kept the menu compact through script initialization and delayed the wide navigation breakpoint. See [signed-out tests](docs/25-visitors.md).

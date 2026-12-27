@@ -19,6 +19,7 @@ function sca_nav(){
 }
 function sca_support($name){
     $cfg=function_exists('scca_config')?scca_config():[];
+    if($name==='donate' && empty($cfg[$name]))$cfg[$name]=sca_local_page_url('donate');
     if(!empty($cfg[$name]))printf('<a class="%s" href="%s">%s</a>',$name==='donate'?'scca-button':'renew',esc_url($cfg[$name]),$name==='donate'?'Donate':'Join or renew');
 }
 function sca_summary($r){
@@ -49,9 +50,12 @@ function sca_label($key){
     return scca_config()['labels'][$key]??scca_labels()[$key];
 }
 function sca_directory(){
+    $pages=['board'=>['scca-board-staff','Board & Staff'],'history'=>['about-us/scca-history','History'],'land'=>['land-acknowledgement','Land Acknowledgment'],'contact'=>['contact-us','Contact']];
     foreach(['news','board','history','land','contact'] as $k){
         $id=scca_config()['slots'][$k]??0;
         if(scca_eligible($id)) printf('<a href="%s">%s</a>',esc_url(get_permalink($id)),esc_html(get_the_title($id)));
+        elseif(!$id && isset($pages[$k]) && ($href=sca_local_page_url($pages[$k][0])))
+            printf('<a href="%s">%s</a>',esc_url($href),esc_html($pages[$k][1]));
     }
 }
 function sca_preview_content(){
