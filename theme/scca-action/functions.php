@@ -6,7 +6,8 @@ add_action('after_setup_theme',function(){
 });
 add_action('wp_enqueue_scripts',function(){
     wp_enqueue_style('scca-action',get_stylesheet_uri(),[],wp_get_theme()->get('Version'));
-    wp_enqueue_script('scca-toggle',get_theme_file_uri('menu.js'),[],'0.1.1',true);
+    wp_enqueue_style("scca-hybrid",get_theme_file_uri("hybrid.css"),["scca-action"],wp_get_theme()->get("Version"));
+    wp_enqueue_script('scca-toggle',get_theme_file_uri('menu.js'),[],'0.2.0',true);
 });
 function sca_nav(){
     if(has_nav_menu('primary'))wp_nav_menu(['theme_location'=>'primary','container'=>false,'depth'=>1]);
@@ -42,3 +43,49 @@ function sca_row($r){
     if($cta=scca_destination($id))echo '<a href="'.esc_url($cta[0]).'">'.esc_html($cta[1]).' →</a>';
     echo '</article>';
 }
+
+function sca_label($key){
+    if(!function_exists('scca_labels')) return get_bloginfo('name');
+    return scca_config()['labels'][$key]??scca_labels()[$key];
+}
+function sca_directory(){
+    foreach(['news','board','history','land','contact'] as $k){
+        $id=scca_config()['slots'][$k]??0;
+        if(scca_eligible($id)) printf('<a href="%s">%s</a>',esc_url(get_permalink($id)),esc_html(get_the_title($id)));
+    }
+}
+function sca_lorem(){
+    if(function_exists('scca_placeholder') && scca_placeholder()) echo '<p class="placeholder">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>';
+}
+function sca_slot($key,$fallback=''){
+    $id=scca_config()['slots'][$key]??0;
+    if(scca_eligible($id))return get_post($id);
+    return $fallback?(scca_records($fallback,1)[0]??null):null;
+}
+function sca_cta($r,$class='more'){
+    $cta=scca_destination($r->ID);
+    $url=$cta?$cta[0]:get_permalink($r);
+    printf('<a class="%s" href="%s">%s →</a>',esc_attr($class),esc_url($url),esc_html($cta?$cta[1]:sca_label('more')));
+}
+function sca_copy($r){
+    if(!$r || !sca_summary($r)){sca_lorem();return;}
+    echo '<p>'.esc_html(sca_summary($r)).'</p>';
+}
+add_filter('the_content',function($content){
+    if(is_singular() && in_the_loop() && is_main_query() && !post_password_required() && trim(get_post_field('post_content',get_the_ID()))===''){
+        ob_start();sca_lorem();$content.=ob_get_clean();
+    }
+    return $content;
+});
+
+add_filter('the_content',function($content){
+    if(!function_exists('scca_slots') || !is_page() || !in_the_loop() || !is_main_query() || post_password_required()
+        || get_the_ID()!==(int)(scca_config()['slots']['news']??0))return $content;
+    $items=get_posts(['posts_per_page'=>10,'has_password'=>false,'meta_query'=>[['key'=>'_scca_original','compare'=>'NOT EXISTS'],['key'=>'_scca_original','value'=>''],'relation'=>'OR']]);
+    $links='';
+    foreach($items as $item){
+        if($item->post_name==='hello-world' && $item->post_title==='Hello world!') continue;
+        $links.='<li><a href="'.esc_url(get_permalink($item)).'">'.sca_title($item).'</a></li>';
+    }
+    return ($links?'<h2>Recent posts</h2><ul>'.$links.'</ul>':'').'<label>Filter this archive <input type="search" id="scca-filter"></label><div id="scca-stories">'.$content.'</div>';
+},20);

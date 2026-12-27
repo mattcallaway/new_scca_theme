@@ -2,6 +2,7 @@
 <meta charset="<?php bloginfo('charset'); ?>"><meta name="viewport" content="width=device-width,initial-scale=1">
 <?php wp_head(); ?></head><body <?php body_class(); ?>><?php wp_body_open(); ?>
 <a class="skip" href="#main">Skip to content</a>
+<?php if(function_exists("scca_slots")): ?><div class="wrap subline"><strong><?php echo esc_html(sca_label("name")); ?></strong><div><?php sca_directory(); ?></div></div><?php endif; ?>
 <header class="mast"><div class="wrap bar">
 <?php if(has_custom_logo())the_custom_logo();else { ?>
 <a class="brand" href="<?php echo esc_url(home_url('/')); ?>"><?php if(file_exists(get_theme_file_path('logo.webp'))){ ?><img width="1388" height="480" src="<?php echo esc_url(get_theme_file_uri('logo.webp')); ?>" alt="Sonoma County Conservation Action"><?php }else echo 'SCCA'; ?></a>

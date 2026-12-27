@@ -18,3 +18,19 @@ if(toggle && nav){
     if(nav.classList.contains('open')){setNav(false);toggle.focus()}
   });
 }
+
+const archiveFilter = document.querySelector('#scca-filter');
+if (archiveFilter) {
+  const groups = [];
+  for (const node of document.querySelector('#scca-stories').children) {
+    if (node.tagName === 'H3' || !groups.length) groups.push([]);
+    groups[groups.length - 1].push(node);
+  }
+  archiveFilter.addEventListener('input', () => {
+    const query = archiveFilter.value.trim().toLowerCase();
+    for (const group of groups) {
+      const found = group.some(node => node.textContent.toLowerCase().includes(query));
+      group.forEach(node => node.hidden = !found);
+    }
+  });
+}

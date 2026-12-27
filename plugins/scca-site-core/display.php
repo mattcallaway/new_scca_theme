@@ -9,6 +9,7 @@ function scca_when($id) {
     return wp_date('D, M j, Y',$dt->getTimestamp(),$tz).' · '.($time?wp_date('g:i a',$dt->getTimestamp(),$tz).' PT':'Time to be confirmed');
 }
 function scca_destination($id){
+    if(in_array(get_post_type($id),["page","post"],true) && scca_eligible($id) && scca_info($id,"url"))return [scca_info($id,"url"),scca_info($id,"label")?:"Read more"];
     if(!scca_open($id))return [];
     if(scca_info($id,'url'))return [scca_info($id,'url'),scca_info($id,'label')?:'Visit official page'];
     $action=(int)scca_info($id,'action');

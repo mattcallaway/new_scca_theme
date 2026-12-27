@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SCCA Site Core
  * Description: Organizing records, manual Meetings to Watch and homepage controls.
- * Version: 0.1.1
+ * Version: 0.2.0
  * Requires PHP: 7.2.24
  * Requires at least: 6.6
  * Text Domain: scca-site-core
@@ -76,7 +76,7 @@ function scca_fields($type) {
         $f=['date'=>['date','Date (Pacific)'],'time'=>['time','Start time · leave blank if unknown'],'place'=>['text','Location or online instructions']];
     }
     if($type==='scca_meeting') $f+=[
-        'watch'=>['checkbox','Include in Meetings to Watch during its week'],
+        'watch'=>['checkbox','Show in upcoming decisions until the meeting date'],
         'item'=>['text','Agenda item number and official title'],'source'=>['url','Official agenda URL'],
         'why'=>['textarea','Why it matters · public annotation']
     ];
@@ -94,7 +94,7 @@ function scca_link($v) {
 function scca_picker($name,$value,$types) {
     echo '<select style="max-width:100%" name="'.esc_attr($name).'"><option value="">—</option>';
     foreach(get_posts(['post_type'=>$types,'post_status'=>'publish','has_password'=>false,'posts_per_page'=>-1,'orderby'=>'title','order'=>'ASC']) as $r)
-        printf('<option value="%d" %s>%s</option>',$r->ID,selected($r->ID,$value,false),esc_html(get_the_title($r).' · '.scca_types()[$r->post_type].' '.scca_info($r->ID,'date')));
+        printf('<option value="%d" %s>%s</option>',$r->ID,selected($r->ID,$value,false),esc_html(get_the_title($r).' · '.(scca_types()[$r->post_type]??get_post_type_object($r->post_type)->labels->singular_name).' '.scca_info($r->ID,'date')));
     echo '</select>';
 }
 add_action('add_meta_boxes',function(){
@@ -133,3 +133,4 @@ add_action('save_post',function($id,$post){
 },10,2);
 require_once __DIR__.'/admin.php';
 require_once __DIR__.'/display.php';
+require_once __DIR__.'/hybrid.php';
