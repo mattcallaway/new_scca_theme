@@ -1,5 +1,11 @@
 # Changelog
 
+## Command Center · Site Core 0.3.0-alpha.4 · December 27, 2026
+
+[Staff walkthrough and verification](docs/34-command-center.md) · [Plugin ZIP](dist/scca-site-core-0.3.0-alpha.4.zip)
+
+Meeting controls now open first. Review publication, homepage placement, agenda approvals and issue tags separately. On gomadr.com use Activate demo for the existing fictional import and Return to drafts after testing. Keep the alpha.1.13 theme. Local testing only.
+
 ## Activity hubs · December 27, 2026
 
 Site Core 0.3.0-alpha.3 and SCCA Action 0.3.0-alpha.1.13 add [municipality and issue selection](docs/33-activity-hubs.md), explicit agenda review and shareable paginated activity pages. Local candidate only.

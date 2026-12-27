@@ -1,5 +1,11 @@
 # 05 | Planning roadmap, decision register and acceptance gates
 
+## Command Center · Site Core 0.3.0-alpha.4 · December 27, 2026
+
+[Staff walkthrough and verification](34-command-center.md) · [Plugin ZIP](../dist/scca-site-core-0.3.0-alpha.4.zip)
+
+Meeting controls now open first. Review publication, homepage placement, agenda approvals and issue tags separately. On gomadr.com use Activate demo for the existing fictional import and Return to drafts after testing. Keep the alpha.1.13 theme. Local testing only.
+
 **Mobile-first requirement.** Design every public page, external form journey and WordPress staff workflow for phones first. Preserve full functionality on larger screens. See [mobile acceptance tests](10-mobile-first.md).
 
 **December 27 snapshot update.** See [backup audit and weekly meetings plan](08-backup-audit-and-meeting-renewal.md) for observed builder dependencies, calendar coverage, date handling and migration checks. This offline review advances P1. Live source health, actual form behavior and media parity still need verification.

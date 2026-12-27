@@ -16,7 +16,7 @@ function scca_placeholder(){
     return !empty(scca_config()['lorem']);
 }
 function scca_hybrid_controls($c){
-    echo '<h3>Hybrid homepage</h3><p>Choose published entries. Edit the title, excerpt, featured image and body in each entry. A blank action uses the latest active action. A blank organizing slot uses an active coalition. News uses recent posts. Mark meetings for the column in Organizing details.</p>';
+    echo '<h2>Homepage sections</h2><p>Choose published entries. Edit the title, excerpt, featured image and body in each entry. A blank action uses the latest active action. A blank organizing slot uses an active coalition. News uses recent posts. Mark meetings for the column in Organizing details.</p>';
     echo '<label><input type="checkbox" name="lorem" value="1" '.checked(!empty($c['lorem']),true,false).'> Show Lorem ipsum in empty areas and pages (visible to everyone on this site)</label>';
     foreach(scca_slots() as $key=>$label){
         $id=$c['slots'][$key]??0;

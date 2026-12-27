@@ -2,6 +2,12 @@
 
 **December 27, 2026 · Active branch `codex/restored-site-recovery` · [Draft PR 1](https://github.com/mattcallaway/new_scca_theme/pull/1)**
 
+## Command Center · Site Core 0.3.0-alpha.4 · December 27, 2026
+
+[Staff walkthrough and verification](docs/34-command-center.md) · [Plugin ZIP](dist/scca-site-core-0.3.0-alpha.4.zip)
+
+Meeting controls now open first. Review publication, homepage placement, agenda approvals and issue tags separately. On gomadr.com use Activate demo for the existing fictional import and Return to drafts after testing. Keep the alpha.1.13 theme. Local testing only.
+
 ## Presentation checkpoint · December 27, 2026
 
 [Activity hubs and editor walkthrough](docs/33-activity-hubs.md) · [Site Core alpha.3](dist/scca-site-core-0.3.0-alpha.3.zip) · [gomadr-only theme alpha.1.13](dist/scca-action-gomadr-0.3.0-alpha.1.13.zip)

@@ -15,7 +15,7 @@ for filename, root, required in [
         if not historical:
             assert z.read(root+'/'+header)==(source/header).read_bytes()
             if root=='scca-site-core':
-                required += ['organizing.php','organizing-admin.php','companion.php','companion-store.php','companion-admin.php','companion.schema.json','activity.php','activity-admin.php']
+                required += ['organizing.php','organizing-admin.php','companion.php','companion-store.php','companion-admin.php','companion.schema.json','activity.php','activity-admin.php','desk-actions.php','desk.php','desk.css','desk.js']
             if root=='scca-action':
                 required += ['functions.php','header.php','footer.php','footer-content.php','404.php','activity.php','activity.css','activity.js']
         assert not z.testzip()
