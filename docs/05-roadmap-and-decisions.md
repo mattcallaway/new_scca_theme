@@ -54,6 +54,7 @@ Use IDs in PRs and later decisions. Status PROPOSED/OPEN/APPROVED/REJECTED/DEFER
 | D24 | Member support | Persistent Donate, clear Join/Renew; no donation gate | USER-DIRECTED, program routes OPEN |
 | D25 | WordPress Command Center | [Staff workspace](09-wordpress-command-center.md) for homepage content, placements and corrections or annotations on imports | USER-DIRECTED, screens and permissions PROPOSED |
 | D26 | Mobile-first throughout | [Phone-first design and task tests](10-mobile-first.md) across public and admin workflows and external handoffs | USER-DIRECTED, test matrix PROPOSED |
+| D27 | Build or reuse | [Technical map](11-technical-map.md) recommends one theme, one modular site plugin and existing provider workflows | PROPOSED pending staging tests and dependency review |
 
 See [07 Organizing hub](07-organizing-hub-and-action-modules.md) for priority, acceptance scenarios and proposed detailed requirements.
 

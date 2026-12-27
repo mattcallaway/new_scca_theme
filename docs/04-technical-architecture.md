@@ -8,6 +8,8 @@ The [WordPress Command Center](09-wordpress-command-center.md) brings homepage e
 
 **Status:** proposed technical approach. Confirm WordPress version, active architecture, plugin dependencies, host features and editor needs privately before adopting.
 
+The [technical map](11-technical-map.md) recommends one block theme and one portable SCCA Site Core plugin with six modules. It identifies which services to reuse, what to build and when optional dependencies are justified.
+
 ## 1. Architecture principle
 
 Separate how the information is organized from how it looks. A theme redesign should not make public information disappear when the theme changes again. A theme is presentation; durable content types, relationships, status logic, and integrations belong in WordPress core or a small portable site functionality plugin.
@@ -68,7 +70,7 @@ migration/
   [versioned script and mapping manifest; no data dumps in public Git]
 ```
 
-One deployable theme, an optional separately deployable site plugin, no production credentials. Decide whether plugin ships in same repo or separate only after ownership/versioning clarified.
+One deployable theme, one proposed separately deployable site plugin, no production credentials. Decide whether plugin ships in same repo or separate only after ownership/versioning clarified.
 
 ## 3. Responsibility boundaries
 

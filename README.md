@@ -36,6 +36,7 @@ Build a living, member-supported organizing hub for action, coalition building a
 | [08 Backup audit and weekly meetings plan](docs/08-backup-audit-and-meeting-renewal.md) | Verified snapshot findings, builder migration, meeting data quality, weekly workflow and test scenarios |
 | [09 WordPress Command Center](docs/09-wordpress-command-center.md) | Homepage editing, weekly curation, import corrections, annotations and recovery |
 | [10 Mobile-first design](docs/10-mobile-first.md) | Public and staff phone workflows, provider handoffs and device tests |
+| [11 Technical map](docs/11-technical-map.md) | Theme, core, service and plugin responsibilities, custom modules, build order and buying decisions |
 | [DESIGN.md](DESIGN.md) | Project visual contract, candidate token values, editorial composition, anti-generic standards |
 | [AGENTS.md](AGENTS.md) | Standing project-specific instructions for future agents and reviews |
 
