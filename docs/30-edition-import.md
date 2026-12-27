@@ -79,3 +79,11 @@ Proposed companion format 0.1.0-draft. The Blue Green Eggs & Ham insert provides
 - For scope `weekly_edition`, reference each meeting by a file-local ref. Each agenda item should carry meeting_ref, the item number as text, official title, evidence, issue_tags and separate summary and analysis. Reconcile counts and link destinations before approval. Treat publication flags as draft guidance only.
 
 The Stage 1 starter importer cannot accept these companion files. This note records expected behavior for future implementation.
+
+## Section 3 conversion check · November 16–20, 2026
+
+The supplied historical section produced seven meeting headers, 17 selected write-ups and 18 agenda numbers. Use scope `section_3`. Preserve the heading range separately from the Pacific edition week ending Sunday, November 22. Coverage is partial. The extraction matched the text of all 17 Issue Summary and Why it matters pairs and retained all eight source links. These checks measure fidelity to the email. They do not verify government records.
+
+- Keep the combined entry 18 and 19 as one narrative with a display number and an array of two number strings. Separate a meeting's start from an item's time. The county meeting began on the schedule at 9 a.m. with items 50 and 52 listed for 1:30 and 2 p.m.
+- Classify the destination independently of the anchor label. The seven header links include a video meeting link. A separate Windsor staff report belongs to item 14.3. Leave unknown direct agenda and official item URLs null.
+- Preserve issue_summary and why_it_matters separately. Mark inferred issue_tags with tag_status suggested. Require staff review before assignment. Do not auto-publish any historical participation route.
