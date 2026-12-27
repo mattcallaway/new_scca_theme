@@ -2,6 +2,8 @@
 
 **December 27, 2026.** Mobile usability covers the entire project. Start each design and staff workflow on a narrow phone, then expand it for larger screens. Preserve desktop efficiency and keyboard access. The specific dimensions, layout choices and release checks below are proposals. No rendered testing has occurred.
 
+Use extended English labels to rehearse future language expansion across public and staff screens. See [brand and language plan](12-brand-and-language-plan.md). Spanish implementation is deferred.
+
 ## Start with the task
 
 A resident standing outside a meeting should be able to open an email link, verify the room and time, and find the correct participation instructions. An organizer at the same meeting should be able to flag a room change, check its source and publish a correction from a phone. Use these as paired tests throughout design.

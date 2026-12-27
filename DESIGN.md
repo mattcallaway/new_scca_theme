@@ -2,13 +2,13 @@
 
 **Mobile-first requirement.** Design every public page, external form journey and WordPress staff workflow for phones first. Preserve full functionality on larger screens. See [mobile acceptance tests](docs/10-mobile-first.md).
 
-**Version 0.3, December 27, 2026.** Planning specification. The user's requirement for distinct, non-generic design is binding. The creative choices and sample tokens below are proposed for review, not approved brand standards. No theme implementation or live-site changes.
+**Version 0.4, December 27, 2026.** Planning specification. The user's requirement for distinct, non-generic design is binding. The creative choices and sample tokens below are proposed for review, not approved brand standards. No theme implementation or live-site changes.
 
 ## 1. Identity and purpose
 
 SCCA is a long-established local environmental and grassroots political organizing organization. Its website should work as a useful, independent organizing hub for public education, action and coalition building: informed, local, clear, engaged, and genuinely human. The visitor should identify the organization's purpose, see a relevant local issue or decision and know how to take meaningful action quickly. It should remain valuable even if the visitor never donates, subscribes, or volunteers.
 
-**Working art direction:** a distinctive grassroots organizing hub using local civic editorial craft. Use practical schedule and issue hierarchies, specific actions, recognizable graphic identity, and the warmth of actual grassroots organizing. This is not a newspaper; editorial clarity is a technique, not the product. Use SCCA's own name, existing logo and real organizational assets as the starting materials. References supply principles, not templates, proprietary layouts or visual assets to reproduce.
+**Contemporary environmental advocacy** is the selected direction. Pair SCCA’s original leaf wordmark and real local organizing imagery with concise issue explanations, visible deadlines and specific next steps. See the [brand and language plan](docs/12-brand-and-language-plan.md) for logo comparisons, proposed visual tests and English-only first release.
 
 - Lead with useful substance: current priority, stakes, upcoming decision, source, dated status and a meaningful action. Membership/donation and coalition routes stay easy to find.
 - Let text hierarchy, alignment, meaningful white space, and editorial rules organize the page. Most content is not a card.
@@ -160,6 +160,8 @@ Use a component proof before a full visual prototype: links and navigation, head
 For each later visual prototype or pull request, run the design review in [docs/06-design-research-and-review.md](docs/06-design-research-and-review.md). Review actual rendered desktop/mobile pages and real interaction states. A heuristic detector may be an optional signal after authorization and inspection, never proof of authorship or replacement for usability.
 
 ### Change log
+
+- 2026-12-27: Recorded the selected art direction and Spanish planning scope. Logo, typography and exact color applications remain proposals.
 
 - 2026-12-27: Mobile-first scope now includes staff editing, imports, forms and external handoffs.
 

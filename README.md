@@ -37,6 +37,7 @@ Build a living, member-supported organizing hub for action, coalition building a
 | [09 WordPress Command Center](docs/09-wordpress-command-center.md) | Homepage editing, weekly curation, import corrections, annotations and recovery |
 | [10 Mobile-first design](docs/10-mobile-first.md) | Public and staff phone workflows, provider handoffs and device tests |
 | [11 Technical map](docs/11-technical-map.md) | Theme, core, service and plugin responsibilities, custom modules, build order and buying decisions |
+| [12 Brand and language plan](docs/12-brand-and-language-plan.md) | Contemporary environmental advocacy, supplied visual references and future Spanish readiness |
 | [DESIGN.md](DESIGN.md) | Project visual contract, candidate token values, editorial composition, anti-generic standards |
 | [AGENTS.md](AGENTS.md) | Standing project-specific instructions for future agents and reviews |
 

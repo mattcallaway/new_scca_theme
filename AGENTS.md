@@ -11,6 +11,7 @@ Read in order:
 6. [Design research and review gate](docs/06-design-research-and-review.md) before preparing or reviewing visual work.
 7. [WordPress Command Center](docs/09-wordpress-command-center.md) for staff editing and import review. Preserve field corrections and separate public annotations from internal notes.
 8. [Mobile-first design](docs/10-mobile-first.md) for every public and administrative task. Start on a phone and verify wider layouts and external handoffs.
+9. [Brand and language plan](docs/12-brand-and-language-plan.md) for contemporary environmental advocacy and English-only first release. Plan for future Spanish support without implementing it.
 
 ## Core design instructions (do not override casually)
 

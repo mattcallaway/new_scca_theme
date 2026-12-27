@@ -42,7 +42,7 @@ Use IDs in PRs and later decisions. Status PROPOSED/OPEN/APPROVED/REJECTED/DEFER
 | D12 | Legacy URLs | Preserve by default; one-to-one redirects only if intentionally changed with mapping | PROPOSED |
 | D13 | Forms/CRM | Keep trusted external flows, do not build donor/subscriber DB into theme | PROPOSED; exact custody/ownership and test mode pending |
 | D14 | Editorial approval | Distinguish editorial publishing, authoritative evidence, approved organization position, stage and last review | OPEN, approve role matrix and publicly usable fields |
-| D15 | Language | Document translation requirements before implementation; do not assume English-only permanently | OPEN |
+| D15 | Language | Plan for Spanish from the start. Keep version 0.1 English-only. Defer Spanish implementation until separately authorized | USER-DIRECTED |
 | D16 | Analytics | Privacy-conscious aggregate task metrics only; use existing approved analytics if available | OPEN, verify analytics/consent |
 | D17 | Repository visibility | Public repo holds only safe project planning and non-sensitive code/fixtures | OBSERVED public at discovery; proposed data-handling boundary |
 | D18 | Launch | No live changes until staged validation and explicit go/no-go | REQUIRED project constraint |
@@ -55,6 +55,7 @@ Use IDs in PRs and later decisions. Status PROPOSED/OPEN/APPROVED/REJECTED/DEFER
 | D25 | WordPress Command Center | [Staff workspace](09-wordpress-command-center.md) for homepage content, placements and corrections or annotations on imports | USER-DIRECTED, screens and permissions PROPOSED |
 | D26 | Mobile-first throughout | [Phone-first design and task tests](10-mobile-first.md) across public and admin workflows and external handoffs | USER-DIRECTED, test matrix PROPOSED |
 | D27 | Build or reuse | [Technical map](11-technical-map.md) recommends one theme, one modular site plugin and existing provider workflows | PROPOSED pending staging tests and dependency review |
+| D28 | Visual direction | [Contemporary environmental advocacy](12-brand-and-language-plan.md) using SCCA identity and print references | USER-DIRECTED, visual treatments PROPOSED |
 
 See [07 Organizing hub](07-organizing-hub-and-action-modules.md) for priority, acceptance scenarios and proposed detailed requirements.
 
@@ -154,7 +155,7 @@ P0 = avoid accuracy/service disruption or blocking foundational decision. P1 = c
 ### Phase 2 (only if proven valuable)
 - Rich decision timeline, outcome records and region/jurisdiction hub pages.
 - Deeper Board Watcher educational toolkit and optional weekly briefing draft assistance; the dated public weekly archive is part of MVP.
-- Improved search indexing/synonyms, bilingual support, richer resource directory.
+- Improved search indexing/synonyms, future Spanish rollout if separately approved, richer resource directory.
 - Safe publication integration from separately maintained public data sources with editorial review.
 - Public-facing verified aggregate outcomes and report-card interface, only if approved methodology/evidence available.
 
