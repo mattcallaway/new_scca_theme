@@ -1,21 +1,46 @@
-# Sonoma County Conservation Action | Information- and action-first WordPress redesign
+# Sonoma County Conservation Action | WordPress redevelopment
 
-## Staging · 0.3.0-alpha.1.12 · December 27, 2026
+**December 27, 2026 · Staging theme 0.3.0-alpha.1.12 · Site Core 0.2.1 · Production unchanged**
 
-[What works, dead ends and next steps](docs/23-alpha-hybrid.md) · [Deferred production cutover](docs/24-cutover.md)
+[Staging site](https://gomadr.com/) · [Production reference](https://scconservationaction.org/) · [Draft PR 1](https://github.com/mattcallaway/new_scca_theme/pull/1) · [Engineering handoff](HANDOFF.md) · [Selected hybrid](design/hybrid/README.md)
 
-[Visitor checks](docs/25-visitors.md) · Five signed-out widths verified. Navigation now stays compact before initialization. Site Core remains 0.2.1.
+The development branch is `codex/restored-site-recovery`. The two ZIPs in `dist/` are historical 0.2.1 packages. Do not use the old theme ZIP to reproduce the current site. There is no approved 0.3.0 production release.
 
+## What a resident can do today
 
-[Installation, test results and known limitations](docs/15-hybrid-0.2.1.md) · [Changelog](CHANGELOG.md)
+| Task | Current behavior | Remaining work |
+|---|---|---|
+| Understand a local development | The hybrid shows an August 2026 SMART article with the original train image and dated context. News remains distinct from the lead. | Staff choose a current story and a review window before launch. Verify its image and source. |
+| Participate | Separate city comment and volunteer links appear before the calendar on mobile. The header offers search, nested navigation and Donate. | Confirm current action, volunteer intake, membership and renewal destinations with their owners. |
+| Track decisions | Up to four selected Site Core meetings can be displayed. The staging example shows three marked placeholders, an expandable weekly list and a public calendar exit. | Populate verified selections. Resolve unknown times and cancellations before relying on automated imports. |
+| Explore SCCA | Utility and footer links expose Board & Staff, History, Land Acknowledgment and Contact. The main menu preserves 25 links. | Review legacy headings and expired material. Approve historic placements individually. |
+| Give or contact staff | Donate renders the provider form without duplicate initialization in sampled sessions. Contact, Volunteer and Join Our Team rendered forms. | Verify delivery and follow-up only during an approved transaction test. No submissions were made. |
 
-**[Start with HANDOFF.md](HANDOFF.md)** · [Restored-site audit](docs/16-restored-site-audit.md) · [263 record checks](docs/audit-2026-12-27/public-record-checks.csv) · [Open work for 0.3.0](docs/17-recovery-plan.md)
+The SMART feature, council instructions and portraits are staging examples from the approved design. The city is not presented as deciding the rail project. Production needs reviewed editorial assignments. No new live records, endorsements or deadlines were created.
 
-Staging has been restored through Updraft. All 263 public page and post IDs matched, but legacy Nimble layouts still control the global shell and some content is missing from view. Preserve those layouts while testing ownership. Do not seed a restored database automatically. The next release is proposed.
+## What changed and why
 
-[Design comparison](design/review/README.md) · [Selected hybrid](design/hybrid/README.md) · [Site Core 0.2.1](dist/scca-site-core-0.2.1.zip) · [SCCA Action 0.2.1](dist/scca-action-theme-0.2.1.zip)
+| Stage | Outcome and evidence |
+|---|---|
+| Initial restore | [The audit](docs/16-restored-site-audit.md) matched 120 published pages and 143 posts by ID and slug. Nine text differences needed review. Sixty-three empty REST bodies did not establish loss. The [inventory](docs/audit-2026-12-27/public-record-checks.csv) is a dated baseline. |
+| Recovery work | [Candidate](docs/18-recovery-candidate.md), [diagnostic procedure](docs/19-alpha-trace.md) and [layout diagnosis](docs/20-layout-diagnosis.md) separated missing placements from missing records. An expired ordinary post no longer becomes the lead by recency. Empty results and missing pages have navigation and search. |
+| Alpha.1 through .4 | [Navigation](docs/21-alpha-navigation.md) evolved from one menu level to a disclosure tree. Suppressing the old weekly widget too early lost useful information. It was restored with a full calendar path. A footer fallback handles builder templates. |
+| Alpha.1.5–.6 | [Published layout](docs/22-alpha-layout.md) switched Nimble to theme-owned header and footer while keeping interior modules. WPCode cleanup removed a broken scroll block and scoped a duplicate provider loader. Registering a missing Customizr location recovered historical Canvass Hub content for administrator review. |
+| Alpha.1.7–.10 | [Hybrid field log](docs/23-alpha-hybrid.md) records study assets, automatic fallback behavior, broken media handling, mobile shortcuts, legacy placeholder suppression and the approved direct logo link. |
+| Alpha.1.11–.12 | [Visitor checks](docs/25-visitors.md) disproved a stale search snapshot, found a 587 px initial menu and verified a 94 px desktop header before and after initialization. All five signed-out frame sizes fit horizontally. |
 
-Development is underway for the SCCA Action theme and SCCA Site Core plugin. Build the two WordPress ZIPs with `python3 tools/package.py` and check them with `python3 tests/check-release.py`. Use a private test site. Production rollout and migration remain separate decisions.
+## How the pieces fit
+
+WordPress owns the records, media, permissions and Main menu. SCCA Site Core owns organizing data, dates, active status, staff choices and links. SCCA Action renders those choices using the hybrid hierarchy. Nimble supplies restored interior sections. Legacy calendar snippets still own imported events. EveryAction owns submission behavior. Staging settings live in WordPress separately from Git. A theme installation alone cannot reproduce those settings.
+
+The [handoff](HANDOFF.md) contains file ownership, build commands, test paths, failure modes and rollback. Start there before modifying the installation. The [cutover procedure](docs/24-cutover.md) defers database reconciliation, media regeneration, redirects, cache changes and migration to a fresh clone of final data. Do not rerun the starter importer against restored content.
+
+## Next milestone
+
+1. Finish accessibility and compatibility checks on real devices, including the legacy board, campaign and form headings. Retain the review gate on Canvass Hub.
+2. Prove staff-selected content overrides the study on a restricted clone. Exercise expiration, cancellation, empty weeks, image loss and provider failure.
+3. Reconcile the new meeting workflow with existing imports without overwriting staff work. Compare a fresh inventory before authorizing any conversion.
+4. Require tested rollback, complete release QA, current editorial approvals and explicit production authorization. The [issue register](docs/17-recovery-plan.md) is the original plan. Use the current handoff for progress.
 
 ## North star
 

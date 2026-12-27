@@ -1,27 +1,34 @@
-# Sonoma County Conservation Action | WordPress handoff
+# Sonoma County Conservation Action | Engineering handoff
 
-## Staging · 0.3.0-alpha.1.12 · December 27, 2026
+**December 27, 2026 · Active branch `codex/restored-site-recovery` · [Draft PR 1](https://github.com/mattcallaway/new_scca_theme/pull/1)**
 
-[What works, dead ends and next steps](docs/23-alpha-hybrid.md) · [Deferred production cutover](docs/24-cutover.md)
+## 1. Resume here
 
-[Visitor checks](docs/25-visitors.md) · Five signed-out widths verified. Navigation now stays compact before initialization. Site Core remains 0.2.1.
+The goal is a dependable organizing site where residents can understand a local issue, act, and find the next public decision. [README](README.md) tracks outcomes and history. This file describes how to reproduce and extend the implementation. The work is still in alpha.
 
-
-**Start with the restored installation.** All 120 published pages and 143 posts match the original by ID and slug. The most urgent work is to let the SCCA theme own the header and footer while preserving older page-builder content and participation forms. Do not rerun the starter importer as a substitute for restoration. Do not deactivate Nimble globally or repeat a blanket domain replacement.
-
-[Restore audit](docs/16-restored-site-audit.md) · [Public inventory, 263 rows](docs/audit-2026-12-27/public-record-checks.csv) · [Open work and verification](docs/17-recovery-plan.md) · [Hybrid visual target](design/hybrid/README.md) · [Install guide](docs/15-hybrid-0.2.1.md)
-
-## 1. Where the project stands
-
-| Surface | Current knowledge |
+| Surface | Current state |
 |---|---|
-| [Original public site](https://scconservationaction.org/) | Reference for original routes, Customizr/Nimble placements, source wording, images and approved workflows. Preserve it |
-| [Staging](https://gomadr.com/) | Owner reported Updraft restoration and 0.2.1 installation. Signed-out HTML showed SCCA theme assets at 0.2.1 and the hybrid inside Nimble markup. Publicly reachable during the audit. Treat as public until access restrictions are confirmed |
-| [Code baseline](https://github.com/mattcallaway/new_scca_theme/commit/457e5943444d1d40d924cb282d18830bfc084223) | Latest implementation checked for this handoff. Compare main and the working tree before changing code. Later documentation commits do not change ZIP versions |
-| [Plugin](dist/scca-site-core-0.2.1.zip) and [theme](dist/scca-action-theme-0.2.1.zip) | Install as a pair, plugin first. Already reported installed. Verify active copies and settings privately if the rendered site differs |
-| Production | No cutover. Current PHP version, server parity, provider configuration, private records and backup recoverability remain unverified. An older staging report of PHP 7.4.33 is historical only |
+| [Staging](https://gomadr.com/) | SCCA Action 0.3.0-alpha.1.12, Site Core 0.2.1. Public visitor views confirmed. Treat all staging output as public. WordPress 7.2 and PHP 7.4.33 were reported by staging Site Health during this work. Recheck before compatibility decisions. |
+| [Production](https://scconservationaction.org/) | Reference only. Runtime, backups and delivery remain unverified. No cutover. |
+| Git | Compare the PR head, current main and local changes before edits. [e7cd3e1](https://github.com/mattcallaway/new_scca_theme/commit/e7cd3e128b0689f370b5262263010b1788da2953) introduced the hybrid study build, [2a2d644](https://github.com/mattcallaway/new_scca_theme/commit/2a2d6446cef5c34b4fba524ad91b434423aac7c2) the visitor preview and [fbbda78](https://github.com/mattcallaway/new_scca_theme/commit/fbbda786bf29aceb1b0936e4fca4a156b6a5f309) the current header. |
+| Settings outside Git | Nimble site-wide header/footer uses the active theme. Main is assigned to Primary. WPCode global header scroll script was removed. Conditional snippet 4024 skips Donate, leaving gala/event handling intact. Autoptimize and legacy calendar snippets remain active. Verify before changing anything. |
 
-Read [AGENTS.md](AGENTS.md), [DESIGN.md](DESIGN.md), the [decision register](docs/05-roadmap-and-decisions.md) and the audit before implementation. Plans 01–12 explain the intended systems. Guides 13–15 explain staged releases. Documents 16–17 describe the restored evidence and proposed recovery. Prior detailed [0.1.1 handoff](https://github.com/mattcallaway/new_scca_theme/blob/457e5943444d1d40d924cb282d18830bfc084223/HANDOFF.md) is retained in Git history for original requirements and rationale.
+### Recovery status against the original P0 register
+
+| ID | Result | Next proof needed |
+|---|---|---|
+| 01 Shell | Published theme header and footer once. Fallback fires at wp_footer only if needed. [Anonymous navigation](docs/25-visitors.md) has 25 menu links, five submenu controls and dedicated Donate. | Physical phones, zoom, long labels, focus order, disabled JS and assistive technology. |
+| 02 Builder | Board 4059 retained biographies. Canvass Hub 4663 recovered a 408-character module and one link for administrator review only. | Review original dates, audience and destination. Map five missing home 3988 locations individually. Avoid restoring stale promotions. |
+| 03 Scripts | Dollar-alias error removed. Donate rendered 27 inputs and two frames in signed-out tests. Closed December event returned the provider’s closed notice. | Broader provider coverage, slow or blocked scripts and approved delivery tests. |
+| 04 Lead | No automatic ordinary-post lead. Expiration rules remain on structured records. Study feature on unassigned staging only. | Execute PHP fixture and staff workflow test with dates and password-protected content. |
+| 05 Calendar | Real weekly disclosure preserved. Desktop anonymous calendar rendered eight event elements. Empty structured meeting archive links to it. | Confirm unknown times, cancellations, source completeness, calendar refresh owner and manual edits. |
+| 06 Recovery | Intentional missing route displayed search, Home and News. Empty meetings archive also offered a calendar exit. | Verify actual HTTP status and canonical redirects. The legacy Spanish route showed a thin historic page during retest. |
+
+### What to preserve
+
+The global switch fixed shell ownership. Do not globally disable Nimble. Calling the missing location alone did nothing. Theme functions register it on wp before Nimble schedules callbacks at template_redirect. The index template invokes it only under the staging, capability, page and password guards. Keep the admin preview out of public caches. Do not publish unreconciled historical material. Never run starter setup on the restored site.
+
+Read [AGENTS](AGENTS.md), [design contract](DESIGN.md), [decision register](docs/05-roadmap-and-decisions.md) and [cutover procedure](docs/24-cutover.md). The owner has authorized staging development. Production writes, destructive database work and real transactions need separate approval.
 
 ## 2. Product direction and fixed constraints
 
@@ -29,7 +36,7 @@ Residents should quickly learn what changed in Sonoma County, who decides, why i
 
 - Use the [newsroom, organizing and civic studies](design/review/README.md) as historical comparisons. The [hybrid](design/hybrid/README.md) is the selected direction. Desktop pairs editorial reporting, action and volunteer opportunities and government decisions. Mobile presents the lead and both participation links before the calendar. Preserve the position of the primary action even when photography is missing.
 - Use the original SCCA identity, restrained typography, rules and actual people and places. No AI-generated imagery anywhere, including drafts, samples, illustrations, textures, icons and backgrounds. See the [SCCA source list](design/review/sources.json). Verify provenance and permissions independently. The old generated river fallback and its packaging requirement were removed in 0.2.0. A restored source thumbnail still references a ChatGPT-named file. Exclude it from future reuse.
-- Use Lorem ipsum only as unmistakable staging filler. Never invent SCCA positions, votes, deadlines, endorsements, contacts, support links or public meeting details. The switch controls generated filler. Hardcoded legacy text must be handled separately.
+- Use Lorem ipsum only as unmistakable staging filler. Never invent SCCA positions, votes, deadlines, endorsements, contacts, support links or public meeting details. The hostname marker controls generated filler on the staging build. Hardcoded legacy text must be handled separately.
 - English first. Keep Spanish readiness in the architecture. Review existing Spanish destinations before redirecting. No new translation system or placeholder translation is authorized.
 - Design both public and staff tasks for phones, keyboards and wider displays. Preserve routes, accessible alternatives and membership paths. Do not collect payment credentials or recreate the CRM in WordPress.
 - Keep database dumps, ZIP backups, private URL mappings, user information, internal notes, CRM records, API keys, raw HTML captures and server logs outside Git. Only public summaries and vetted evidence belong here. This review does not authorize production changes, real submissions, outreach or irreversible migration.
@@ -45,7 +52,7 @@ Residents should quickly learn what changed in Sonoma County, who decides, why i
 | [0.2.1](docs/15-hybrid-0.2.1.md) | One authenticated request per item, saved progress, pause, resume, per-item failures, JPEG uploads, domain diagnostics, quiet-week fallback and footer improvements. Clean local behavior does not establish plugin compatibility on the restored site |
 | After Updraft | The original site's public records returned. Nimble global markup and older widgets now interact with the hybrid. The current problem is integration and editorial assignment. The 107-story starter index is a category snapshot within the larger historical corpus. Do not add it to 143 or create duplicate posts |
 
-## 4. Read the audit correctly
+## 4. Historical restore findings before alpha.1
 
 **Observed.** The [inventory](docs/audit-2026-12-27/public-record-checks.csv) compares public REST records. Of 263, 254 had equal extracted text and nine differ. We checked 90 rendered records, including all 63 whose API text was empty. Twenty-seven of the 90 exposed Nimble body locations. Thirty-six had EveryAction markers. These measures overlap. The [earlier backup study](docs/08-backup-audit-and-meeting-renewal.md) counted database bodies using a different method.
 
@@ -59,7 +66,7 @@ Residents should quickly learn what changed in Sonoma County, who decides, why i
 
 | Entry point | Responsibility and traps |
 |---|---|
-| [front-page.php](theme/scca-action/front-page.php) | Selected lead and date window, fallback issue or post, central slots, up to four marked meetings, three news rows, history and lower sections. Static page content and loop hooks may introduce old widgets. Inspect emitted markup before removing anything |
+| [front-page.php](theme/scca-action/front-page.php) | Selected lead and date window, fallback issue or history assignment, central slots, up to four marked meetings, three news rows, history and lower sections. Static page content and loop hooks may introduce old widgets. Inspect emitted markup before removing anything |
 | [header.php](theme/scca-action/header.php), [footer.php](theme/scca-action/footer.php), [menu.js](theme/scca-action/menu.js) | Intended site shell, support links, primary menu, mobile toggle, keyboard handling and starter archive filter. These files alone cannot fix global template interception |
 | [functions.php](theme/scca-action/functions.php), [index.php](theme/scca-action/index.php) | Directory links, public summaries, placeholders, support URLs, generic records, archive and search behavior. Review filters before adding dedicated page templates |
 | [style.css](theme/scca-action/style.css), [hybrid.css](theme/scca-action/hybrid.css), [theme.json](theme/scca-action/theme.json) | Base CSS, responsive hybrid rules and editor settings. Inspect conflicts with Nimble, old CSS, optimization and plugin output at each breakpoint |
@@ -69,6 +76,14 @@ Residents should quickly learn what changed in Sonoma County, who decides, why i
 | [import.php](plugins/scca-site-core/import.php), [import.js](plugins/scca-site-core/import.js), [starter.json](plugins/scca-site-core/starter.json) | Bundled starter fixture only. AJAX permission and nonce checks, cursor, lock, dependency handling and error report. This is not an Updraft reader, production converter, URL repair engine or meeting harvester |
 | [package.py](tools/package.py), [check-release.py](tests/check-release.py) | Build, PHP lint and archive integrity checks. Keep versions in sync across headers, asset versions, build and release tests |
 
+### Runtime order and design constraints
+
+1. Site Core reads staff selections from scca_config. A published eligible priority in its Pacific window wins. An active issue or assigned history can fill a gap. Ordinary posts stay in dated news. On the test build only, the named SMART post supplies a historical example if no lead is assigned. The live article title and text remain untouched.
+2. Action and organizing slots resolve independently. Unassigned staging slots can use the approved comment and volunteer examples. CSS places the lead, opportunities and meeting column side by side on wide screens. Phone shortcuts appear before the calendar. The archive train and three portraits are packaged only for the study.
+3. The theme uses configured utility destinations when available, then locally published, unprotected pages for unassigned directory slots and Donate. Check that the fallback slugs still match the site after migration. An assigned support URL takes precedence. The explicit production JPEG is intentional. Missing decorative news thumbnails are hidden without modifying media records.
+4. Marked meetings are distinct from the legacy weekly shortcode and calendar. Without picks the template can render the real weekly widget inside a disclosure plus staging sample rows. The label uses recognizable numeric dates and Pacific today. Never treat the legacy date label as a verified agenda or a time guarantee.
+5. The stylesheet keeps pre-script navigation compact. Mobile uses a fragment fallback until JavaScript enables the menu button. Desktop uses hover or focus before disclosure buttons initialize. Autoptimize can alter timing. Recheck both states after changes.
+
 ## 6. Staff workflow on the restored installation
 
 1. Review SCCA → Command Center in a protected environment. Confirm public site, WordPress and media hosts, published counts and active theme. After a database restore confirm settings rather than assuming the previous staging configuration survived. Save pending edits first.
@@ -76,7 +91,7 @@ Residents should quickly learn what changed in Sonoma County, who decides, why i
 3. Assign a verified active action and an organizing destination such as Get Involved. Separately assign board, history, acknowledgment, contact and news. Confirm the chosen News route. A category archive and the WordPress posts page are not interchangeable with a selectable page. Verify ordinary page content survives any starter archive filter.
 4. Mark selected meetings in Organizing details. Verify date, body, official agenda, item number, public rationale, related issue and action. Review the first four chronologically. No verified date means no invented record. Keep official calendar alternatives visible. Check expired, paused, protected and untimed cases.
 5. Review navigation and support links while signed out. Approved HTTPS destinations only. Check the primary menu, mobile path, secondary pages, join, renew, donation and footer. A URL passing syntax checks does not establish ownership. Preserve authorized providers and hosted fallbacks.
-6. Turn off generated Lorem ipsum before public review. Search stored legacy layouts separately. Check for stale content behind caches. The settings restore control reverses the prior layout/settings only. It cannot undo changes to posts, media or users.
+6. Use a clean release package without the preview marker and turn off generated Lorem ipsum before public launch. Search stored legacy layouts separately. Check for stale content behind caches. The settings restore control reverses the prior layout/settings only. It cannot undo changes to posts, media or users.
 
 ### Starter recovery, only if there is a deliberate need
 
@@ -94,35 +109,48 @@ State includes `scca_config`, `scca_previous`, `scca_job`, `scca_import_lock`, `
 
 ## 8. Build, verify and roll back
 
-Run from an isolated checkout with PHP CLI and Python 3. The packaging script writes versioned archives into dist. Use a clean worktree to avoid replacing a collaborator's outputs.
+Use a clean checkout on the PR branch. Check for subsequent commits and installed version drift first. Keep the plugin at its verified version unless deliberately testing a plugin change. Use a fresh temporary output path.
 
 ```sh
 git status --short --branch
 git log -5 --oneline
-php -v
-python3 tools/package.py
-python3 tests/check-release.py
-sha256sum dist/*0.2.1.zip
+python3 tests/check-recovery.py
+python3 tests/check-staging.py
+node --check theme/scca-action/menu.js
+php tests/check-home.php
+out=$(mktemp -d)
+python3 tools/staging-theme.py gomadr.com "$out/scca-action.zip"
+python3 -m zipfile -t "$out/scca-action.zip"
 ```
 
-Compare with [published hashes](docs/15-hybrid-0.2.1.md). The release checks inspect ZIP structure, required files and absence of SVG in the release. They do not test a browser or a production restore. The local 0.2.1 exercise used WordPress 7.2, PHP 8.4.29 and SQLite. Upgrade, pause/reload/resume, placeholder saving, forced train-image failure, dependent lead retry, preservation of 13 successful records, 107 archive headings and widths 320/390/880/1440 were tested locally. The staging audit used a separate restored environment. Reproduce on the actual target database engine and runtime before deployment. The declared PHP minimum is not production certification.
+The staging builder embeds the four study images from design/hybrid/SCCA-Hybrid.html and writes a hostname marker plus the visitor preview tool. No remote media download is required. Inspect WordPress's installed/uploaded comparison before replacing the SCCA Action theme on staging. Never use this ZIP for production. The staging builder does not lint PHP.
 
-Before changing site state, verify restorable copies of database, uploads, code and settings. Disable outgoing services and jobs in the clone. If evidence regresses, restore the appropriate layers and purge relevant caches. A theme switch alone cannot undo imports. Keep actual credentials, recovery details and operational access out of the repository.
+For a separate release candidate in an environment with PHP CLI, use the following. A candidate is not a deployment approval.
+
+```sh
+candidate=$(mktemp -d)
+python3 tools/package.py "$candidate"
+python3 tests/check-release.py "$candidate"
+sha256sum "$candidate"/*.zip
+```
+
+With no directory argument check-release.py checks the historical 0.2.1 files only. With a directory it reads current component versions, verifies source bytes and rejects preview helpers and study images. The release builder refuses existing outputs. PHP CLI was unavailable here. Python staging, offline inventory, historical archive and JS syntax checks passed. The version-aware checker also passed against temporary source ZIP fixtures. The PHP fixture and release packaging with lint remain unrun.
+
+### Reproduce the signed-out review
+
+1. With the test build active, open Tools → SCCA visitor preview as an administrator. The inner homepage is loaded with the credentialless attribute. Use supporting Chromium and verify no logged-in body class, toolbar or setup notice. If these appear, discard the run and use a separate clean browser session.
+2. Exercise 320, 390, 880, 1050 and 1440. Check desktop navigation before and after #primary.ready, open all disclosures, test Enter, Escape, focus return, search and the linked logo. Ensure Donate and the mobile action shortcuts fit. [Visitor evidence](docs/25-visitors.md) distinguishes actual body widths from frame sizes.
+3. Follow Donate without submitting, Board & Staff and All meetings. Check the full calendar after it loads. Preserve titles and biographies when resolving duplicate headings. Repeat on independent phones and with assistive technology before release.
+4. Compare quick results with [published layout checks](docs/22-alpha-layout.md) and [hybrid field log](docs/23-alpha-hybrid.md). Stale search retrieval or an empty first paint is insufficient evidence of failure. Never use an admin preview alone to certify the public site.
+
+### Rollback boundaries
+
+Keep a verified restorable copy before consequential changes. Rebuild an earlier staging theme from its commit in a separate checkout with the same staging hostname and reinstall that archive. To reverse only the latest layout, use 2a2d644 and retest. That version has the first-paint shift. WordPress settings and restored modules are separate rollback layers. See [staging changes](docs/22-alpha-layout.md) before touching them. Never overwrite recent submissions by restoring a stale database. Cutover and private recovery records belong outside this public repo.
 
 ## 9. Next session
 
-Start with [P0-01 and P0-02](docs/17-recovery-plan.md). Capture template ownership and the four comparison routes on a protected clone. Reproduce 4663's missing content while preserving 4059. Prove one reversible global layout change before conversion. Check P0-03 in parallel with that review if resources permit. Do not promise an automated blanket correction.
-
-At each checkpoint record the code SHA, environment, exact routes and widths, passing and failing tests, private evidence location, open decisions and rollback result. Update the [decision register](docs/05-roadmap-and-decisions.md), [changelog](CHANGELOG.md) and this handoff. Explicitly separate an installed version, a local test, a public observation and a proposal. No 0.3.0 ZIP or production deployment exists in this handoff.
-
-## Unreleased local recovery candidate · December 27, 2026
-
-See docs/18-recovery-candidate.md. Ordinary posts require editorial selection to lead. No deployment or release.
-
-Alpha 1 diagnostic procedure is in docs/19-alpha-trace.md. The temporary plugin is separate from the release packages.
-
-See docs/21-alpha-navigation.md for staging alpha.1.2 status. Site Core remains 0.2.1. Native global layout tested only in preview.
-
-Alpha.1.4 supersedes the calendar suppression in alpha.1.2. Test build verified three sample selection rows, weekly output, one calendar link and a visible fallback footer in the authenticated staging homepage. See AGENTS.md for staging-only placeholder rules.
-
-Latest staging update: theme 0.3.0-alpha.1.6, native header and footer published. See docs/22-alpha-layout.md for tests, rollback and administrator-only Canvass Hub recovery.
+- Start with the anonymous keyboard and zoom retest. Resolve section heading ownership at the template boundary. Board currently has two builder H1s around the WordPress title. Never broadly rewrite provider form HTML. Preserve heading relationships and counts of bios, links and forms.
+- Recheck all placements on 3988, 4059 and 4663 with a restricted copy. Record keep, move, archive or omit decisions for each. Review before exposure. Repeat the [baseline](docs/16-restored-site-audit.md) when final data is available. Do not clean temporary data twice.
+- Exercise Command Center selections with a second editor and controlled time boundaries. Test stale saves, staff overrides, expiration, cancellation, missing dates and settings restore without mailing or importing. Prioritize real public participation over the study.
+- Build read-only inventory comparisons before conversion batches. Use [cutover gates](docs/24-cutover.md) for final media, URL, cache, form, analytics and scheduler work. No automatic database repair.
+- Update this handoff, the README, decision register, changelog and QA log with each checkpoint. Record what failed and what superseded it, exact routes, installed versions, evidence and rollback. Never commit secrets or private traces.
