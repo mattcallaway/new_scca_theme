@@ -109,3 +109,7 @@ Before changing site state, verify restorable copies of database, uploads, code 
 Start with [P0-01 and P0-02](docs/17-recovery-plan.md). Capture template ownership and the four comparison routes on a protected clone. Reproduce 4663's missing content while preserving 4059. Prove one reversible global layout change before conversion. Check P0-03 in parallel with that review if resources permit. Do not promise an automated blanket correction.
 
 At each checkpoint record the code SHA, environment, exact routes and widths, passing and failing tests, private evidence location, open decisions and rollback result. Update the [decision register](docs/05-roadmap-and-decisions.md), [changelog](CHANGELOG.md) and this handoff. Explicitly separate an installed version, a local test, a public observation and a proposal. No 0.3.0 ZIP or production deployment exists in this handoff.
+
+## Unreleased local recovery candidate · December 27, 2026
+
+See docs/18-recovery-candidate.md. Ordinary posts require editorial selection to lead. No deployment or release.

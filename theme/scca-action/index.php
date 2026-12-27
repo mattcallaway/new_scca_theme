@@ -7,7 +7,11 @@ if(is_post_type_archive(['scca_meeting','scca_event'])){
     $url=get_post_type_archive_link(get_queried_object()->name);
     printf('<p><a href="%s">Today and upcoming</a> · <a href="%s">Past dates</a></p>',esc_url($url),esc_url(add_query_arg('scca_past','1',$url)));
 }
-if(!have_posts()){if(function_exists('scca_placeholder') && scca_placeholder())sca_lorem();else echo '<p>No items found.</p>';get_search_form();}
+if(!have_posts()){
+    echo '<p>No items found.</p>';
+    sca_recovery_links();
+    get_search_form();
+}
 while(have_posts()){the_post();if(is_singular()){ ?>
 <article><h1><?php the_title(); ?></h1>
 <?php if(is_singular('post'))echo '<time>'.esc_html(get_the_date()).'</time>';

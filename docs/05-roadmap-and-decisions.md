@@ -218,3 +218,7 @@ Follow the [recovery work queue](17-recovery-plan.md) from the [updated handoff]
 ### Superseded pre-build recommendation
 
 Continue P1 from the backup audit. Verify official source coverage, resolve county and city labels, and privately compare builder layouts and support destinations with rendered pages. Then model real approved public issues, a weekly edition, selected agenda items, actions and a coalition initiative. Design two low-fidelity desktop/mobile organizing-home variants and one issue/meeting/action flow; verify current form workflows privately. Do not build the theme yet. This keeps planning grounded in both the public experience and the actual existing WordPress workflow.
+
+## Unreleased local recovery candidate · December 27, 2026
+
+See docs/18-recovery-candidate.md. Ordinary posts require editorial selection to lead. No deployment or release.

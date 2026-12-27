@@ -89,3 +89,13 @@ add_filter('the_content',function($content){
     }
     return ($links?'<h2>Recent posts</h2><ul>'.$links.'</ul>':'').'<label>Filter this archive <input type="search" id="scca-filter"></label><div id="scca-stories">'.$content.'</div>';
 },20);
+
+function sca_recovery_links(){
+    $news=function_exists('scca_eligible') ? sca_slot('news') : null;
+    $category=get_category_by_slug('news');
+    $url=$news ? get_permalink($news) : ($category ? get_category_link($category) : '');
+    if(!$url || is_wp_error($url))$url=get_post_type_archive_link('post');
+    echo '<p><a href="'.esc_url(home_url('/')).'">Home</a>';
+    if($url && $url!==home_url('/'))echo ' · <a href="'.esc_url($url).'">News</a>';
+    echo '</p>';
+}

@@ -10,13 +10,19 @@ $news=get_posts(['posts_per_page'=>6,'has_password'=>false,'post__not_in'=>array
 $news=array_values(array_filter($news,function($post){
     return !($post->post_name==='hello-world' && $post->post_title==='Hello world!');
 }));
-if(!$lead && $news)$lead=array_shift($news);
+// Ordinary posts have no reliable event deadline. Keep them in dated news.
 $action=sca_slot('action','scca_action');
 $org=sca_slot('organize','scca_partner');
 $history=sca_slot('history');
 $archive=sca_slot('news');
 $show=scca_placeholder();
-if(!$lead && !$show)$lead=$history?:($org?:$action);
+// Use an explicitly assigned history item only. Keep participation slots independent.
+if(!$lead && !$show && $history && $history->ID !== (int)$c['lead'])$lead=$history;
+if($lead && $history && $history->ID === $lead->ID)$history=null;
+$placed=wp_list_pluck(array_filter([$lead,$history,$action,$org]),'ID');
+$news=array_filter($news,function($post)use($placed){
+    return !in_array($post->ID,$placed,true);
+});
 $meetings=array_filter(scca_records('scca_meeting'),function($r){return scca_info($r->ID,'watch');});
 ?>
 <div class="wrap hybrid">
@@ -28,7 +34,9 @@ $meetings=array_filter(scca_records('scca_meeting'),function($r){return scca_inf
 <div class="ey"><?php echo esc_html($lead && scca_info($lead->ID,'credit')?scca_info($lead->ID,'credit'):sca_label('eyebrow')); ?></div>
 <h1><?php if($lead)printf('<a href="%s">%s</a>',esc_url(get_permalink($lead)),sca_title($lead));else echo esc_html($show?'Lorem ipsum dolor sit amet':get_bloginfo('name')); ?></h1>
 <?php if($lead && scca_when($lead->ID))echo '<strong>'.esc_html(scca_when($lead->ID)).'</strong>';
-if($chosen && $c['intro'])echo '<p>'.esc_html($c['intro']).'</p>';else sca_copy($lead); ?>
+if($chosen && $c['intro'])echo '<p>'.esc_html($c['intro']).'</p>';elseif($lead || $show)sca_copy($lead);
+else { ?><p>Browse recent reporting and local government decisions.</p>
+<a href="#meetings">Government decisions →</a><?php } ?>
 <div class="shortcut"><?php if($action)sca_cta($action,'btn');if($org)sca_cta($org); ?></div>
 </section>
 <div class="visual"><?php if($lead){echo get_the_post_thumbnail($lead,'large',['loading'=>'eager']);sca_cta($lead);} ?></div>
@@ -64,10 +72,10 @@ if(scca_destination($r->ID))sca_cta($r); ?></div></div>
 <?php if($news || $show || $archive): ?>
 <section class="stream"><div class="row"><h2><?php echo esc_html(sca_label('news')); ?></h2>
 <?php if($archive)printf('<a href="%s">News archive →</a>',esc_url(get_permalink($archive))); ?></div>
-<div class="cols"><?php if(!$news)sca_lorem();foreach(array_slice($news,0,3) as $r){
+<div class="cols"><?php if(!$news && $show)sca_lorem();foreach(array_slice($news,0,3) as $r){
 printf('<article class="story">%s<small>%s</small><h3><a href="%s">%s</a></h3></article>',get_the_post_thumbnail($r,'thumbnail'),esc_html(get_the_date('F j, Y',$r)),esc_url(scca_info($r->ID,'original')?:get_permalink($r)),sca_title($r));
 } ?></div></section><?php endif; ?>
-<?php if(($history && $history!==$lead) || $show): ?><section class="past"><?php if($history)echo get_the_post_thumbnail($history,'medium_large'); ?><div><div class="ey"><?php echo esc_html(sca_label('history')); ?></div>
+<?php if($history || $show): ?><section class="past"><?php if($history)echo get_the_post_thumbnail($history,'medium_large'); ?><div><div class="ey"><?php echo esc_html(sca_label('history')); ?></div>
 <?php if($history)echo '<h2>'.sca_title($history).'</h2>';sca_copy($history);if($history)sca_cta($history); ?></div></section><?php endif; ?>
 <div class="lower">
 <?php foreach($c['order'] as $kind){
