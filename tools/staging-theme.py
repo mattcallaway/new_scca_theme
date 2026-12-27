@@ -21,3 +21,4 @@ with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
         if data[8:12]!=b'WEBP':
             raise ValueError('Invalid WebP')
         z.writestr('scca-action/study-'+key+'.webp',data)
+    z.write(Path(__file__).with_name('visitor-preview.php'),'scca-action/visitor-preview.php')

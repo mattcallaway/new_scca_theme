@@ -142,3 +142,7 @@ function sca_week_context($markup,$today){
     }
     return 'Earlier this week';
 }
+
+if(is_admin() && sca_preview_content() && is_file(__DIR__.'/visitor-preview.php')){
+    require_once __DIR__.'/visitor-preview.php';
+}

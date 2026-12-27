@@ -11,7 +11,7 @@ for folder, name in [('plugins/scca-site-core','scca-site-core'),('theme/scca-ac
     dest = out / (name + '-' + version + '.zip')
     if dest.exists():
         raise FileExistsError(f'Preserve {dest}. Supply a fresh output directory.')
-    if (root/'staging-preview.php').exists() or list(root.glob('study-*.webp')):
+    if (root/'visitor-preview.php').exists() or (root/'staging-preview.php').exists() or list(root.glob('study-*.webp')):
         raise ValueError('Preview assets must stay out of release packages')
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(root.rglob('*')):

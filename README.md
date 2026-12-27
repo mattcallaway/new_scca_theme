@@ -1,10 +1,10 @@
 # Sonoma County Conservation Action | Information- and action-first WordPress redesign
 
-## Staging · 0.3.0-alpha.1.10 · December 27, 2026
+## Staging · 0.3.0-alpha.1.11 · December 27, 2026
 
 [What works, dead ends and next steps](docs/23-alpha-hybrid.md) · [Deferred production cutover](docs/24-cutover.md)
 
-Theme alpha.1.10 is on staging with Site Core 0.2.1. The hybrid uses host-bound preview content, the approved logo and an expandable weekly list. No production deployment. Earlier entries below describe historical baselines.
+[Visitor checks](docs/25-visitors.md) · The staged visitor preview confirmed anonymous content and revealed a navigation layout shift. Site Core remains 0.2.1.
 
 
 [Installation, test results and known limitations](docs/15-hybrid-0.2.1.md) · [Changelog](CHANGELOG.md)

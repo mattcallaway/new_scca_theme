@@ -1,10 +1,10 @@
 # Sonoma County Conservation Action | WordPress handoff
 
-## Staging · 0.3.0-alpha.1.10 · December 27, 2026
+## Staging · 0.3.0-alpha.1.11 · December 27, 2026
 
 [What works, dead ends and next steps](docs/23-alpha-hybrid.md) · [Deferred production cutover](docs/24-cutover.md)
 
-Theme alpha.1.10 is on staging with Site Core 0.2.1. The hybrid uses host-bound preview content, the approved logo and an expandable weekly list. No production deployment. Earlier entries below describe historical baselines.
+[Visitor checks](docs/25-visitors.md) · The staged visitor preview confirmed anonymous content and revealed a navigation layout shift. Site Core remains 0.2.1.
 
 
 **Start with the restored installation.** All 120 published pages and 143 posts match the original by ID and slug. The most urgent work is to let the SCCA theme own the header and footer while preserving older page-builder content and participation forms. Do not rerun the starter importer as a substitute for restoration. Do not deactivate Nimble globally or repeat a blanket domain replacement.

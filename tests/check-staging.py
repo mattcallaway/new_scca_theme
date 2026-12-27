@@ -18,4 +18,5 @@ with tempfile.TemporaryDirectory() as tmp:
             if name.endswith(('.php','.css','.js')):
                 assert b'gomadr.com' not in z.read(name)
         assert z.read('scca-action/footer-content.php')
+        assert b'credentialless' in z.read('scca-action/visitor-preview.php')
 print('Staging packaging checks passed')
