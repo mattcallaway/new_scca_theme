@@ -115,3 +115,5 @@ At each checkpoint record the code SHA, environment, exact routes and widths, pa
 See docs/18-recovery-candidate.md. Ordinary posts require editorial selection to lead. No deployment or release.
 
 Alpha 1 diagnostic procedure is in docs/19-alpha-trace.md. The temporary plugin is separate from the release packages.
+
+See docs/21-alpha-navigation.md for staging alpha.1.2 status. Site Core remains 0.2.1. Native global layout tested only in preview.

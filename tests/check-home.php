@@ -2,6 +2,7 @@
 // Standalone smoke test. Stop at the first render call after selection.
 function scca_slots(){}
 function get_header(){}
+function get_page_by_path($slug){return null;}
 function scca_config(){global $config; return $config;}
 function scca_clock(){return new DateTimeImmutable('2026-12-27',new DateTimeZone('America/Los_Angeles'));}
 function scca_eligible($id){return $id===42;}

@@ -1,5 +1,15 @@
 <?php
 if(!function_exists('scca_slots')){require get_theme_file_path('index.php');return;}
+// Preserve legacy pages and stored builder data. Only replace the weekly
+// widget when the restored public calendar is available on this installation.
+$sca_calendar=get_page_by_path('city-county-board-calendar');
+$sca_calendar_url=$sca_calendar && $sca_calendar->post_status==='publish' && !$sca_calendar->post_password
+    ? get_permalink($sca_calendar) : false;
+if($sca_calendar_url){
+    add_filter('pre_do_shortcode_tag',function($result,$tag){
+        return $tag==='mid_meetings_this_week' && $result===false ? '' : $result;
+    },10,2);
+}
 get_header();
 $c=scca_config();
 $today=scca_clock()->format('Y-m-d');
@@ -67,7 +77,7 @@ $when=new DateTimeImmutable(scca_info($r->ID,'date'),new DateTimeZone('America/L
 if($src=scca_info($r->ID,'source'))echo '<a href="'.esc_url($src).'">Agenda ↗</a> ';
 if(scca_destination($r->ID))sca_cta($r); ?></div></div>
 <?php endforeach; ?>
-<a class="more" href="<?php echo esc_url(get_post_type_archive_link('scca_meeting')); ?>"><?php echo esc_html(sca_label('calendar')); ?> →</a></section>
+<a class="more" href="<?php echo esc_url($sca_calendar_url ?: get_post_type_archive_link('scca_meeting')); ?>"><?php echo esc_html(sca_label('calendar')); ?> →</a></section>
 </div>
 <?php if($news || $show || $archive): ?>
 <section class="stream"><div class="row"><h2><?php echo esc_html(sca_label('news')); ?></h2>
