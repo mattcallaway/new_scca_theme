@@ -26,3 +26,19 @@ body{--r:#993e21;--g:#00543b;--s:Georgia,serif;font:17px/1.5 Arial,sans-serif;co
 .foot nav{display:flex;flex-wrap:wrap;gap:12px 22px;width:100%;border-block:1px solid #ffffff66;padding:15px 0}
 .foot a{padding-block:6px}.setup-note{background:#f3f5ea;padding:16px}
 @media(max-width:680px){.subline div{justify-content:flex-start;gap:4px 16px}.subline a{padding:6px 0}.foot .wrap{gap:10px 18px}.foot strong{width:100%}}
+
+/* Keep each parent link usable independently of its disclosure. */
+#primary li{position:relative;min-width:0}
+#primary a{overflow-wrap:anywhere}
+#primary .sub-menu{display:block;padding-inline-start:1rem;border-inline-start:2px solid var(--rule)}
+#primary .sub-menu[hidden]{display:none}
+#primary .has-panel>a{padding-right:46px}
+#primary .disclose{position:absolute;top:0;right:0;width:44px;height:44px;background:transparent;border:0;color:var(--ink);cursor:pointer}
+#primary .disclose:after{content:"";display:inline-block;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#primary .disclose[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+#primary :focus-visible{outline:3px solid var(--leaf);outline-offset:-3px}
+@media(min-width:1050px){
+ #primary{flex:1 1 600px;min-width:0}
+ #primary>ul{gap:0 16px}
+ #primary.ready>ul>li>.sub-menu{position:absolute;top:100%;left:var(--shift,0px);width:310px;max-height:60vh;overflow:auto;z-index:1001;background:white;padding:8px 16px;box-shadow:0 6px 18px #103f3230;border:1px solid var(--rule);border-top:3px solid var(--leaf)}
+}

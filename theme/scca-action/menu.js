@@ -1,23 +1,75 @@
-const toggle = document.querySelector('#toggle');
-const nav = document.querySelector('#primary');
-const searchPanel = document.querySelector('.find');
-if(toggle && nav){
-  toggle.hidden = false;
-  nav.classList.add('ready');
-  function setNav(open){
-    nav.classList.toggle('open',open);
-    toggle.setAttribute('aria-expanded',String(open));
-    toggle.textContent = open ? 'Close' : 'Menu';
-    if(open) searchPanel.open=false;
+(() => {
+  const nav=document.querySelector('#primary');
+  const toggle=document.querySelector('#toggle');
+  const search=document.querySelector('.mast .find');
+  if(!nav || !toggle) return;
+  const panels=new Map();
+  function close(button){
+    const panel=panels.get(button);
+    panel.hidden=true;
+    button.setAttribute('aria-expanded','false');
+    panel.querySelectorAll('.disclose[aria-expanded=true]').forEach(close);
   }
-  toggle.onclick=()=>{setNav(!nav.classList.contains('open'));if(nav.classList.contains('open'))nav.querySelector('a')?.focus()};
-  searchPanel.ontoggle=()=>{if(searchPanel.open){setNav(false);searchPanel.querySelector('input')?.focus()}};
-  document.addEventListener('keydown',e=>{
-    if(e.key!=='Escape')return;
-    if(searchPanel.open){searchPanel.open=false;searchPanel.querySelector('summary').focus()}
-    if(nav.classList.contains('open')){setNav(false);toggle.focus()}
+  function collapse(){
+    panels.forEach((panel,button)=>close(button));
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.textContent='Menu';
+  }
+  nav.querySelectorAll('li > .sub-menu').forEach((panel,index)=>{
+    const item=panel.parentElement;
+    const link=item.querySelector('a');
+    if(!link) return;
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='disclose';
+    panel.id=panel.id || 'scca-submenu-'+index;
+    button.setAttribute('aria-controls',panel.id);
+    button.setAttribute('aria-label',link.textContent.trim()+' submenu');
+    item.classList.add('has-panel');
+    item.insertBefore(button,panel);
+    panels.set(button,panel);
+    close(button);
+    button.onclick=()=>{
+      if(!panel.hidden) return close(button);
+      panels.forEach((other,b)=>{
+        if(!other.contains(button)) close(b);
+      });
+      panel.hidden=false;
+      button.setAttribute('aria-expanded','true');
+      panel.style.setProperty('--shift','0px');
+      const rect=panel.getBoundingClientRect();
+      panel.style.setProperty('--shift',Math.min(0,document.documentElement.clientWidth-rect.right-12)+'px');
+    };
   });
-}
+  nav.classList.add('ready');
+  toggle.hidden=false;
+  toggle.onclick=()=>{
+    if(nav.classList.contains('open')) return collapse();
+    if(search) search.open=false;
+    nav.classList.add('open');
+    toggle.setAttribute('aria-expanded','true');
+    toggle.textContent='Close';
+    nav.querySelector('a')?.focus();
+  };
+  if(search) search.ontoggle=()=>{
+    if(search.open){collapse();search.querySelector('input[name=s]:not([type=hidden])')?.focus();}
+  };
+  function outside(e){
+    if(!nav.contains(e.target) && !toggle.contains(e.target)) collapse();
+  }
+  document.addEventListener('focusin',outside);
+  document.addEventListener('click',outside);
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape') return;
+    const panel=e.target.closest('.has-panel')?.querySelector(':scope > .disclose[aria-expanded=true]') ||
+      nav.querySelector('.disclose[aria-expanded=true]');
+    if(panel){close(panel);panel.focus();}
+    else if(nav.classList.contains('open')){collapse();toggle.focus();}
+    else if(search?.open){search.open=false;search.querySelector('summary').focus();}
+  });
+  window.addEventListener('resize',()=>{if(!nav.contains(document.activeElement)) collapse();});
+})();
 
 const archiveFilter = document.querySelector('#scca-filter');
 if (archiveFilter) {
