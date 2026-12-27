@@ -113,3 +113,5 @@ At each checkpoint record the code SHA, environment, exact routes and widths, pa
 ## Unreleased local recovery candidate · December 27, 2026
 
 See docs/18-recovery-candidate.md. Ordinary posts require editorial selection to lead. No deployment or release.
+
+Alpha 1 diagnostic procedure is in docs/19-alpha-trace.md. The temporary plugin is separate from the release packages.
