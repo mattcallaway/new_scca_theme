@@ -23,3 +23,6 @@ Initial SCCA Action hybrid theme and Site Core plugin. Includes five record type
 ## Unreleased local recovery candidate · December 27, 2026
 
 See docs/18-recovery-candidate.md. Ordinary posts require editorial selection to lead. No deployment or release.
+
+## 0.3.0-alpha.1.6 (staging)
+Published native layout on staging and added a scoped historical location preview. See docs/22-alpha-layout.md.

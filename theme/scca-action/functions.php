@@ -118,3 +118,11 @@ function sca_render_footer_once(){
     get_template_part('footer','content');
 }
 add_action('wp_footer','sca_render_footer_once',1);
+
+// Register the historic location before Nimble schedules its rendering hooks.
+add_action('wp',function(){
+    if(is_page(4663) && current_user_can('manage_options') && sca_preview_content()
+        && !post_password_required() && function_exists('Nimble\\register_location')){
+        \Nimble\register_location('__before_main_wrapper',array('priority'=>10));
+    }
+});

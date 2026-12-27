@@ -1,4 +1,12 @@
-<?php get_header(); ?>
+<?php get_header();
+// Only inspect the historic Customizr location on its audited staging page.
+if(is_page(4663) && sca_preview_content() && current_user_can('manage_options')
+    && !post_password_required() && !did_action('__before_main_wrapper')){
+    echo '<aside class="wrap" aria-label="Legacy content review"><strong>Administrator preview · Historical content</strong>';
+    do_action('__before_main_wrapper');
+    echo '</aside>';
+}
+?>
 <div class="reading wrap">
 <?php if(!is_singular()){ ?>
 <h1><?php echo is_search()?'Search results for “'.esc_html(get_search_query()).'”':(is_archive()?wp_kses_post(get_the_archive_title()):'Updates'); ?></h1>
