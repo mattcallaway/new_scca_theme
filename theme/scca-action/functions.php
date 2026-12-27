@@ -7,7 +7,7 @@ add_action('after_setup_theme',function(){
 add_action('wp_enqueue_scripts',function(){
     wp_enqueue_style('scca-action',get_stylesheet_uri(),[],wp_get_theme()->get('Version'));
     wp_enqueue_style("scca-hybrid",get_theme_file_uri("hybrid.css"),["scca-action"],wp_get_theme()->get("Version"));
-    wp_enqueue_script('scca-toggle',get_theme_file_uri('menu.js'),[],'0.2.0',true);
+    wp_enqueue_script('scca-toggle',get_theme_file_uri('menu.js'),[],'0.2.1',true);
 });
 function sca_nav(){
     if(has_nav_menu('primary'))wp_nav_menu(['theme_location'=>'primary','container'=>false,'depth'=>1]);

@@ -64,11 +64,7 @@ function scca_center(){
     <?php if(!$c['donate']) echo '<p>Administrator setup needed: add an approved donation URL below.</p>'; ?>
     <?php if($c['lead'] && (!scca_eligible($c['lead']) || ($c['until'] && $c['until']<scca_clock()->format('Y-m-d')))) echo '<p>The selected feature has ended or is unavailable. Automatic selection is active.</p>'; ?>
     <?php if(current_user_can('manage_options')): ?>
-    <section><h2>Hybrid staging setup</h2>
-    <p>Optional. Publishes the sourced SCCA pages, archive index, news highlights and dated Santa Rosa calendar entries on this site. Imports SCCA images into Media. Enables public Lorem ipsum on first setup. Skips matching slugs and previously imported records. Use on a test site only. Save edits below first.</p>
-    <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-    <?php wp_nonce_field('scca_starter'); ?><input type="hidden" name="action" value="scca_starter">
-    <button class="button button-primary"><?php echo empty($c['starter_ready'])?'Install hybrid starter content':'Check for missing starter items'; ?></button></form></section>
+    <?php scca_import_panel(); ?>
     <?php endif; ?>
     <section><h2>Add content</h2>
     <a class="button" href="<?php echo esc_url(admin_url('post-new.php')); ?>">+ News post</a>

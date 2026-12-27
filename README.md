@@ -1,8 +1,8 @@
 # Sonoma County Conservation Action | Information- and action-first WordPress redesign
 
-**0.2.0 hybrid staging build · December 27, 2026**
+**0.2.1 hybrid staging build · December 27, 2026**
 
-[Installation, test results and known limitations](docs/14-hybrid-0.2.0.md) · [Changelog](CHANGELOG.md)
+[Installation, test results and known limitations](docs/15-hybrid-0.2.1.md) · [Changelog](CHANGELOG.md)
 
 Development is underway for the SCCA Action theme and SCCA Site Core plugin. Build the two WordPress ZIPs with `python3 tools/package.py` and check them with `python3 tests/check-release.py`. Use a private test site. Production rollout and migration remain separate decisions.
 

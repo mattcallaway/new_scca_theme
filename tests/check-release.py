@@ -4,9 +4,9 @@ from zipfile import ZipFile
 import json
 base=Path(__file__).resolve().parents[1]
 for filename, root, required in [
-    ('scca-site-core','scca-site-core',['admin.php','hybrid.php','starter.json','display.php','scca-site-core.php']),
+    ('scca-site-core','scca-site-core',['admin.php','hybrid.php','starter.json','import.php','import.js','display.php','scca-site-core.php']),
     ('scca-action-theme','scca-action',['index.php','front-page.php','style.css','theme.json','logo.webp','hybrid.css','menu.js'])]:
-    with ZipFile(base/'dist'/f'{filename}-0.2.0.zip') as z:
+    with ZipFile(base/'dist'/f'{filename}-0.2.1.zip') as z:
         assert not z.testzip()
         for member in z.namelist():
             assert not member.endswith('.svg')

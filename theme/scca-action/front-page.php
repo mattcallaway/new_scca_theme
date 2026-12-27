@@ -16,13 +16,17 @@ $org=sca_slot('organize','scca_partner');
 $history=sca_slot('history');
 $archive=sca_slot('news');
 $show=scca_placeholder();
+if(!$lead && !$show)$lead=$history?:($org?:$action);
 $meetings=array_filter(scca_records('scca_meeting'),function($r){return scca_info($r->ID,'watch');});
 ?>
 <div class="wrap hybrid">
+<?php if(current_user_can('manage_options') && !$lead): ?>
+<p class="setup-note"><a href="<?php echo esc_url(admin_url('admin.php?page=scca')); ?>">Set up the homepage</a> · Choose a published page or check the starter import report. Only administrators see this message.</p>
+<?php endif; ?>
 <div class="deck">
 <section class="lead">
 <div class="ey"><?php echo esc_html($lead && scca_info($lead->ID,'credit')?scca_info($lead->ID,'credit'):sca_label('eyebrow')); ?></div>
-<h1><?php if($lead)printf('<a href="%s">%s</a>',esc_url(get_permalink($lead)),sca_title($lead));else echo esc_html($show?'Lorem ipsum dolor sit amet':sca_label('name')); ?></h1>
+<h1><?php if($lead)printf('<a href="%s">%s</a>',esc_url(get_permalink($lead)),sca_title($lead));else echo esc_html($show?'Lorem ipsum dolor sit amet':get_bloginfo('name')); ?></h1>
 <?php if($lead && scca_when($lead->ID))echo '<strong>'.esc_html(scca_when($lead->ID)).'</strong>';
 if($chosen && $c['intro'])echo '<p>'.esc_html($c['intro']).'</p>';else sca_copy($lead); ?>
 <div class="shortcut"><?php if($action)sca_cta($action,'btn');if($org)sca_cta($org); ?></div>
@@ -40,7 +44,11 @@ sca_copy($r);if($r)sca_cta($r,$key==='action'?'btn':'more'); ?>
 </section><?php endforeach; ?>
 </div>
 <section class="dec" id="meetings"><div class="ey">Pacific time</div><h2><?php echo esc_html(sca_label('decisions')); ?></h2>
-<?php if(!$meetings)sca_lorem();
+<?php if(!$meetings){
+    if($show)sca_lorem();
+    else echo '<p>No upcoming selections. Check the official calendars for agendas and changes.</p>';
+    echo '<p><a href="https://sonoma-county.legistar.com/Calendar.aspx">Sonoma County calendar ↗</a></p><p><a href="https://www.srcity.org/1375/Council-Meeting-Agendas-Minutes-Videos">Santa Rosa council agendas ↗</a></p>';
+}
 foreach(array_slice($meetings,0,4) as $r):
 $when=new DateTimeImmutable(scca_info($r->ID,'date'),new DateTimeZone('America/Los_Angeles')); ?>
 <div class="date"><strong><i><?php echo esc_html(strtoupper($when->format('M'))); ?></i><?php echo esc_html($when->format('j')); ?></strong>
@@ -59,7 +67,7 @@ if(scca_destination($r->ID))sca_cta($r); ?></div></div>
 <div class="cols"><?php if(!$news)sca_lorem();foreach(array_slice($news,0,3) as $r){
 printf('<article class="story">%s<small>%s</small><h3><a href="%s">%s</a></h3></article>',get_the_post_thumbnail($r,'thumbnail'),esc_html(get_the_date('F j, Y',$r)),esc_url(scca_info($r->ID,'original')?:get_permalink($r)),sca_title($r));
 } ?></div></section><?php endif; ?>
-<?php if($history || $show): ?><section class="past"><?php if($history)echo get_the_post_thumbnail($history,'medium_large'); ?><div><div class="ey"><?php echo esc_html(sca_label('history')); ?></div>
+<?php if(($history && $history!==$lead) || $show): ?><section class="past"><?php if($history)echo get_the_post_thumbnail($history,'medium_large'); ?><div><div class="ey"><?php echo esc_html(sca_label('history')); ?></div>
 <?php if($history)echo '<h2>'.sca_title($history).'</h2>';sca_copy($history);if($history)sca_cta($history); ?></div></section><?php endif; ?>
 <div class="lower">
 <?php foreach($c['order'] as $kind){

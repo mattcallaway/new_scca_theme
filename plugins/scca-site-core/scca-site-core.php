@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SCCA Site Core
  * Description: Organizing records, manual Meetings to Watch and homepage controls.
- * Version: 0.2.0
+ * Version: 0.2.1
  * Requires PHP: 7.2.24
  * Requires at least: 6.6
  * Text Domain: scca-site-core

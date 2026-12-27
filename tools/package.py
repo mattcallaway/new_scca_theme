@@ -6,7 +6,7 @@ out = Path(sys.argv[1] if len(sys.argv)>1 else base / 'dist')
 out.mkdir(parents=True, exist_ok=True)
 for folder, name in [('plugins/scca-site-core','scca-site-core'),('theme/scca-action','scca-action-theme')]:
     root = base / folder
-    dest = out / (name + '-0.2.0.zip')
+    dest = out / (name + '-0.2.1.zip')
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(root.rglob('*')):
             if not path.is_file() or path.suffix not in {'.css','.js','.php','.json','.webp'}:
