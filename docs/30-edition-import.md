@@ -69,3 +69,13 @@ Use a past edition with two items at one meeting and a separate standing priorit
 Success means zero duplicate meetings, preserved staff work, matching email and web facts, no unsupported recipient or agenda claim, a useful phone view, and a clear explanation of every held item. Measure minutes spent on retyping, verification and corrections separately. An import that saves typing while increasing verification work needs another pass. Rehearse rollback without reactivating closed actions.
 
 The first useful milestone is an editor who can turn one completed weekly email into a reviewed local action list without entering its facts twice. Automatic monitoring can then catch what changed between drafting and the meeting.
+
+## Event-only HTML example · December 27, 2026
+
+Proposed companion format 0.1.0-draft. The Blue Green Eggs & Ham insert provides a regression case for a standalone event. A future uploader should recognize scope `event_fragment`, with one record under `events` and empty `meetings`, `agenda_items` and `coverage`. Set `coverage_status` to `unknown`. Leave the edition key, week and email revision null. An event date cannot identify the sending week. Do not replace an edition, create a government meeting, infer a council from the venue city or remove missing records.
+
+- Decode HTML entities and preserve explicit date and visible text. Prefer the dated line over relative promotion copy. Keep the original event URL for reference. A December 10, 2026 Santa Rosa event from 5:30 to 7:30 p.m. converts to local times 17:30 and 19:30 with America/Los_Angeles inferred. Suppress past promotion and RSVP actions. Keep suggested tags separate from approved issue_tags.
+- Preserve presentation tables and inline email styles. Use clear headings, direct links, separate item blocks and visible timezones. Optional comments and data attributes can aid extraction but must survive removal without changing the meaning. Strip CRM personalization. Keep identifiers in a separate companion created before mailing.
+- For scope `weekly_edition`, reference each meeting by a file-local ref. Each agenda item should carry meeting_ref, the item number as text, official title, evidence, issue_tags and separate summary and analysis. Reconcile counts and link destinations before approval. Treat publication flags as draft guidance only.
+
+The Stage 1 starter importer cannot accept these companion files. This note records expected behavior for future implementation.
