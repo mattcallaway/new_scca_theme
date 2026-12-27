@@ -233,3 +233,7 @@ Use [Site Core internal records](31-organizing-foundation.md) and revisioned pro
 ## December 27, 2026 · Stage 2 weekly companions
 
 [Stage 2](32-weekly-uploader.md) imports drafts only. Simulate dates in the private preview, preserve historical evidence, route conflicting updates to staff and guard rollback against edited or reused drafts. Public placements remain separate.
+
+## December 27, 2026 · Place and issue hubs
+
+Use the existing issue vocabulary and ten jurisdiction keys. Give ordinary posts dedicated location terms. Show unexpired alerts separately from dated activity. Require explicit editorial approval before sharing an internal agenda summary. [Implementation and QA](33-activity-hubs.md).

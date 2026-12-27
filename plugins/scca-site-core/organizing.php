@@ -81,7 +81,7 @@ function scca_register_structure() {
     }
     register_taxonomy('scca_issue_tag',['scca_issue','scca_item','scca_action'],[
         'label'=>__('Issue tags','scca-site-core'),'public'=>false,'show_ui'=>true,
-        'show_in_rest'=>false,'rewrite'=>false,'query_var'=>false,'show_admin_column'=>true,
+        'show_in_rest'=>true,'rewrite'=>false,'query_var'=>false,'show_admin_column'=>true,
         'capabilities'=>array_fill_keys(['manage_terms','edit_terms','delete_terms','assign_terms'],'edit_others_posts')
     ]);
     foreach (scca_structure() as $type=>$fields) {

@@ -2,6 +2,12 @@
 
 **December 27, 2026 · Active branch `codex/restored-site-recovery` · [Draft PR 1](https://github.com/mattcallaway/new_scca_theme/pull/1)**
 
+## Presentation checkpoint · December 27, 2026
+
+[Activity hubs and editor walkthrough](docs/33-activity-hubs.md) · [Site Core alpha.3](dist/scca-site-core-0.3.0-alpha.3.zip) · [gomadr-only theme alpha.1.13](dist/scca-action-gomadr-0.3.0-alpha.1.13.zip)
+
+Built against 9d2bc32. Current Git packages are ahead of the previously observed staging versions. Review eligibility in SCCA → Activity hubs before diagnosing an empty selection. Keep imported dates intact. No server changes.
+
 ## Stage 2 development checkpoint · December 27, 2026
 
 [Weekly uploader guide and QA](docs/32-weekly-uploader.md) · [Site Core 0.3.0-alpha.2 ZIP](dist/scca-site-core-0.3.0-alpha.2.zip) · [Companion schema](plugins/scca-site-core/companion.schema.json)

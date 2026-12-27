@@ -1,5 +1,12 @@
 <?php
 if(!function_exists('scca_slots')){require get_theme_file_path('index.php');return;}
+$finder=function_exists('scca_activity_selection') && function_exists('sca_hub_home');
+if ($finder && sca_hub_request()) {
+    get_header();
+    sca_hub_full();
+    get_footer();
+    return;
+}
 $sca_calendar=get_page_by_path('city-county-board-calendar');
 $sca_calendar_url=$sca_calendar && $sca_calendar->post_status==='publish' && !$sca_calendar->post_password
     ? get_permalink($sca_calendar) : false;
@@ -19,6 +26,10 @@ $org=sca_slot('organize','scca_partner');
 $history=sca_slot('history');
 $archive=sca_slot('news');
 $show=sca_preview_content();
+if ($finder) {
+    if (empty($c['slots']['action'])) $action=null;
+    if (empty($c['slots']['organize'])) $org=null;
+}
 // Use an explicitly assigned history item only. Keep participation slots independent.
 if(!$lead && $history && $history->ID !== (int)$c['lead'])$lead=$history;
 if($lead && $history && $history->ID === $lead->ID)$history=null;
@@ -32,8 +43,8 @@ if($show && is_file(__DIR__.'/study-train.webp')){
             $study=true;
         }
     }
-    if(!$action && empty($c['slots']['action']))$comment_url='https://www.srcity.org/3360/Participate-in-Public-Meetings';
-    if(!$org && empty($c['slots']['organize']))$volunteer_url=sca_local_page_url('get-involved');
+    if(!$finder && !$action && empty($c['slots']['action']))$comment_url='https://www.srcity.org/3360/Participate-in-Public-Meetings';
+    if(!$finder && !$org && empty($c['slots']['organize']))$volunteer_url=sca_local_page_url('get-involved');
 }
 $placed=wp_list_pluck(array_filter([$lead,$history,$action,$org]),'ID');
 $news=array_filter($news,function($post)use($placed){
@@ -60,6 +71,7 @@ else { ?><p>Browse recent reporting and local government decisions.</p>
 <a href="#meetings">Government decisions →</a><?php } ?>
 <?php endif; ?>
 <div class="shortcut">
+<?php if($finder): ?><a class="btn" href="#meetings">Meetings to Watch ↓</a><?php endif; ?>
 <?php if($comment_url): ?><a class="btn" href="<?php echo esc_url($comment_url); ?>">City comments →</a><?php endif; ?>
 <?php if($volunteer_url): ?><a class="more" href="<?php echo esc_url($volunteer_url); ?>">Volunteer →</a><?php endif; ?><?php if($action)sca_cta($action,'btn');if($org)sca_cta($org); ?></div>
 </section>
@@ -68,8 +80,9 @@ else { ?><p>Browse recent reporting and local government decisions.</p>
 <a class="more" href="<?php echo esc_url(get_permalink($lead)); ?>">Read the full station update →</a>
 <?php elseif($lead):echo get_the_post_thumbnail($lead,'large',['loading'=>'eager']);sca_cta($lead);endif; ?></div>
 <div class="act">
+<?php if ($finder) sca_hub_home(); ?>
 <?php foreach(['action'=>$action,'organize'=>$org] as $key=>$r):
-if(!$r && !$show)continue; ?>
+if(!$r && (!$show || $finder))continue; ?>
 <section class="<?php echo $key==='action'?'participate':'org'; ?>">
 <div class="ey"><?php echo esc_html(sca_label($key)); ?></div>
 <?php if($key==='action' && $comment_url): ?>
@@ -86,6 +99,7 @@ echo get_the_post_thumbnail($r,'medium');
 if(scca_info($r->ID,'end')) echo '<strong>Through '.esc_html(scca_info($r->ID,'end')).' PT</strong>';}
 sca_copy($r);if($r)sca_cta($r,$key==='action'?'btn':'more');endif; ?>
 </section><?php endforeach; ?>
+<?php if ($finder && ($join=sca_local_page_url('get-involved'))): ?><p class="local-join"><a href="<?php echo esc_url($join); ?>">Volunteer with SCCA →</a></p><?php endif; ?>
 </div>
 <section class="dec" id="meetings"><div class="ey">Pacific time</div><h2><?php echo esc_html($meetings ? sca_label('decisions') : 'Meetings to Watch'); ?></h2>
 <?php

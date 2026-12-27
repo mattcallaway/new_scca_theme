@@ -59,6 +59,7 @@ function scca_center(){
     <div class="wrap" id="scca-center">
     <style>#scca-center{max-width:960px}#scca-center section{background:white;border:1px solid #ccd5cc;padding:18px;margin:16px 0}#scca-center :is(a.button,input,select,button){min-height:44px;line-height:2.3;margin:3px;max-width:98%}#scca-center label{display:block;margin:12px 0}#scca-center h2{margin-top:0;color:#116c36}#scca-center li{padding:8px 0;border-bottom:1px solid #ddd}</style>
     <h1>SCCA Command Center</h1>
+    <p><a class="button" href="<?php echo esc_url(admin_url("admin.php?page=scca-hubs")); ?>">Review activity hubs</a></p>
     <p><a class="button button-primary" href="<?php echo esc_url(admin_url("admin.php?page=scca-weekly")); ?>">Import weekly JSON</a></p>
     <?php if(isset($_GET['saved'])) echo '<p role="status">Changes saved.</p>'; ?>
     <p><a href="<?php echo esc_url(home_url('/')); ?>">View homepage ↗</a> · Schedules use Pacific time.</p>

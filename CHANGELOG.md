@@ -1,5 +1,9 @@
 # Changelog
 
+## Activity hubs · December 27, 2026
+
+Site Core 0.3.0-alpha.3 and SCCA Action 0.3.0-alpha.1.13 add [municipality and issue selection](docs/33-activity-hubs.md), explicit agenda review and shareable paginated activity pages. Local candidate only.
+
 ## Site Core 0.3.0-alpha.2 · December 27, 2026
 
 [Weekly JSON](docs/32-weekly-uploader.md) adds companion validation, temporary editor previews, date rehearsal, draft import, duplicate checks, protected source evidence, history and guarded rollback. No deployment.

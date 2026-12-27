@@ -8,9 +8,15 @@ The development branch is `codex/restored-site-recovery`. The two 0.2.1 ZIPs in 
 
 ## Development candidate · December 27, 2026
 
+[Activity hubs and editor walkthrough](docs/33-activity-hubs.md) · [Site Core alpha.3](dist/scca-site-core-0.3.0-alpha.3.zip) · [gomadr-only theme alpha.1.13](dist/scca-action-gomadr-0.3.0-alpha.1.13.zip)
+
+Install the plugin first. Use SCCA → Activity hubs to approve published agenda summaries. On posts choose SCCA locations and Issue tags. Locally tested, no remote deployment.
+
+### Earlier uploader milestone
+
 [Weekly uploader guide and QA](docs/32-weekly-uploader.md) · [Site Core 0.3.0-alpha.2 ZIP](dist/scca-site-core-0.3.0-alpha.2.zip) · [Companion schema](plugins/scca-site-core/companion.schema.json)
 
-Open SCCA → Weekly JSON to review and import draft records. The current-week rehearsal preserves historical dates. No public homepage or server changes. See the [Stage 1 foundation](docs/31-organizing-foundation.md) for record ownership.
+Open SCCA → Weekly JSON to review and import draft records. The current-week rehearsal preserves historical dates. The uploader milestone made no public homepage or server changes. See the [Stage 1 foundation](docs/31-organizing-foundation.md) for record ownership.
 
 ## What a resident can do today
 

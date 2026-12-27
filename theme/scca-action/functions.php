@@ -150,3 +150,10 @@ function sca_week_context($markup,$today){
 if(is_admin() && sca_preview_content() && is_file(__DIR__.'/visitor-preview.php')){
     require_once __DIR__.'/visitor-preview.php';
 }
+
+require_once __DIR__.'/activity.php';
+add_action('wp_enqueue_scripts',function(){
+    if (!function_exists('scca_activity_selection') || !is_front_page()) return;
+    wp_enqueue_style('scca-local',get_theme_file_uri('activity.css'),['scca-hybrid'],wp_get_theme()->get('Version'));
+    if (!sca_hub_request()) wp_enqueue_script('scca-local',get_theme_file_uri('activity.js'),[],wp_get_theme()->get('Version'),true);
+});
