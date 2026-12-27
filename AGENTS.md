@@ -1,0 +1,26 @@
+# Project instructions for design and development agents
+
+This repository concerns the information-first redesign of Sonoma County Conservation Action's WordPress website. It is in **planning only** until the user explicitly approves a prototype or implementation stage. Do not activate a theme, edit live WordPress content/settings, publish, migrate data, install tools or change integrations under planning authorization.
+
+Read in order:
+1. [README.md](README.md) for project goals and status.
+2. [DESIGN.md](DESIGN.md) for the SCCA design contract, deliberate visual vocabulary and prohibited generic defaults.
+3. [Current-site audit](docs/01-current-site-audit.md) and [information architecture](docs/02-information-architecture.md) for evidence and user tasks.
+4. [Experience design](docs/03-experience-design.md), [technical architecture](docs/04-technical-architecture.md) and [roadmap](docs/05-roadmap-and-decisions.md) for scope and constraints.
+5. [Design research and review gate](docs/06-design-research-and-review.md) before preparing or reviewing visual work.
+
+## Core design instructions (do not override casually)
+
+- Design an original local civic editorial publication using approved SCCA brand and genuine local assets. Avoid generic AI-produced layouts: redundant labels/copy, enormous centered slogan heroes, identical icon cards, gratuitous rounded boxes, gradients, glass, glow, decorative animation and fake statistics. Use typography, alignment, editorial rules and purposeful spacing.
+- Before any page, identify the visitor's main task, real content and information hierarchy. Sketch two genuinely different layouts. Explain the specific SCCA connection and which real assets are needed. Do not jump from a vague prompt to code.
+- Use the project's own reviewed design tokens. Values in DESIGN.md are provisional until approved. Read approved decisions before changing them; log and explain any exception or change. Use visual references for principles, not as layouts/assets to copy.
+- Keep necessary context, dates, source links, instructions, error states, statuses and accessibility labels. Cut empty text, not relevant information.
+- Never invent public positions, sources, results, deadlines, images of real events, quotes, numbers, logos, supporters or testimonials. Preserve dated context, correctly attribute facts and positions. Draft copy needs authorized review.
+- Plan responsive and accessible behavior from the outset. Verify real content with long headlines, missing images, archived/expired/canceled states, empty results and keyboard/mobile interactions. Test and report PASS / NEEDS FIX / NOT TESTED with evidence. Do not claim a rendered test you have not performed.
+- Preserve existing routes and trusted donation/membership/RSVP/calendar workflows. Do not blindly add a new library, UI kit, animation package, accessibility overlay, external design skill or headless stack. Verify necessity, security, maintenance, rights and compatibility before proposing dependencies; install only when authorized.
+- Keep private administrative data, credentials, CRM records, internal political strategy and private materials out of this public repository. No live member or voter data in examples or fixtures.
+- Update relevant Markdown and decision register when findings change. Use Git to document progress when authorized; distinguish production changes from planning docs. Do not hide limitations. Review sources, preserve prior evidence, and never invent a successful commit.
+
+## Review output
+
+Each later visual proposal must state: task, content hierarchy, design contract conformance, real assets, mobile order, edge cases, contrast/keyboard considerations, rejected defaults, any deliberate exception and next decision. A later build must also include rendered evidence, source-integrity and functional tests, integration safety and QA results. No “looks premium” acceptance criterion.

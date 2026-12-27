@@ -1,0 +1,175 @@
+# 05 | Planning roadmap, decision register and acceptance gates
+
+**Planning baseline:** December 27, 2026. All stages after planning are contingent on explicit approval. No live deployment timeline is promised.
+
+## 1. Project sequence
+
+| Stage | Deliverable | Exit gate |
+|---|---|---|
+| P0 Public discovery (initial pass complete) | Current-site audit and representative URL matrix; limitations documented | Findings separated from hypotheses; no production changes |
+| P1 Read-only private technical and content inventory | Theme/builder, integrations, WP content/taxonomy, menus/templates, custom code, media and hosting compatibility; route manifest; sanitized public decision summaries | Authorized access, no secret in Git, all important dependencies identified with owner, purpose and verification |
+| P2 Audience tasks and editorial model | Staff task inventory, visitor task test, approved content types, vocabulary, freshness rules, public/private boundaries | Agree what current/archived means; model five to six representative records without duplicate content |
+| P3 Information architecture and low-fidelity wireframes | Navigation options, home variants, issue/meeting/article/event/election/support layouts, mobile flows, search/filter patterns, SCCA asset/reference board and DESIGN.md review | Validate tasks, preserve key access, approve hierarchy and distinct visual language |
+| P4 Technical design and migration specification | Selected theme approach, record/plugin design, sample migration mapping, integration preservation, staging and QA plan | Technical review and editorial approval, reversible mapping, backup/restore plan validated privately |
+| P5 Planning signoff | Versioned MVP scope, prioritized backlog, requirements, acceptance criteria, documented deferred items | Explicit go/no-go for building local prototype. No production changes by signoff alone |
+| B1 Future prototype | Local or access-controlled staging with fixture data and selected representative layouts | Test tasks, accessible structure, performance, source/expiry and editorial workflows |
+| B2 Future staging migration | Rehearsal on protected, scrubbed or authorized clone, redirect reconciliation, integration tests | No unexplained content loss, valid routes, no stale actions, reliable integrations |
+| B3 Future production rollout | Approved deploy/rollback under separate authorization, smoke tests and monitoring | Verified release, documented content and technical ownership |
+
+Work in reviewable increments. No need to solve every future feature to get the architecture right.
+
+## 2. Decision register
+
+Use IDs in PRs and later decisions. Status PROPOSED/OPEN/APPROVED/REJECTED/DEFERRED. Preserve prior rationale rather than silently changing it.
+
+| ID | Decision | Current recommendation | Status / open question |
+|---|---|---|---|
+| D01 | What kind of site is this? | Information-first civic publication and organizing hub, with support and donation as clear but not dominant actions | PROPOSED, validate positioning |
+| D02 | Homepage | A compact mission + current issue/decision + weekly meetings briefing + unique current articles and actions | PROPOSED, test vs issue-index-first variant |
+| D03 | Navigation | Issues; Meetings & Decisions; Elections; News; Take Action; About; Donate + search | PROPOSED, determine direct Events placement |
+| D04 | Brand | Retain logo and Sonoma County identity, simplify typography/layout; local imagery where meaningful | PROPOSED, actual asset/tone review needed |
+| D05 | Theme | Native block theme direction, hybrid fallback if legacy dependencies justify | OPEN until backend/staging compatibility |
+| D06 | Data portability | Core WP content and small separately versioned site functionality plugin for persistent record schema if needed | PROPOSED; reuse installed capabilities first |
+| D07 | Issue model | Durable canonical issue with linked updates, decisions, actions and outcomes | PROPOSED, pilot against real public records |
+| D08 | Calendar | Existing full meeting calendar distinct from editor-reviewed Meetings to Watch | PROPOSED, verify existing feed and adapter needs |
+| D09 | Election cycle | Date-bound current guidance, stable archive and independent outcome evidence | PROPOSED, approval and source model review |
+| D10 | Events | Date-aware upcoming/past/canceled states, expired registration CTA hidden | PROPOSED, verify integration |
+| D11 | Search | Accessible server-rendered search/filters and public archive; native baseline before custom search | PROPOSED |
+| D12 | Legacy URLs | Preserve by default; one-to-one redirects only if intentionally changed with mapping | PROPOSED |
+| D13 | Forms/CRM | Keep trusted external flows, do not build donor/subscriber DB into theme | PROPOSED; exact custody/ownership and test mode pending |
+| D14 | Editorial approval | Distinguish editorial publishing, authoritative evidence, approved organization position, stage and last review | OPEN, approve role matrix and publicly usable fields |
+| D15 | Language | Document translation requirements before implementation; do not assume English-only permanently | OPEN |
+| D16 | Analytics | Privacy-conscious aggregate task metrics only; use existing approved analytics if available | OPEN, verify analytics/consent |
+| D17 | Repository visibility | Public repo holds only safe project planning and non-sensitive code/fixtures | OBSERVED public at discovery; proposed data-handling boundary |
+| D18 | Launch | No live changes until staged validation and explicit go/no-go | REQUIRED project constraint |
+| D19 | Distinct visual identity and anti-generic quality gate | Own SCCA civic-editorial contract, use real assets, sketch before code, review all templates and mobile; avoid default-card visual monoculture | REQUIRED user constraint; exact tokens/direction PROPOSED pending approval |
+
+## 3. Next phase: read-only discovery checklist
+
+Private inventory should happen with user-authorized access. Capture only necessary details and do not disclose sensitive information publicly. No editing, saving, disabling plugins, changing settings, creating credentials, restoring backups, updating systems, or publishing tests in discovery.
+
+### WordPress admin (read-only)
+- Dashboard/site health summary where authorized, actual runtime compatibility and staging options privately.
+- Appearance: active theme, parent or child theme relationship, customizer vs Site Editor, current menus, widget zones, template parts, existing CSS and header/footer ownership.
+- Plugins: function, necessity, active/inactive state, dependency on theme/builder; identify form/donation/CRM, event/calendar, SEO, media, caches, backups, security and accessibility roles. Store detailed private inventory in restricted location.
+- Pages: count by status, hierarchy, slug, template, builder/shortcode dependency, homepage mapping, key landing pages, archive pages.
+- Posts: categories/tags, author/attribution model, duplicate or long titles, dates, featured image, excerpts, shortcodes, expired action/RSVP conditions.
+- Other record types and custom fields including imported calendars, events and custom integrations; count public vs nonpublic without exposing private entries.
+- Permalinks, redirect configuration and sitemaps; canonical origin (www/non-www, https) and observed link paths.
+- Custom snippets and theme/plugin code ownership; external services, non-sensitive data flows, source update cadence and error handling. Do not inspect or copy secrets just to list responsibilities.
+- Existing forms: owning service, destination purpose, required/optional fields, consent language and test method. No customer/donor/form submissions or real payment actions.
+- Media asset rights, sizes, alt text and usage. Do not export private media.
+- Backend editor workflow walkthrough (using read-only inspection; draft experiment only on authorized staging later).
+
+### Content inventory manifest
+
+Proposed columns:
+```text
+source_url, canonical_url, content_id_private, public_title, route_kind,
+publication_state, publication_date, last_modified_date, reviewed_date,
+primary_topic, jurisdiction, real_world_status, deadline_or_event_date,
+related_issue, current_action_url, source_urls, observed_issue,
+accessibility_notes, proposed_disposition, target_url, disposition_reason,
+review_owner_role, review_state
+```
+
+Separate private manifest containing IDs/paths/details from sanitized public planning summary. Use stable IDs and meaningful disposition states: retain, update, consolidate into, archive, redirect, retire after approval, unknown. Every entry gets a decision or open question. No bulk deleting old categories or media because they appear unused in a single sample.
+
+### Public UX and evidence baseline
+
+- Desktop and mobile homepage, issue/article page, news archive, event, election recommendation, calendar/meeting, donation and contact.
+- Test header/menu/search with keyboard, screen reader and zoom; heading landmarks, contrast and form feedback.
+- Record page-load measures with settings and date; check real-user performance only if approved aggregate analytics available.
+- Inspect public sitemap, links and redirects via permitted crawl in controlled batches; note crawler challenge separately.
+- Review mobile CTA visibility and meaningful task path. Check archive and search for a familiar old issue.
+- Verify single event and one issue record from source to display; confirm timezone, date-only handling, expiration and old content labeling.
+- Baseline URLs linked in past emails or shared publicly when available; do not expose email recipient details.
+
+### Editorial/task research
+
+- Ask staff what changes weekly, monthly and seasonally; how long a post/alert/issue takes to publish; biggest pain points; which public sources anchor content; who reviews each type; who administers integration.
+- Conduct task-based usability sessions with a small voluntary set of residents and editors. Avoid collection of political profile or sensitive personal information. Aggregate observations.
+- Five core tasks: understand current issue; find next meeting and agenda/comment link; find dated SCCA election recommendation; locate past/coming event correctly; choose a way to participate (including without donation).
+- Include a returning user and a first-time visitor; test mobile and desktop.
+- Ask participants what they think is current vs historical, and whether they can distinguish a factual source from SCCA's documented position.
+
+## 4. Prioritized backlog (planning, not implementation)
+
+| ID | Priority | Work | Acceptance criteria |
+|---|---|---|---|
+| PA01 | P0 | Audit time-sensitive content state | Representative expired event, old alert, historical electoral slate and agenda item identified; disposition and verification owner role proposed |
+| PA02 | P0 | Inventory calendar and verify time handling | Map original time, missing time, local timezone, start/end, canceled/postponed and sync freshness. Never display unknown as midnight |
+| PA03 | P0 | Link integrity and CRM/form dependency map | High-priority links and external mismatched CTA assessed; intended destination signed off; integration ownership recorded privately |
+| PA04 | P0 | Content inventory + permalink protection | Every sampled legacy route has proposed mapping; full inventory/crawl plan, redirect and rollback strategy |
+| PA05 | P1 | Homepage and nav alternatives | Two wireframes and mobile order, assess five tasks, avoid duplicate modules, include current/archival behavior |
+| PA06 | P1 | Issue record pilot | One public issue with linked update, verified source, decision and action lifecycle represented without copying article body |
+| PA07 | P1 | Event and election pilot | One past event and election cycle, one prospective fixture; visible phase/date, no stale CTAs or unsupported results |
+| PA08 | P1 | Editor workflow | Draft field/relationship definitions, predictable publish and review steps, role/authority questions, stale content handling |
+| PA09 | P1 | Technical choice | Block vs hybrid tested against real backend constraints; theme vs plugin and integration boundaries documented |
+| PA10 | P1 | Accessibility/performance goals and measurements | Baseline representative routes, establish acceptance tests for keyboard, reflow, headings and performance goals; no misleading scores |
+| PA11 | P1 | Search and browsing | Define intended filters, result ordering by content type, status and archive treatment; verify native search capability |
+| PA12 | P1 | Deliberate brand/visual system and craft review | Approved SCCA assets, reference board, color/type roles and token review, two distinct wireframes, actual mobile/edge state checks; reject generic composition |
+| PA13 | P2 | Impact and resource curation | Verify public historic achievements, partner credit and source links; proposed resource directory and review cadence |
+| PA14 | P2 | Future publication workflows | Define whether public Meetings to Watch/briefing can be reused from existing editorial workflow. No auto-publishing private draft or unreviewed feed |
+| PA15 | P2 | Analytics and feedback | Choose aggregate metrics, safe data boundaries and feedback mechanism |
+
+P0 = avoid accuracy/service disruption or blocking foundational decision. P1 = central to the information-first redesign. P2 = refinement or later capability. Reprioritize based on audited dependencies.
+
+## 5. Proposed MVP vs later
+
+### MVP (subject to planning approval)
+- Unified accessible navigation and search.
+- Compact information-first homepage with verified current priority and curated meetings/decisions.
+- Canonical issue page format plus related article linkages.
+- Reliable news/archive/issue browse pages.
+- Upcoming and past event distinction; active action expiry.
+- Clearly dated election archive and current-cycle view.
+- Preserve donations/renewals, signup, volunteer, contact and calendar flows.
+- Legacy content compatibility and tested migration/rollback.
+- Consistent responsive design system and simple editor patterns.
+
+### Phase 2 (only if proven valuable)
+- Rich decision timeline, outcome records and region/jurisdiction hub pages.
+- Public weekly briefing archive and deeper Board Watcher educational toolkit.
+- Improved search indexing/synonyms, bilingual support, richer resource directory.
+- Safe publication integration from separately maintained public data sources with editorial review.
+- Public-facing verified aggregate outcomes and report-card interface, only if approved methodology/evidence available.
+
+### Out of scope (planning phase)
+- Deploy, activate or modify production themes or plugins.
+- Move hosting, replace CRM, create member database or ingest private voter data.
+- Build an internal political research platform in the WordPress theme.
+- Auto-publish meeting summaries, policy positions or endorsements.
+- Rebuild all historic articles into custom post types without need.
+- Redesign only the logo/header while ignoring records and information architecture.
+
+## 6. Success measures (proposed, measure baseline before targets)
+
+| Measure | Baseline / success approach |
+|---|---|
+| Current-information accuracy | Sample live cards have verified meaningful dates/status; no known expired active CTA in test suite |
+| Task completion | Visitors complete the five core tasks without assistance; compare baseline/prototype completion, clicks and time rather than arbitrary conversion promises |
+| Editor burden | Staff creates one canonical update and sees it in correct views without duplicating layout work; compare time and manual steps |
+| Search | Representative local issue, historic story, election cycle, event and meeting can be found without guessing category; test query and filters |
+| Content preservation | All migration records mapped; no unexpected broken internal legacy URL, lost published records or missing essential media/embeds |
+| Accessible tasks | No critical keyboard/focus/label/reflow failures in representative paths; manual and automated evidence |
+| Page performance | Establish lab/field baseline; agreed budgets based on core web vitals and integration overhead |
+| Form reliability | Approved staging/test mode verifies destination and confirmation for donation, member/volunteer, RSVP and contact; no real payments during tests |
+| Trust and participation | Residents can state what is happening, what is SCCA's documented position, what can be done and whether date is current; no deceptive labels |
+
+## 7. Review questions for SCCA
+
+- Are current issues and local government monitoring more central than events/news, or should they receive equal weight? Which task usually brings people back?
+- Is “Meetings & Decisions” clear, or should “Meetings to Watch” be the prominent public label? Does Elections need a permanent main-nav place?
+- How much public historical research and source documentation belongs on the website? Which records should remain internal?
+- What is the minimum editorial data staff can realistically maintain each week?
+- Which mission language, organization descriptions, public position approval process and donation wording are current and authorized?
+- What current membership/CRM, forms, calendar, analytics and hosting constraints must be retained?
+- Are Spanish-language or other translated public paths part of MVP or later, and who can maintain them?
+- Who owns content freshness when an issue no longer has an upcoming public decision?
+- Should the public repository stay public for code/docs, with a separate private inventory location? Do not commit restricted information while unanswered.
+- What is the acceptable scope of staging and when will the organization consider a prototype, not a production replacement?
+
+## 8. Immediate recommended next task
+
+Complete P1: observe the existing WordPress admin in a read-only session, produce a private inventory of implementation dependencies and a sanitized content/migration map. Then prioritize actual current public issues and design two low-fidelity desktop/mobile homepage variants and one issue/meeting pair. Do not build the theme yet. This keeps planning grounded in both the public experience and the actual existing WordPress workflow.
