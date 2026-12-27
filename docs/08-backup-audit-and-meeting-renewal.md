@@ -1,5 +1,9 @@
 # 08 | Backup audit and weekly meetings plan
 
+**Mobile-first requirement.** Design every public page, external form journey and WordPress staff workflow for phones first. Preserve full functionality on larger screens. See [mobile acceptance tests](10-mobile-first.md).
+
+The [WordPress Command Center](09-wordpress-command-center.md) brings homepage editing, weekly selection and import review together. Staff corrections survive repeat imports. Shared edits show their impact before publication, and internal notes stay private.
+
 **Public planning summary · December 27, 2026**
 
 This offline review supplements [the public audit](01-current-site-audit.md) and [the organizing hub plan](07-organizing-hub-and-action-modules.md). The findings describe the supplied snapshot. Live feed health, form behavior and restoration remain untested. Uploaded media was outside the review. The public summary excludes raw exports, code, private records, configuration and operational diagnostics.

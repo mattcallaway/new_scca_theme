@@ -1,6 +1,8 @@
 # SCCA design contract | Grassroots organizing hub
 
-**Version 0.2, December 27, 2026.** Planning specification. The user's requirement for distinct, non-generic design is binding. The creative choices and sample tokens below are proposed for review, not approved brand standards. No theme implementation or live-site changes.
+**Mobile-first requirement.** Design every public page, external form journey and WordPress staff workflow for phones first. Preserve full functionality on larger screens. See [mobile acceptance tests](docs/10-mobile-first.md).
+
+**Version 0.3, December 27, 2026.** Planning specification. The user's requirement for distinct, non-generic design is binding. The creative choices and sample tokens below are proposed for review, not approved brand standards. No theme implementation or live-site changes.
 
 ## 1. Identity and purpose
 
@@ -158,6 +160,8 @@ Use a component proof before a full visual prototype: links and navigation, head
 For each later visual prototype or pull request, run the design review in [docs/06-design-research-and-review.md](docs/06-design-research-and-review.md). Review actual rendered desktop/mobile pages and real interaction states. A heuristic detector may be an optional signal after authorization and inspection, never proof of authorship or replacement for usability.
 
 ### Change log
+
+- 2026-12-27: Mobile-first scope now includes staff editing, imports, forms and external handoffs.
 
 - 2026-12-27: User clarified action, coalition building and education as the purpose, not newspaper publication. Updated product and layout hierarchy; retained deliberate editorial craft and candidate tokens. See [organizing hub](docs/07-organizing-hub-and-action-modules.md).
 - 2026-12-27: Added design contract in response to user's requirement for recognizable human art direction and provided anti-generic design references. Proposed local civic editorial direction and candidate tokens; exact visual assets/fonts and layout approval remain pending. No external skills installed.

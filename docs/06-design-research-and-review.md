@@ -1,5 +1,7 @@
 # 06 | Research synthesis and design craftsmanship review
 
+**Mobile-first requirement.** Design every public page, external form journey and WordPress staff workflow for phones first. Preserve full functionality on larger screens. See [mobile acceptance tests](10-mobile-first.md).
+
 **Date:** 2026-12-27. **Status:** Research and project-specific standards for planning. No dependency installed, no automated scanner or benchmark rerun, no theme built. The source list below combines the two batches of references provided by Matt. One source was repeated and reviewed once.
 
 ## 1. Research findings and project decisions

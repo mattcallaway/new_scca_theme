@@ -17,7 +17,7 @@ Build a living, member-supported organizing hub for action, coalition building a
 - Clear purpose, flexible current priorities, next decisions, evidence and concrete action; weekly meeting items link to relevant issues and approved actions.
 - Give each issue, event, and endorsement a canonical home; relate news and updates to it instead of duplicating content.
 - Clearly distinguish active, historical, closed, and unknown states. Never treat old advocacy as a current position without review.
-- Accessible, responsive, fast, searchable, and resilient when integrations fail.
+- Mobile-first across public pages, forms, third-party handoffs and WordPress admin. Preserve keyboard and desktop access, speed and resilience.
 - Sustainable editing for a small organizing team. Avoid one-off homepage HTML and page-builder dependence.
 - Protect existing permalinks, archives, and established donation/RSVP workflows. Reuse approved EveryAction form links and supported embeds; make coalition partners and initiatives discoverable.
 - No sensitive data in this public repository. Store backend inventory, private member records, credentials, unpublished materials and internal organizational decisions in appropriately restricted locations.
@@ -34,6 +34,8 @@ Build a living, member-supported organizing hub for action, coalition building a
 | [06 Design research and review](docs/06-design-research-and-review.md) | User-supplied design references, original design exploration, quality gates |
 | [07 Organizing hub and action modules](docs/07-organizing-hub-and-action-modules.md) | Primary product direction, modular promotion, weekly meetings, EveryAction, coalitions, membership, acceptance tests |
 | [08 Backup audit and weekly meetings plan](docs/08-backup-audit-and-meeting-renewal.md) | Verified snapshot findings, builder migration, meeting data quality, weekly workflow and test scenarios |
+| [09 WordPress Command Center](docs/09-wordpress-command-center.md) | Homepage editing, weekly curation, import corrections, annotations and recovery |
+| [10 Mobile-first design](docs/10-mobile-first.md) | Public and staff phone workflows, provider handoffs and device tests |
 | [DESIGN.md](DESIGN.md) | Project visual contract, candidate token values, editorial composition, anti-generic standards |
 | [AGENTS.md](AGENTS.md) | Standing project-specific instructions for future agents and reviews |
 

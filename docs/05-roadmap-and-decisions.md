@@ -1,5 +1,7 @@
 # 05 | Planning roadmap, decision register and acceptance gates
 
+**Mobile-first requirement.** Design every public page, external form journey and WordPress staff workflow for phones first. Preserve full functionality on larger screens. See [mobile acceptance tests](10-mobile-first.md).
+
 **December 27 snapshot update.** See [backup audit and weekly meetings plan](08-backup-audit-and-meeting-renewal.md) for observed builder dependencies, calendar coverage, date handling and migration checks. This offline review advances P1. Live source health, actual form behavior and media parity still need verification.
 
 **Planning baseline:** December 27, 2026. All stages after planning are contingent on explicit approval. No live deployment timeline is promised.
@@ -50,6 +52,8 @@ Use IDs in PRs and later decisions. Status PROPOSED/OPEN/APPROVED/REJECTED/DEFER
 | D22 | EveryAction | Reusable verified form bindings for advocacy, RSVP and support; hosted fallback and tested supported embeds | USER-DIRECTED, account capability UNKNOWN |
 | D23 | Coalitions | Discoverable partner directory, roles and reviewed initiatives/feature placement | USER-DIRECTED, permission/governance OPEN |
 | D24 | Member support | Persistent Donate, clear Join/Renew; no donation gate | USER-DIRECTED, program routes OPEN |
+| D25 | WordPress Command Center | [Staff workspace](09-wordpress-command-center.md) for homepage content, placements and corrections or annotations on imports | USER-DIRECTED, screens and permissions PROPOSED |
+| D26 | Mobile-first throughout | [Phone-first design and task tests](10-mobile-first.md) across public and admin workflows and external handoffs | USER-DIRECTED, test matrix PROPOSED |
 
 See [07 Organizing hub](07-organizing-hub-and-action-modules.md) for priority, acceptance scenarios and proposed detailed requirements.
 
@@ -125,12 +129,15 @@ Separate private manifest containing IDs/paths/details from sanitized public pla
 | PA17 | P1 | Weekly agenda items and approved email/web workflow | Current and archived editions, exact linked items, sources, issues/actions; no old edition misrepresented or private email republished |
 | PA18 | P1 | Coalition and member support | Verified relationship roles, discoverable directory, partner-led feature, direct mobile Donate and Join/Renew path |
 | PA19 | P0 | Verify EveryAction integration | Inventory approved destinations and supported methods privately; confirm ownership and safe test plan; no live submission |
+| PA20 | P1 | Staff command center | Rehearse scoped homepage edits, weekly curation, import conflicts, note privacy, scheduling and undo with staff |
+| PA21 | P1 | Mobile task coverage | Test weekly deep links, all form handoffs, donation, full staff editing and review on narrow screens and wider layouts |
 
 P0 = avoid accuracy/service disruption or blocking foundational decision. P1 = central to the information-first redesign. P2 = refinement or later capability. Reprioritize based on audited dependencies.
 
 ## 5. Proposed MVP vs later
 
 ### MVP (subject to planning approval)
+- WordPress Command Center with homepage editing and review of imported content, including durable corrections and separate public and internal notes.
 - Unified accessible navigation and search.
 - Modular information/action-first homepage with reviewed, schedulable lead and secondary priorities; prominent current weekly edition and exact agenda item links.
 - Campaign/action pages and reusable approved EveryAction bindings, link baseline and tested supported embeds.

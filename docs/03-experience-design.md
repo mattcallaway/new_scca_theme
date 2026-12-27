@@ -1,5 +1,7 @@
 # 03 | Proposed visual direction and user experience
 
+**Mobile-first requirement.** Design every public page, external form journey and WordPress staff workflow for phones first. Preserve full functionality on larger screens. See [mobile acceptance tests](10-mobile-first.md).
+
 **Status:** concept specification; not a design mockup or coded theme. All visual decisions require review against actual SCCA brand assets and accessibility tests. The later [DESIGN.md](../DESIGN.md) contract and [craft review](06-design-research-and-review.md) refine and supersede provisional styling in this document. Information architecture remains the priority.
 
 ## 1. Design positioning
@@ -20,6 +22,21 @@ The site should be pleasant, legible, quick and useful to a reader scanning toda
 
 ## 3. Responsive layout concept
 
+### Mobile (priority order)
+
+```text
+Logo / Search / Donate / Menu
+Compact purpose
+Featured priority + action
+Meetings to Watch This Week
+Active actions
+Current issues
+Upcoming events and coalition initiatives
+Member support / Join or Renew
+Updates, educational resources and elections (current guidance promoted when appropriate)
+Footer
+```
+
 ### Desktop
 
 ```text
@@ -36,21 +53,6 @@ Current issues and campaigns                     Upcoming events and coalition i
 -------------------------------------------------------------------------------------------
 Member support / verified impact                 Contextual updates and educational resources
 Full site directory (including elections and archives)
-```
-
-### Mobile (priority order)
-
-```text
-Logo / Search / Donate / Menu
-Compact purpose
-Featured priority + action
-Meetings to Watch This Week
-Active actions
-Current issues
-Upcoming events and coalition initiatives
-Member support / Join or Renew
-Updates, educational resources and elections (current guidance promoted when appropriate)
-Footer
 ```
 
 If an eligible issue, action campaign, coalition initiative, election, decision or major event is the lead, the homepage editor may select it as the featured record instead of hardcoding a temporary banner. Mobile order is semantic HTML order; do not visually reorder in a way that conflicts with screen-reader and keyboard order.

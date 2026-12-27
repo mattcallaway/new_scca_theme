@@ -9,6 +9,8 @@ Read in order:
 4. [Experience design](docs/03-experience-design.md), [technical architecture](docs/04-technical-architecture.md) and [roadmap](docs/05-roadmap-and-decisions.md) for scope and constraints.
 5. [Organizing hub and action modules](docs/07-organizing-hub-and-action-modules.md) for the user-directed organizing purpose, placement rules and workflows; this supersedes publication-first framing.
 6. [Design research and review gate](docs/06-design-research-and-review.md) before preparing or reviewing visual work.
+7. [WordPress Command Center](docs/09-wordpress-command-center.md) for staff editing and import review. Preserve field corrections and separate public annotations from internal notes.
+8. [Mobile-first design](docs/10-mobile-first.md) for every public and administrative task. Start on a phone and verify wider layouts and external handoffs.
 
 ## Core design instructions (do not override casually)
 

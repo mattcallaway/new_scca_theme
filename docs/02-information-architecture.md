@@ -1,5 +1,7 @@
 # 02 | Proposed information architecture and public content model
 
+**Mobile-first requirement.** Design every public page, external form journey and WordPress staff workflow for phones first. Preserve full functionality on larger screens. See [mobile acceptance tests](10-mobile-first.md).
+
 **Status:** proposal for planning review. No specific SCCA position, design or implementation is approved by this document.
 
 ## 1. Product concept: an organizing hub
