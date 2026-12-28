@@ -1,5 +1,11 @@
 # Sonoma County Conservation Action | Engineering handoff
 
+## Required reading for every change and handoff
+
+Read the [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md) and [audit findings](docs/46-audit-findings.md) before planning, coding or handing off work.
+
+Use the established terms and keys. Search for an existing owner before adding a helper, flag or synonym. Document new terms, aliases, functions, tests and behavior in the affected references in the same change. Mark proposals as future work until verified. **Repeat this requirement and the links in every successor handoff**, including replacements and summaries. Carry forward the revision, release pair, schema version, open finding IDs, verification gaps and next check.
+
 **December 28, 2026 · [Phase 2.5 priority and timing plan](docs/41-phase-2-5-priority-deadlines-and-discovery.md).** Read document 41 before changing the weekly writer, parser, staff queue or public ranking. First rehearse a priority 3 due today and a priority 1 due next week. Preserve legacy imports and existing identity keys. Keep staff overrides separate from original values and require independent verification for public cutoffs. The new triage object is a proposal. Do not send it to the current ZIPs. Run the 21 additional cases before enabling the new producer.
 
 ## Start here · December 28, 2026 · Phase 2.5 planning

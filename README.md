@@ -1,5 +1,11 @@
 # Sonoma County Conservation Action | WordPress redevelopment
 
+## Required reading for every change and handoff
+
+Read the [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md) and [audit findings](docs/46-audit-findings.md) before planning, coding or handing off work.
+
+Use the established terms and keys. Search for an existing owner before adding a helper, flag or synonym. Document new terms, aliases, functions, tests and behavior in the affected references in the same change. Mark proposals as future work until verified. **Repeat this requirement and the links in every successor handoff**, including replacements and summaries. Carry forward the revision, release pair, schema version, open finding IDs, verification gaps and next check.
+
 **December 28, 2026 · [Phase 2.5 priority and timing plan](docs/41-phase-2-5-priority-deadlines-and-discovery.md).** The proposed weekly writer and importer contract gives every agenda item a suggested 1–3 priority, staff task and review time. Public cutoffs require separate evidence. See the [writer instructions](docs/30-edition-import.md#what-to-ask-the-weekly-writer-for) and [minutes workflow](docs/40-phase-2-5-agenda-minutes-notes-and-decisions.md). Continue using 0.1.0-draft with the current uploader. No release change.
 
 ## Next review · Phase 2.5 · December 28, 2026

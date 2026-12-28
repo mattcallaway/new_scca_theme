@@ -1,5 +1,9 @@
 # 05 | Planning roadmap, decision register and acceptance gates
 
+## December 28, 2026 · Code ownership and language
+
+Adopt the [maintenance contract](42-codebase-map.md) and [canonical vocabulary](44-vocabulary.md) for each change and every downstream handoff. Check [A01–A16](46-audit-findings.md) before expanding the relevant workflows. Resolve starter publication risk before production. Preserve weekly import keys and distinguish import review from proposed numeric triage. These are documentation decisions. No runtime change or release.
+
 **December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** Proposed decision for rehearsal — 1 is highest. Separate issue strategy from individual appearance priority. Use two desk views for imminent work and important unresolved matters. Keep the first four marked meetings chronological. Validate 4/24/72-hour staff review defaults over two weekly cycles. No release or scope change to Phase 3.
 
 ## December 28, 2026 · Phase 2.5 planning decisions

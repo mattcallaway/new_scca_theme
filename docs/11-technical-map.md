@@ -1,5 +1,36 @@
 # 11 | Technical map for the SCCA organizing hub
 
+## Implementation inventory · December 28, 2026
+
+[Code paths](42-codebase-map.md) · [Function owners](43-function-index.md) · [Terms and flags](44-vocabulary.md) · [Wire fields](45-weekly-fields.md) · [Risk register](46-audit-findings.md)
+
+Baseline **8989369 · Site Core and SCCA Action 0.4.0-alpha.1**. Current means present in the reviewed source. Internal means stored or used by staff without a corresponding public feature. Future means proposed. Installation, production configuration and vendor accounts need independent verification.
+
+| Status | Owner | Verified scope and dependencies |
+| --- | --- | --- |
+| Current | WordPress | Post and page storage, metadata, taxonomy assignments, media, publishing, roles, editor, options and templates. Core adds application-specific checks. |
+| Current | Site Core | Five public types, five internal organizing types, private batch journal, issue tags and location directory. Owns relationships, date rules and eligibility. |
+| Current | Site Core weekly importer | Staff-uploaded 0.1.0-draft, preview and matching, selected drafts, optional tag assignment, batch log and guarded undo. No scheduled meeting collection. |
+| Current | Site Core Command Center | Meeting operations, item approval, homepage settings, visitor preview, content shortcuts and setup. Older Activity hubs review still exists. |
+| Current | Site Core discovery | Place and issue filters, public item criteria, alert, upcoming and recent results, grouped meetings and approved partner work. |
+| Current | SCCA Action PHP theme | Responsive navigation, connected homepage, full hub, archives, details and fallback pages. Uses theme.json. Site Core supplies durable data. |
+| Current | Staff and external destinations | Staff supply official links, action URLs and donation or membership destinations. The theme can link out. Submission, payment and receipt handling belong to the destination. |
+| Internal | Site Core | Weekly editions, proposed placements and outcome records. Storage does not imply automated scheduling or a public decision feed. |
+| Staging only | Release tooling and setup | Domain-bound preview theme, diagnostics and restoration checks. The separate starter writer is bundled in Core and needs the [A01 production guard](46-audit-findings.md). |
+
+### Future work and dependencies
+
+| Proposal | Owner and first gate |
+| --- | --- |
+| [39 · Civic participation](39-phase-2-5-organizing-and-civic-participation.md) | Extend Core and the existing desk with reviewed contacts, action routes and partner discovery. Verify source, consent, freshness and jurisdiction before theme exposure. Exact address matching needs provider, coverage and privacy review. |
+| [40 · What decision was made](40-phase-2-5-agenda-minutes-notes-and-decisions.md) | Resolve appearances and matters, preserve aliases and evidence, review minutes and notes separately, then expose approved results and corrections. |
+| [41 · Priority and follow-up](41-phase-2-5-priority-deadlines-and-discovery.md) | Version the writer and reader together. Pilot staff queues, deadlines and overrides. Pass only verified public data to the theme. |
+| Automated feeds and EveryAction integrations | Validate each agency source, retry and duplicate rules before scheduling. Test provider embed, consent, accessibility, failure and fallback before enabling forms. |
+| Off-the-shelf services | Inventory hosting, caching, SEO, redirects, mail, security, backups and forms on the actual installation before selecting or replacing plugins. Earlier recommendations are conditional. |
+| Spanish-language delivery and production readiness | Preserve translatable labels and stable keys. Translation workflows remain future work. Verify production PHP and WordPress versions, redirects, real imagery, accessibility and clean package behavior before launch. Phase 3 remains undecided. |
+
+The detailed Phase 2.5 tables below describe proposed additions. Everything from **Original recommended stack** onward is a historical planning baseline. Resolve discrepancies using the implementation inventory, source and audit findings above.
+
 **December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** The proposed versioned weekly reader belongs in Site Core alongside separate imported suggestions, staff overrides, task history, evidence and method-specific cutoff checks. The desk owns private queues and sorting. The PHP theme receives a narrow, already eligible public result. Never calculate public urgency from an internal due date. Benchmark batched queries before introducing a secondary lookup index. No additional service or scheduler required.
 
 ## Current implementation and Phase 2.5 · December 28, 2026
