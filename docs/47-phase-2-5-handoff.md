@@ -4,7 +4,7 @@
 
 Read [00-canonical-baseline.md](00-canonical-baseline.md), [the full 28-finding handoff](../HANDOFF.md#full-audit-record-for-the-next-maintainer), [technical map](11-technical-map.md), [system map](42-codebase-map.md), [function index](43-function-index.md), [vocabulary](44-vocabulary.md), [wire dictionary](45-weekly-fields.md), [evidence](46-audit-findings.md), [integration contracts](48-integration-contracts.md), and [independent assessment](49-independent-assessment.md). Reuse established terms and follow the 7 Anti-Drift Check Valves in [AGENTS.md](../AGENTS.md).
 
-Baseline [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) (`main` at `2ed0051`; active fix branch `reconcile/canonical-baseline` addresses 19 of 28 findings in code awaiting PHP 7.4.33 / WordPress runtime verification) · 0.4.0-alpha.1 pair · 0.1.0-draft input · December 28, 2026.
+Baseline [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) (`main` at `2ed0051`; `reconcile/canonical-baseline` → `feature/dynamic-campaigns` fixes 19/28 findings in code, smoke-verified `5/5` live on `gomadr.com`, with automated `tests/check-*.php` still pending on a disposable PHP CLI runtime) · 0.4.0-alpha.1 pair · 0.1.0-draft input · December 28, 2026.
 
 [Independent assessment for joint review](49-independent-assessment.md) · Point-in-time Dec 28 assessment at `d5d6a14` (note: the staging fixture policy is now resolved in [00-canonical-baseline.md](00-canonical-baseline.md) §1 #3).
 

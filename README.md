@@ -2,7 +2,7 @@
 
 ## Canonical Baseline · Start Here
 
-**Read [00-canonical-baseline.md](docs/00-canonical-baseline.md) first.** It is the owner-approved single source of truth reconciling `docs/01`–`docs/49` (preserve `main` / `0.4.0-alpha.1`'s live front-page layout, 4-meeting homepage cap, LLM companion JSON `0.1.0-draft`, permanent hybrid PHP theme, Georgia + system sans for launch, genuine photography only with no illustrations, remove `AccessiYes` overlay before cutover, 4-tab Command Center + Municipality/Issue hubs, opt-in labeled staging demos/Lorem ipsum, and all Phase 2.5 work deferred until after production cutover). Where any lower section or older doc conflicts with `docs/00-canonical-baseline.md`, **`docs/00-canonical-baseline.md` wins**.
+**Read [00-canonical-baseline.md](docs/00-canonical-baseline.md) first.** It is the owner-approved single source of truth reconciling `docs/01`–`docs/49` (preserve `main` / `0.4.0-alpha.1`'s live front-page layout, 4-meeting homepage cap, LLM companion JSON `0.1.0-draft`, permanent hybrid PHP theme, Georgia + system sans for launch, genuine photography only with no illustrations, remove `AccessiYes` overlay before cutover, 5-tab Command Center + Municipality/Issue hubs + Dynamic Campaigns Hub, opt-in labeled staging demos/Lorem ipsum, and all Phase 2.5 / Phase 3–4 work deferred until after production cutover). Where any lower section or older doc conflicts with `docs/00-canonical-baseline.md`, **`docs/00-canonical-baseline.md` wins**.
 
 ## First task · Stabilize merged main before production cutover
 
@@ -10,7 +10,7 @@
 
 [PR #1](https://github.com/mattcallaway/new_scca_theme/pull/1) merged into main at [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) (`main` is at `2ed0051`). The release pair remains 0.4.0-alpha.1 with Weekly JSON 0.1.0-draft. Merge and documentation updates do not deploy WordPress.
 
-**For joint review** · [Independent assessment of the merged source](docs/49-independent-assessment.md) covers the A20 clarification, partner selection, and recommended G0–G6 sequence (the staging fixture policy is now resolved in [00-canonical-baseline.md](docs/00-canonical-baseline.md)). Code fixes for 19 of 28 findings are staged on branch `reconcile/canonical-baseline` awaiting PHP 7.4.33 / WordPress runtime verification (see [46-audit-findings.md](docs/46-audit-findings.md)).
+**For joint review** · [Independent assessment of the merged source](docs/49-independent-assessment.md) covers the A20 clarification, partner selection, and recommended G0–G6 sequence (the staging fixture policy is now resolved in [00-canonical-baseline.md](docs/00-canonical-baseline.md)). Code fixes for 19 of 28 findings are deployed and smoke-verified on `gomadr.com` from `reconcile/canonical-baseline` (extended by `feature/dynamic-campaigns`; see [46-audit-findings.md](docs/46-audit-findings.md) and [47-phase-2-5-handoff.md](docs/47-phase-2-5-handoff.md)).
 
 ## Required reading for every change and handoff
 
@@ -69,7 +69,7 @@ Open SCCA → Weekly JSON to review and import draft records. The current-week r
 | Understand a local development | The hybrid shows an August 2026 SMART article with the original train image and dated context. News remains distinct from the lead. | Staff choose a current story and a review window before launch. Verify its image and source. |
 | Participate | Separate city comment and volunteer links appear before the calendar on mobile. The header offers search, nested navigation and Donate. | Confirm current action, volunteer intake, membership and renewal destinations with their owners. |
 | Track decisions | Up to four selected Site Core meetings can be displayed. The staging example shows three marked placeholders, an expandable weekly list and a public calendar exit. | Populate verified selections. Resolve unknown times and cancellations before relying on automated imports. |
-| Explore SCCA | Utility and footer links expose Board & Staff, History, Land Acknowledgment and Contact. The main menu preserves 25 links. | Review legacy headings and expired material. Approve historic placements individually. |
+| Explore SCCA | Utility and footer links expose Board & Staff, History, Land Acknowledgment and Contact. The main menu preserves 25 links. | Review legacy headings and expired material. Review historic placements individually. |
 | Give or contact staff | Donate renders the provider form without duplicate initialization in sampled sessions. Contact, Volunteer and Join Our Team rendered forms. | Verify delivery and follow-up only during an approved transaction test. No submissions were made. |
 
 The SMART feature, council instructions and portraits are staging examples from the approved design. The city is not presented as deciding the rail project. Production needs reviewed editorial assignments. No new live records, endorsements or deadlines were created.

@@ -76,7 +76,7 @@ Desktop: the approved `0.4.0-alpha.1` layout (`theme/scca-action/public.php` + `
 
 Below: active actions, compact issue directory, upcoming events, coalition initiatives and support; unique contextual updates and election guidance where relevant. Modules may be reordered/featured according to reviewed priorities, but weekly meetings and support routes remain accessible. Staff select reusable records with scheduling, expiration and validation; no custom homepage HTML, duplicate cards, autoplay or carousels. See [organizing hub](docs/07-organizing-hub-and-action-modules.md) for placement policy.
 
-Mobile: follow the same semantic task order, including actionable next steps and meetings early. Keep giving clearly discoverable in header/mobile navigation. Long titles, no image, no current weekly edition and expired actions must still look intentional.
+Mobile: follow the same semantic task order, including actionable next steps and meetings early. Keep giving clearly discoverable in header/mobile navigation. Long titles, no image, no current Working Edition and expired actions must still look intentional.
 
 ### Issue and campaign page: understand and act
 

@@ -23,8 +23,8 @@ Baseline **8989369 · Site Core and SCCA Action 0.4.0-alpha.1**. Current means p
 | Current | WordPress | Post and page storage, metadata, taxonomy assignments, media, publishing, roles, editor, options and templates. Core adds application-specific checks. |
 | Current | Site Core | Five public types, five internal organizing types, private batch journal, issue tags and location directory. Owns relationships, date rules and eligibility. |
 | Current | Site Core weekly importer | Staff-uploaded 0.1.0-draft, preview and matching, selected drafts, optional tag assignment, batch log and guarded undo. No scheduled meeting collection. |
-| Current | Site Core Command Center | Meeting operations, item approval, homepage settings, visitor preview, content shortcuts and setup. Older Activity hubs review still exists. |
-| Current | Site Core discovery | Place and issue filters, public item criteria, alert, upcoming and recent results, grouped meetings and approved partner work. |
+| Current | Site Core Command Center | 5-tab desk (`Meetings`, `Public preview`, `Homepage`, `Campaigns`, `Add & edit content`, plus staging-only `Staging setup`), Show in Hubs, campaign ordering & per-campaign modular layout, and `Weekly JSON`. Older Activity hubs review still exists. |
+| Current | Site Core discovery & Dynamic Campaigns | Place and issue filters, public item criteria, alert/upcoming/recent results, grouped meetings, consented partner work, Dynamic Campaigns Hub (`/campaigns/` + `single-scca_issue.php`), and automatic `Related campaign` sections (`scca_related_campaigns()`). |
 | Current | SCCA Action PHP theme | Responsive navigation, connected homepage, full hub, archives, details and fallback pages. Uses theme.json. Site Core supplies durable data. |
 | Current | Staff and external destinations | Staff supply official links, action URLs and donation or membership destinations. The theme can link out. Submission, payment and receipt handling belong to the destination. |
 | Internal | Site Core | Weekly editions, proposed placements and outcome records. Storage does not imply automated scheduling or a public decision feed. |
@@ -39,7 +39,7 @@ Baseline **8989369 · Site Core and SCCA Action 0.4.0-alpha.1**. Current means p
 | [41 · Priority and follow-up](41-phase-2-5-priority-deadlines-and-discovery.md) | Version the writer and reader together. Pilot staff queues, deadlines and overrides. Pass only verified public data to the theme. |
 | Automated feeds and EveryAction integrations | Validate each agency source, retry and duplicate rules before scheduling. Test provider embed, consent, accessibility, failure and fallback before enabling forms. |
 | Off-the-shelf services | Inventory hosting, caching, SEO, redirects, mail, security, backups and forms on the actual installation before selecting or replacing plugins. Earlier recommendations are conditional. |
-| Spanish-language delivery and production readiness | Preserve translatable labels and stable keys. Translation workflows remain future work. Verify production PHP and WordPress versions, redirects, real imagery, accessibility and clean package behavior before launch. Phase 3 remains undecided. |
+| Spanish-language delivery, Phase 3A/3B/4 and production readiness | Preserve translatable labels and stable keys. Post-cutover anti-rot Phase 3A / 3B / 4 roadmap is documented in [54-post-cutover-phase-3-4-blueprint.md](54-post-cutover-phase-3-4-blueprint.md) (deferred until after G0–G6 and production cutover). |
 
 The detailed Phase 2.5 tables below describe proposed additions. Everything from **Original recommended stack** onward is a historical planning baseline. Resolve discrepancies using the implementation inventory, source and audit findings above.
 

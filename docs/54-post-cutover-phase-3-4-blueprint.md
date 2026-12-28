@@ -60,7 +60,7 @@ Everything below builds incrementally on the **existing Site Core CPTs and Comma
   - `_scca_outcome_status` (`approved` | `amended` | `continued` | `rejected` | `withdrawn` | `awaiting` — strict enum; *time passing never auto-sets an outcome*)
   - `_scca_org_result` (existing — 1–2 sentence factual summary of the decision)
   - `_scca_org_source` (existing — HTTPS link to official minutes, video timestamp, or city recap)
-  - `_scca_outcome_next` (optional link to next meeting or active action if `continued`)
+  - `_scca_org_next` (existing — optional link to next meeting/item or active action if `continued`)
 - **Staff workflow:** Monday/Tuesday while prepping the weekly email, editor opens `Command Center → Meetings → Needs outcome`, records 3–4 outcomes (~5–10 minutes total), and clicks **"Copy weekly recap"** to paste into EveryAction.
 - **Tech needs:** Inline form inside `desk.php` using `admin_post_scca_outcome_save` with nonce, `edit_others_posts`, and optimistic snapshot check. Query bounded to watched meetings in the last 14 days (fast, no full-table scans).
 - **Pitfalls & mitigations:**
@@ -99,7 +99,7 @@ Everything below builds incrementally on the **existing Site Core CPTs and Comma
 *Goal: Introduce **read-only, fault-tolerant scheduled jobs** that save staff time and prevent silent link/feed rot — while keeping manual Weekly JSON upload as a permanent fallback.*
 
 ### 3B.1 · Weekly Link-Health Monitor Cron (`scca_link_health_cron`)
-- **What it does:** Runs once per week (via real server/host cron triggering WP-Cron, or an external GitHub Action calling a read-only check) to send throttled `HEAD` (fallback `GET`) requests to every URL stored on `scca_body` (comment URLs, agenda portals), `/representatives/` official finders, and active `scca_campaign` external links.
+- **What it does:** Runs once per week (via real server/host cron triggering WP-Cron, or an external GitHub Action calling a read-only check) to send throttled `HEAD` (fallback `GET`) requests to every URL stored on `scca_body` (comment URLs, agenda portals), `/representatives/` official finders, and active `scca_issue` (`_scca_issue_links` + `scca_campaigns` option) external links.
 - **Data model:** Stored in a single non-autoloaded option `scca_link_health` (`url_hash => [status_code, checked_gmt, consecutive_fails, last_error]`).
 - **Command Center reporting:** Displays a concise **"Link Health"** badge in `Command Center → Governing Bodies` and `Campaigns`:
   - `OK` (`200`–`399`)
@@ -176,7 +176,7 @@ Everything below builds incrementally on the **existing Site Core CPTs and Comma
 - **How to avoid the scorecard/maintenance trap:**
   - Anchor accountability strictly to **SCCA-followed Meetings to Watch outcomes** (`scca_outcome` with official minutes links) and **board-approved SCCA endorsement history** (tagged by election cycle, never auto-carried forward).
   - Defer numerical "environmental scorecards" until SCCA has at least 2 full years of documented `scca_outcome` coverage and a board-approved scoring rubric.
-- **Tech needs:** Cycle-tagged `scca_endorsement` or taxonomy on `scca_issue` / permanent office pages, explicit board-approval date metadata, and clear visual separation between *Official election resource*, *SCCA endorsement*, and *Historic result*.
+- **Tech needs:** Cycle-tagged `scca_issue` / permanent office pages (or a proposed Phase 4 `scca_endorsement` CPT if warranted by volume), explicit board-approval date metadata, and clear visual separation between *Official election resource*, *SCCA endorsement*, and *Historic result*.
 - **Benchmarks & exit criteria:**
   - Zero past endorsements automatically displayed as current without an explicit cycle match and board-approval date.
   - Every cited vote or decision links directly to an official government record.

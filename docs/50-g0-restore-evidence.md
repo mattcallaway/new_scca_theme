@@ -1,6 +1,6 @@
 # 50 | G0 private restore evidence
 
-**December 28, 2026 · G0 started and remains open.** The release maintainer rehearsed recovery from a local SCCA Updraft snapshot and checked the candidate on a disposable Windows setup. The project owner approved the G0 work and decisions in document 49. Review this evidence together before starting G1 code changes. The original Phase 2.5 features remain on hold.
+**Canonical baseline:** [00-canonical-baseline.md](00-canonical-baseline.md) · **December 28, 2026 · G0 restore evidence log.** The release maintainer rehearsed recovery from a local SCCA Updraft snapshot and checked the candidate on a disposable Windows setup. The project owner approved the G0 work and decisions in document 49 (staging fixture policy and post-cutover deferral of Phase 2.5 / Phase 3–4 are now locked in [00-canonical-baseline.md](00-canonical-baseline.md)).
 
 ## Candidate and snapshot
 

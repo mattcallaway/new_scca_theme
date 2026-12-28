@@ -1,5 +1,7 @@
 # 51 | G1 publication containment
 
+**Canonical baseline:** [00-canonical-baseline.md](00-canonical-baseline.md) — supersedes any earlier Phase 2.5 kickoff notes below (all Phase 2.5 / Phase 3–4 work is deferred until after production cutover; the 12 clean G1 files from this branch were ported onto `reconcile/canonical-baseline` → `feature/dynamic-campaigns`).
+
 This first G1 candidate covers the starter publisher and visual preview. The base is `2ed0051`, and the approved staging recovery evidence is in [PR #7](https://github.com/mattcallaway/new_scca_theme/pull/7). On December 28, 2026 the staging installation was updated from this candidate’s application code at [`f4ac46c`](https://github.com/mattcallaway/new_scca_theme/commit/f4ac46c754f5907ad583fe94eb562e6aac52012c). The test packages retain the 0.4.0-alpha.1 headers. The **clean Site Core ZIP** and **gomadr-marked SCCA Action ZIP** were installed on gomadr.com, and WordPress reported success for both replacements. The original installed package archives remain the code rollback inputs.
 
 | Finding | Candidate behavior | Remaining verification |
