@@ -1,5 +1,7 @@
 # 40 | Phase 2.5 — From agendas and meeting notes to verified decisions
 
+**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** The proposed weekly input in document 41 adds triage per appearance. It leaves the permanent ID, readable code and existing follow-up contract independent of changes in priority, assignment or time.
+
 **December 28, 2026 · Proposed integration map and data dictionary**  
 Companion to [Phase 2.5](39-phase-2-5-organizing-and-civic-participation.md) and [the connected alpha](37-connected-public-experience.md). Planning only. The proposed follow-up formats cannot be uploaded to the current plugin. All examples are fictional. This document contains no implementation or live records.
 
@@ -150,6 +152,12 @@ The register persists across editions. The index is a small export of that regis
 An authorized editor can download a **meeting index** by sitting, date range, body or edition. Include a register version, generation timestamp, coverage, permanent meeting and appearance IDs, readable codes, aliases, official numbers, section names, short official titles, agency file references, matter references and public source locators. Include an explicit indication of which items SCCA is following. Keep internal notes, credentials, personal contact information, draft strategy and unpublished commentary out of the export supplied to an external processor.
 
 Provide a second minimal observer version with meeting date, body, printed numbers, public titles and codes. An observer can select the meeting once and enter several notes by item number. A full index may be used only within its approved access boundary. A stale index can propose a link but cannot overrule a newer merge, withdrawal or correction.
+### Priority handoff between the agenda and the outcome
+
+During original extraction follow the [weekly generator instructions](30-edition-import.md#future-weekly-generator-instructions-for-020-draft). Keep rating changes out of identity and alias calculations. Provide internal task detail only to authorized staff. External matching indexes and observer sheets omit private ratings, reasons and due times.
+
+A follow-up entry’s existing `follow_up_due` is a proposed next staff check. It cannot replace a verified participation cutoff or an editor’s existing target. A note suggesting urgency opens review on the matched item. Keep unresolved work visible after the edition ends. A confirmed continuation preserves the matter link and the earlier rating in history. Require a fresh proposal for the new appearance.
+
 ## 6. Three ways to record what happened
 
 ### A. Official minutes or a recording

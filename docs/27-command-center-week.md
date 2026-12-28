@@ -1,5 +1,7 @@
 # 27 | A week at the Command Center
 
+**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** For the proposed day-to-day queue, show the earliest unresolved task and a separate view of priority 1 matters. Completing a review does not complete an outreach task. Waiting work needs a next check and stays discoverable across editions.
+
 December 27, 2026 · Proposed workflow, staffing and experiments · No changes to WordPress
 
 Read with [the original admin plan](09-wordpress-command-center.md), [source coverage](26-meeting-sources.md) and [the engineering handoff](../HANDOFF.md). Use the existing Command Center as the entrance. Resist adding another dashboard for each new feature.

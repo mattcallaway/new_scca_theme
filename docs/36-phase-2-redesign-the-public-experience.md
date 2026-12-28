@@ -1,5 +1,7 @@
 # 36 | Phase 2 — Redesign the public experience
 
+**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** Proposed presentation extension preserves composition A and existing lead controls. Add a compact verified deadline or explicitly approved SCCA priority link within a meeting. No new banner, numeric staff score or automatic placement. A method closing must not hide a different valid method.
+
 **Sonoma County Conservation Action · December 27, 2026 · Design and delivery plan for review**
 
 **Recommended direction.** Open with a decision people can understand. Keep the place and issue finder close to it. Give each action a responsible decision maker, an honest deadline and a route a person can actually use. Make SCCA's organizing work visible through real Sonoma County places, people and outcomes. Keep membership support within reach throughout the journey.

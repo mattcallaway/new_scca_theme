@@ -1,5 +1,7 @@
 # 35 | Phase 1 — Connect what we built
 
+**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** Proposed extension to §4.2 keeps eligibility before ranking. The optional scoped highlights and Closing soon view use verified channel cutoffs. Four marked meetings stay chronological, the full agenda retains official order and past results use decision dates. Sorting never widens a selection.
+
 **Sonoma County Conservation Action · December 27, 2026 · Planning proposal for review**
 
 This phase follows the signed-out review of gomadr.com and scconservationaction.org. It is a new integration phase after the Command Center release. The earlier Stage 1 organizing foundation stays in place. Decisions below are recommended defaults until accepted. This document authorizes no implementation, publishing, setup, deployment or live data changes.

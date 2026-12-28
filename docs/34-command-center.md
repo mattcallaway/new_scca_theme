@@ -1,5 +1,7 @@
 # Meeting controls and homepage editing
 
+**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** Proposed desk extension only. Add Due next and Organizing priorities to the existing Meetings view. The current release has no triage fields.
+
 December 27, 2026 · Site Core 0.3.0-alpha.4 · staging candidate
 
 ## Update gomadr.com
@@ -32,6 +34,14 @@ The dedicated demo actions require both site URLs to use gomadr.com or www.gomad
 For several meetings, check rows, choose an action and use **Review selected**. All on page selects up to 20 meetings. Check the skipped list. The confirmation affects every listed change. To narrow it, cancel and select fewer meetings. Private, password-protected, future-publication and editorially restricted records require separate attention. Confirm cancellations, changes and held meetings individually. Past meetings can supply historical activity even after leaving upcoming decisions.
 
 If an issue picker is empty, check assigned tags on the agenda item itself. If a place is missing, check the meeting’s SCCA location or governing body jurisdiction. Use **SCCA → Activity hubs** for details. See [public selection rules](33-activity-hubs.md) and [weekly import](32-weekly-uploader.md).
+
+## Proposed follow-up workflow after the versioned importer ships
+
+1. Open Due next and clear safety exceptions. Check time-sensitive actions even if a writer suggested Monitor. Verify the official cutoff for each method separately.
+2. Open Organizing priorities and assign unresolved 1s. Confirm or edit the proposed rating, next task, review time and completion target. Record deliberate overrides.
+3. Preview the public selection and check the actual destination. A private rating alone never adds a homepage meeting, publishes an item or earns a public label.
+4. Complete the review independently from the task. Set the next check when waiting. After the hearing, attach notes and outcomes to the same item and reassess any later appearance.
+5. Review unassigned, unrated, overdue and awaiting-minutes counts across previous weeks. Use the [queue and sorting rules](41-phase-2-5-priority-deadlines-and-discovery.md#6-command-center-design-for-a-growing-archive) to find work outside the current edition.
 
 ## Other tabs
 

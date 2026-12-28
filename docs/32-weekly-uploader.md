@@ -1,5 +1,7 @@
 # Stage 2 | Weekly JSON uploader
 
+**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** The existing reader described below accepts only 0.1.0-draft. A future reader must dispatch by version before validation and retain the legacy path. The proposed 0.2.0-draft requires agenda-item triage. Show counts by suggested priority, short notice, missed targets and conflicts in preview. A changed recommendation is a field-level review against the same item. Never reset staff edits or public approvals by reimport.
+
 December 27, 2026 · Site Core 0.3.0-alpha.2 · Test candidate
 
 [Plugin ZIP](../dist/scca-site-core-0.3.0-alpha.2.zip) · [JSON Schema](../plugins/scca-site-core/companion.schema.json) · [Record model](31-organizing-foundation.md) · [Editorial plan](30-edition-import.md)

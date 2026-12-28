@@ -1,5 +1,7 @@
 # Sonoma County Conservation Action | Engineering handoff
 
+**December 28, 2026 · [Phase 2.5 priority and timing plan](docs/41-phase-2-5-priority-deadlines-and-discovery.md).** Read document 41 before changing the weekly writer, parser, staff queue or public ranking. First rehearse a priority 3 due today and a priority 1 due next week. Preserve legacy imports and existing identity keys. Keep staff overrides separate from original values and require independent verification for public cutoffs. The new triage object is a proposal. Do not send it to the current ZIPs. Run the 21 additional cases before enabling the new producer.
+
 ## Start here · December 28, 2026 · Phase 2.5 planning
 
 Read [the Phase 2.5 implementation plan](docs/39-phase-2-5-organizing-and-civic-participation.md), [technical map](docs/11-technical-map.md) and [decision register](docs/05-roadmap-and-decisions.md). [The organizing ideas](docs/38-organizing-and-elections-ideas.md) explain the longer-term direction. Phase 3 is undecided. The new examples, fields and checks are proposals. No schema change, deployment, paid service or automatic contact is authorized by these documents.

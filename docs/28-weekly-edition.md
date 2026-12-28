@@ -1,5 +1,7 @@
 # 28 | One week, several ways to use it
 
+**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** The future weekly workflow rates each appearance before rendering the email. Carry the absolute staff review and completion proposals through editing. Time-sensitive public instructions need a source and independent review. See [writer instructions](30-edition-import.md#what-to-ask-the-weekly-writer-for).
+
 December 27, 2026 · Proposed editorial workflow and pilot · No email sent or scheduled
 
 [Coverage and imports](26-meeting-sources.md) · [Staff walkthrough](27-command-center-week.md) · [Earlier organizing plan](07-organizing-hub-and-action-modules.md)

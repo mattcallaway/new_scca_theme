@@ -1,5 +1,7 @@
 # 29 | From “Where do I speak?” to “What should I say?”
 
+**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** The proposed public ranking first applies the existing scope and eligibility rules. Highlight only verified participation windows and staff-approved emphasis. A private priority, elapsed staff task or strategic issue label cannot authorize a public action.
+
 December 27, 2026 · Proposed homepage and staff workflow · No implementation
 
 [Current homepage](../theme/scca-action/front-page.php) · [Slot settings](../plugins/scca-site-core/hybrid.php) · [Weekly edition](28-weekly-edition.md) · [Companion file](30-edition-import.md)

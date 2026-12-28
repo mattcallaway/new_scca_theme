@@ -1,5 +1,7 @@
 # 31 | Stage 1 — organizing records
 
+**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** Priority belongs to an appearance. A strategic issue can have its own review date. Preserve permanent and legacy keys through every rating change. Store staff overrides separately from the structured relationship save path to avoid deleting omitted metadata.
+
 December 27, 2026 · Site Core 0.3.0-alpha.1 · Local testing only
 
 [Installable plugin ZIP](../dist/scca-site-core-0.3.0-alpha.1.zip) · [Weekly import proposal](30-edition-import.md) · [Local action proposal](29-local-action.md)

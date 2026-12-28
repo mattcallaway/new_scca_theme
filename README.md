@@ -1,5 +1,7 @@
 # Sonoma County Conservation Action | WordPress redevelopment
 
+**December 28, 2026 · [Phase 2.5 priority and timing plan](docs/41-phase-2-5-priority-deadlines-and-discovery.md).** The proposed weekly writer and importer contract gives every agenda item a suggested 1–3 priority, staff task and review time. Public cutoffs require separate evidence. See the [writer instructions](docs/30-edition-import.md#what-to-ask-the-weekly-writer-for) and [minutes workflow](docs/40-phase-2-5-agenda-minutes-notes-and-decisions.md). Continue using 0.1.0-draft with the current uploader. No release change.
+
 ## Next review · Phase 2.5 · December 28, 2026
 
 [Organizing and civic participation plan](docs/39-phase-2-5-organizing-and-civic-participation.md) · [Technical map](docs/11-technical-map.md) · [Engineering handoff](HANDOFF.md) · [Original discussion](docs/38-organizing-and-elections-ideas.md)

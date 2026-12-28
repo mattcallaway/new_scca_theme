@@ -1,5 +1,7 @@
 # 39 | Phase 2.5 — Organizing and civic participation
 
+**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** Companion to §§4–8. Use [agenda identity and outcomes](40-phase-2-5-agenda-minutes-notes-and-decisions.md) with the proposed writer triage fields, staff review queue and public method cutoffs. Extend the two-cycle pilot with the 21 checks in document 41. No runtime changes.
+
 **December 28, 2026 · Implementation plan for review · No production or staging changes**
 
 [Current paired alpha](37-connected-public-experience.md) · [Ideas behind this plan](38-organizing-and-elections-ideas.md) · [Technical map](11-technical-map.md) · [Phase 1 rules](35-phase-1-connect-what-we-built.md) · [Phase 2 design](36-phase-2-redesign-the-public-experience.md)

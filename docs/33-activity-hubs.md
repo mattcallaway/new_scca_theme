@@ -1,5 +1,7 @@
 # Activity hubs | Find what is happening here
 
+**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** Proposed hub additions include SCCA priorities, Closing soon and Decisions views. Apply place and topic to the same approved appearance before sorting and pagination. Expose only reviewed emphasis and verified channel deadlines. Retain the default chronology and the existing scoped return path.
+
 December 27, 2026 · Test candidate · No deployment
 
 [Site Core 0.3.0-alpha.3](../dist/scca-site-core-0.3.0-alpha.3.zip) · [SCCA Action 0.3.0-alpha.1.13 for gomadr.com](../dist/scca-action-gomadr-0.3.0-alpha.1.13.zip)

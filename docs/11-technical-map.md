@@ -1,5 +1,7 @@
 # 11 | Technical map for the SCCA organizing hub
 
+**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** The proposed versioned weekly reader belongs in Site Core alongside separate imported suggestions, staff overrides, task history, evidence and method-specific cutoff checks. The desk owns private queues and sorting. The PHP theme receives a narrow, already eligible public result. Never calculate public urgency from an internal due date. Benchmark batched queries before introducing a secondary lookup index. No additional service or scheduler required.
+
 ## Current implementation and Phase 2.5 · December 28, 2026
 
 [Alpha release evidence](37-connected-public-experience.md) · [Phase 2.5 plan and examples](39-phase-2-5-organizing-and-civic-participation.md) · [Earlier discussion](38-organizing-and-elections-ideas.md)

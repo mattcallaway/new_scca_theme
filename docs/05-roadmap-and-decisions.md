@@ -1,5 +1,7 @@
 # 05 | Planning roadmap, decision register and acceptance gates
 
+**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** Proposed decision for rehearsal — 1 is highest. Separate issue strategy from individual appearance priority. Use two desk views for imminent work and important unresolved matters. Keep the first four marked meetings chronological. Validate 4/24/72-hour staff review defaults over two weekly cycles. No release or scope change to Phase 3.
+
 ## December 28, 2026 · Phase 2.5 planning decisions
 
 [Detailed pilot, sequence and acceptance matrix](39-phase-2-5-organizing-and-civic-participation.md) · [Technical map](11-technical-map.md)

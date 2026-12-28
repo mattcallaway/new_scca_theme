@@ -1,5 +1,7 @@
 # 30 | Let the weekly email bring its own website draft
 
+**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** The proposed writer extension below applies only to a future compatible reader. The current uploader requires 0.1.0-draft and rejects the extra triage object.
+
 December 27, 2026 · Proposed companion JSON agreement and rehearsal · No executable code or live import
 
 [Local action experience](29-local-action.md) · [Source checks](26-meeting-sources.md) · [Weekly edition](28-weekly-edition.md)
@@ -15,6 +17,20 @@ Avoid asking a second model to reconstruct records by reading formatted email. H
 Suggested addition to the existing weekly instructions:
 
 > Alongside the normal email, produce one companion JSON file for the same Pacific week and revision. Include reviewed jurisdiction coverage, the meetings used and each selected item with its official evidence. Use the supplied directory identifiers when available. Preserve item numbering, factual Issue Summary and Why it matters from the email. For each selected agenda item, include an `issue_tags` list using the supplied SCCA tag directory. Use an empty list when no tag fits and flag the item for staff review. Add a short web title and optional draft talking points. Distinguish verified facts from proposed advocacy. Identify gaps and changed sources. Leave unsupported facts unknown. Never invent meeting IDs, times, voting stages, positions, recipients, comment methods or deadlines. Include no personal data, CRM tokens, HTML, scripts, credentials or internal strategy. Reconcile the item counts, dates, numbers and links across both outputs. Flag differences for review.
+
+### Future weekly generator instructions for 0.2.0-draft
+
+Append this block to the writer instructions above **only when the receiving site explicitly supports the proposed version**. Use [the complete field dictionary and example](41-phase-2-5-priority-deadlines-and-discovery.md#3-proposed-weekly-input-contract). For current uploads keep the old JSON exact. Editors can rehearse the triage recommendations in a separate worksheet using the item reference.
+
+> For every processed agenda item supply one triage object. Use integer priority 1 for an organizing priority, 2 for active follow-up or 3 for monitoring. Give a short priority_reason tied to the decision’s consequence. Use the supplied SCCA priorities as context. Do not assume an organizational position. A routine item with a near deadline may still be a 3.
+>
+> Select one next_task and describe completion in task_note. Starting from the supplied preparation timestamp, propose review_by within 4, 24 or 72 elapsed hours respectively, earlier when needed. Set act_by for the staff task when appropriate. Explain the lead time in timing_reason. Use absolute Pacific timestamps with the correct UTC offset. When timing cannot be established, use null and flag timing_unknown. Flag short_notice when the useful preparation window has already narrowed or passed. Never change a source date to make it appear current.
+>
+> In deadlines, list each documented participation method separately. For each give the method, precision, at and on values, source_url, locator, source_text and applies_to. Preserve conditional rules and date-only evidence without inventing an hour. Leave deadlines empty if none are documented. Use flags for missing evidence, uncertainty or conflicts. Never turn an internal target, meeting start or generic agency contact into a public deadline.
+>
+> Reconcile item references, agenda numbers and tags with the original inventory. Preserve identity through corrections. Before returning the file, check every item for required triage fields, count the ratings and list timing gaps by item reference in a separate editor summary. Keep private ratings, task instructions and review flags out of public email copy. Leave publication and verification to SCCA staff.
+
+### Original companion agreement
 
 The agreement below defines the information to carry. A formal schema and sample files belong to a later implementation step.
 
