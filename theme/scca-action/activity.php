@@ -173,7 +173,7 @@ function sca_hub_full(){
     }
     echo '</div><aside><h2>Keep exploring</h2>';
     if ($s['place']) echo '<a href="'.esc_url(scca_activity_url($s['place'])).'">All '.esc_html(scca_jurisdictions()[$s['place']]).' activity</a>';
-    if ($s['topic']) echo '<a href="'.esc_url(scca_activity_url('',$s['topic'])).'">'.esc_html(sca_topic_label($s['topic'],scca_activity_data()['topics'][$s['topic']])).' across the county</a>';
+    if ($s['topic'] && $s['place']) echo '<a href="'.esc_url(scca_activity_url('',$s['topic'])).'">'.esc_html(sca_topic_label($s['topic'],scca_activity_data()['topics'][$s['topic']])).' across the county</a>';
     echo '<a href="'.esc_url(scca_activity_url()).'">All places and issues</a>';
     if ($cal=sca_local_page_url('city-county-board-calendar')) echo '<a href="'.esc_url($cal).'">Full calendar · all issues →</a>';
     if ($join=sca_local_page_url('get-involved')) echo '<a href="'.esc_url($join).'">Volunteer with SCCA →</a>';

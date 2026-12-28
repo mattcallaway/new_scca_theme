@@ -432,7 +432,7 @@ function scca_campaigns_settings() {
                 <td><input type="number" min="1" max="99" style="width:64px" name="order[<?php echo (int)$iid; ?>]" value="<?php echo (int)$pos; ?>"></td>
                 <td><strong><?php echo esc_html($issue->post_title); ?></strong></td>
                 <td><?php echo esc_html($counts); ?></td>
-                <td><a class="desk-btn" href="<?php echo esc_url(scca_desk_url(['tab'=>'campaigns','campaign'=>$iid])); ?>">Customize page →</a> <a href="<?php echo esc_url(get_edit_post_link($iid)); ?>">Edit text</a></td>
+                <td style="white-space:nowrap"><a class="desk-btn" href="<?php echo esc_url(scca_desk_url(['tab'=>'campaigns','campaign'=>$iid])); ?>">Customize page →</a> <a href="<?php echo esc_url(get_edit_post_link($iid)); ?>">Edit text</a></td>
             </tr>
         <?php endforeach; ?>
         </tbody>

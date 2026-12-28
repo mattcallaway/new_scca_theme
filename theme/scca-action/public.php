@@ -24,7 +24,8 @@ function sca_route($label,$slug=''){
     return $slug?sca_local_page_url($slug):'';
 }
 function sca_utilities(){
-    foreach (['News'=>'news','Elections'=>'elections','Contact Us'=>'contact-us'] as $name=>$slug)
+    sca_link_to(sca_local_page_url('news')?:sca_route('News','news'),'News');
+    foreach (['Elections'=>'elections','Contact Us'=>'contact-us'] as $name=>$slug)
         sca_link_to(sca_route($name,$slug),$name);
     sca_support('join');
 }
@@ -37,7 +38,11 @@ function sca_task_nav(){
             'SCCA meeting archive'=>get_post_type_archive_link('scca_meeting'),
             'Find by place'=>$home.'#local-finder']],
         'Issues'=>[scca_activity_url(),['Issue background'=>get_post_type_archive_link('scca_issue')]],
-        'Campaigns'=>[sca_route('Campaigns','campaigns')?:get_post_type_archive_link('scca_issue'),[]],
+        'Campaigns'=>[sca_route('Campaigns','campaigns')?:get_post_type_archive_link('scca_issue'),function_exists('scca_campaigns_data')?(function(){
+            $sub=[];
+            foreach (scca_campaigns_data()['modules'] as $mod) $sub[$mod['post']->post_title]=get_permalink($mod['post']->ID);
+            return $sub;
+        })():[]],
         'Get Involved'=>[sca_route('Get Involved','get-involved')?:get_post_type_archive_link('scca_event'),[
             'Events'=>sca_route('Events','events')?:get_post_type_archive_link('scca_event'),
             'Coalitions'=>sca_route('Coalitions','resources/coalitions'),

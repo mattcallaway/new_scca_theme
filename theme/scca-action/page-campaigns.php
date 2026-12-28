@@ -19,7 +19,7 @@ $scope=$bundle['scope'];
     <?php if (count($modules)>1): ?>
         <nav class="campaigns-jump" aria-label="Active campaigns">
             <?php foreach ($modules as $mod): $p=$mod['post']; ?>
-                <a href="#campaign-<?php echo esc_attr($p->post_name ?: $p->ID); ?>"><?php echo esc_html($p->post_title); ?> ↓</a>
+                <a href="#campaign-<?php echo esc_attr($p->post_name ?: $p->ID); ?>"><?php echo esc_html($p->post_title); ?>&nbsp;↓</a>
             <?php endforeach; ?>
         </nav>
     <?php endif; ?>

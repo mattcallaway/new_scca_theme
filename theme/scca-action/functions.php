@@ -4,6 +4,7 @@ add_action('after_setup_theme',function(){
     foreach(['title-tag','post-thumbnails','responsive-embeds','wp-block-styles','align-wide','custom-logo','automatic-feed-links'] as $support)add_theme_support($support);
     register_nav_menu('primary','Primary navigation');
 });
+add_filter('get_the_archive_title_prefix','__return_empty_string');
 add_action('wp_enqueue_scripts',function(){
     wp_enqueue_style('scca-action',get_stylesheet_uri(),[],wp_get_theme()->get('Version'));
     wp_enqueue_style("scca-hybrid",get_theme_file_uri("hybrid.css"),["scca-action"],wp_get_theme()->get("Version"));
