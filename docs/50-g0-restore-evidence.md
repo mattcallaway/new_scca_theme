@@ -55,7 +55,17 @@ The project owner confirmed gomadr.com as the test and recovery server. Producti
 3. Confirm the installed versions and both gomadr.com URLs. In SCCA → Meetings, reconcile the same three ordered homepage IDs. In SCCA → Import weekly JSON, reconcile the same two completed journals. Compare the lead, slots and placeholder switch. Verify the expected meeting links and agenda anchors on staging. Use the private baseline for record-level comparison. Re-importing the weekly fixtures would create a different recovery path and is unnecessary for restoring the verified journals.
 4. Record expected versus actual results in this checkpoint and retain the rollback path until validation is complete. Review any differences before reopening scheduled integrations or proceeding to G1.
 
-**Status.** Archive verification for the current staging editorial state passed. The dashboard remained operational during the check. An overwrite and post-restore smoke test on gomadr.com have not been performed. G0 remains open for the coordinated recovery rehearsal and review. G1 code changes remain on hold.
+## Staging recovery rehearsal · December 28, 2026
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Rollback snapshot | PASS | UpdraftPlus created the December 28 04:50 Pacific database-only backup before the overwrite. A private copy loaded offline and matched the approved baseline for the selected meetings, both completed batches and homepage controls. |
+| Database-only restore on gomadr.com | PASS | UpdraftPlus identified the December 27 20:27 Pacific archive as a gomadr.com WordPress 7.2 backup. Only Database was selected. The wizard reported a successful restore. The administrator signed back in after the session ended. |
+| Meetings to Watch | PASS | The three selected meeting IDs and their order match the pre-restore baseline. Command Center still shows All 20, Active 13, Paused 7, Homepage 3, Past 7 and Demo 10. |
+| Weekly JSON | PASS | Both completed batch IDs, scopes, states and timestamps match the baseline. |
+| Homepage | PASS | The configured lead, all seven slot IDs and the Lorem ipsum setting match the baseline. |
+
+The approved database recovery rehearsal passed. Production media was excluded from the comparison at the project owner's direction. The separate 320 px browser failure, full reference inventory, external-feed and cache behavior, and intended production runtime compatibility remain open. The project owner authorized proceeding with G1. G1 sign-off still requires the exposure and no-write matrix.
 
 [Engineering handoff](../HANDOFF.md) · [Gate criteria](47-phase-2-5-handoff.md) · [Independent assessment](49-independent-assessment.md) · [Restored-site acceptance issue #4](https://github.com/mattcallaway/new_scca_theme/issues/4)
 
