@@ -109,3 +109,8 @@ The user-approved gomadr.com fixture visibility policy and two-state staging mat
 ## G1 closeout and Phase 2.5 preparatory track · December 28
 
 See [51 residual case matrix](51-g1-publication-containment.md#outstanding-g1-evidence-in-execution-order). All eight source/test changes were already pushed and the four package hashes verified. Latest user direction authorizes beginning Phase 2.5. Proceed with a separate draft branch for planning, synthetic editorial rehearsal and offline-only checks; **no new runtime readers, persisted state, writers, schema or live collection/deployment** while activation hold remains. No gate score, release pair or wire version changes. Continue G0–G6 in the stated order. The gomadr.com public fixture policy stands; do not treat visible, labeled demos as failures. G1 residual evidence remains required.
+
+
+## Phase 2.5 preparatory kickoff · December 28, 2026
+
+See [52 · source-to-editor rehearsal](52-phase-2-5-kickoff.md). User directed beginning Phase 2.5 alongside open stabilization work. Separate draft branch, no runtime activation. Offline fictional observation comparison is tested (10 cases); manual source and editorial rehearsal, gate review and all original runtime acceptance cases remain NOT TESTED. Current source revision deployed 9aa3667, release pair 0.4.0-alpha.1, Weekly JSON 0.1.0-draft, 0/7 sign-offs.

@@ -303,3 +303,8 @@ Have each editor complete the weekly workflow without developer help. Record bas
 **Rollback rehearsal.** Before enabling anything, save both prior packages, relevant settings, record counts and a database snapshot. Disable dependent modules in reverse order, clear caches and check the original email URL, scoped home, partner directory, public archive, donation and desk. Pause actions that rely on a newer closure rule before reverting code. Restore the earlier theme first and matching core second. Keep added metadata dormant. Recover a database only when a data change actually needs reversal and reconcile intervening edits. Repeat baseline checks and attach the result to the acceptance issue.
 
 **Decision meeting.** Bring the two weekly recaps, acceptance log, unresolved blockers, staffing estimate, partner feedback and coverage gaps. Choose to maintain the small pilot, extend to another jurisdiction, revisit an unsuccessful workflow or scope a later project. Neither a successful import nor a good-looking homepage alone is a reason to begin Phase 3.
+
+
+## Phase 2.5 preparatory kickoff · December 28, 2026
+
+See [52 · source-to-editor rehearsal](52-phase-2-5-kickoff.md). User directed beginning Phase 2.5 alongside open stabilization work. Separate draft branch, no runtime activation. Offline fictional observation comparison is tested (10 cases); manual source and editorial rehearsal, gate review and all original runtime acceptance cases remain NOT TESTED. Current source revision deployed 9aa3667, release pair 0.4.0-alpha.1, Weekly JSON 0.1.0-draft, 0/7 sign-offs.

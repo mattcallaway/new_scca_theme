@@ -274,3 +274,8 @@ Rollback in reverse order. Disable public highlighting first, preserve safety cl
 | T21 | Existing ten-place by nine-topic demo, large archive and warm cache | Same 90 scoped intersections on the unchanged demo, correct date transitions, no per-row archive scan. |
 
 **Decision for the first rehearsal:** trial priority 1 as highest, the 4/24/72-hour review windows, separate completion targets and independently verified public cutoffs. Confirm or adjust them with real editorial workload. No automatic escalation into an SCCA position or public advocacy request.
+
+
+## Phase 2.5 preparatory kickoff · December 28, 2026
+
+See [52 · source-to-editor rehearsal](52-phase-2-5-kickoff.md). User directed beginning Phase 2.5 alongside open stabilization work. Separate draft branch, no runtime activation. Offline fictional observation comparison is tested (10 cases); manual source and editorial rehearsal, gate review and all original runtime acceptance cases remain NOT TESTED. Current source revision deployed 9aa3667, release pair 0.4.0-alpha.1, Weekly JSON 0.1.0-draft, 0/7 sign-offs.
