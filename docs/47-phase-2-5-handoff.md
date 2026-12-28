@@ -14,7 +14,7 @@ Baseline [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301
 
 | Gate | Accountable role | Required evidence | Current status |
 | --- | --- | --- | --- |
-| G0 · Freeze and restore | Release maintainer | Baseline, offline checks, verified restore, installed inventory | NOT TESTED on current staging · legacy restore evidence recorded |
+| G0 · Freeze and restore | Release maintainer | Baseline, offline checks, verified restore, installed inventory | Staging recovery PASS · remaining verification in 50 |
 | G1 · Contain publication | Core and release maintainers | A01, A24, A25 and exposure matrix | NEEDS FIX |
 | G2 · Preserve records | Import and desk maintainers | A02–A04, A17–A20, A28 and fault rehearsals | NEEDS FIX |
 | G3 · Reconcile meanings | Editor and Core maintainer | A06–A10, A21–A23, A26 and eligibility matrix | NEEDS FIX |
@@ -96,7 +96,7 @@ Use one evidence row per case. Store private reports outside Git.
 
 | Gate and case | Candidate and environment | Owner and Pacific time | Fixture and expected result | Actual and evidence | Status and retest |
 | --- | --- | --- | --- | --- | --- |
-| G0 restore | 2ed0051 · private local copies | Release maintainer · December 28, 2026 Pacific | Compare two independent restores and boot the candidate | Both legacy copies matched by database and file checksums, and the candidate booted read-only. See the [checkpoint](50-g0-restore-evidence.md) for the browser failure and current-snapshot gaps. | PASS for legacy parity and boot |
+| G0 restore | 2ed0051 · gomadr.com | Release maintainer · December 28, 2026 Pacific | Capture rollback, restore the verified staging database and compare the selected records | UpdraftPlus reported success. Three homepage selections, both completed batches and homepage settings matched. See the [checkpoint](50-g0-restore-evidence.md). | PASS |
 
 ## Future work after sign-off
 
