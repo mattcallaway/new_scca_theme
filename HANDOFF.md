@@ -8,6 +8,8 @@
 
 **For joint review** · [Independent assessment of the merged source](docs/49-independent-assessment.md) covers the A20 clarification, unresolved staging policy, partner selection and recommended G0–G6 sequence. All findings remain open.
 
+**G0 evidence for joint review** · [Private restore checkpoint](docs/50-g0-restore-evidence.md). The December 27 snapshot and candidate checks establish partial recovery evidence. G0 remains open. Review this checkpoint before G1 code changes.
+
 ## Required reading for every change and handoff
 
 Read the [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md), [audit findings](docs/46-audit-findings.md), [gate record](docs/47-phase-2-5-handoff.md) and [reader and writer contracts](docs/48-integration-contracts.md) before planning, coding or handing off work.

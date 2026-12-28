@@ -6,13 +6,15 @@ Read [the full 28-finding handoff](../HANDOFF.md#full-audit-record-for-the-next-
 
 Baseline [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) · 0.4.0-alpha.1 pair · 0.1.0-draft input · December 28, 2026. This is a remediation plan. The thresholds below are proposed engineering acceptance criteria adopted for this handoff. They are not measured performance claims.
 
-[Independent assessment for joint review](49-independent-assessment.md) · Read before G0. Resolve the staging fixture policy before mutation rehearsals. The assessment changes no acceptance thresholds or sign-offs.
+[Independent assessment for joint review](49-independent-assessment.md) · Read before G0. The project owner designated gomadr.com as the staging test server. Use synthetic database fixtures only under conditions that isolate test effects. The assessment changes no acceptance thresholds or sign-offs.
+
+[G0 private restore evidence](50-g0-restore-evidence.md) records partial recovery and outstanding checks. Review the evidence before G1 code changes.
 
 ## Work order and scorecard
 
 | Gate | Accountable role | Required evidence | Current status |
 | --- | --- | --- | --- |
-| G0 · Freeze and restore | Release maintainer | Baseline, offline checks, verified restore, installed inventory | NOT TESTED on restored host |
+| G0 · Freeze and restore | Release maintainer | Baseline, offline checks, verified restore, installed inventory | Staging recovery PASS · remaining verification in 50 |
 | G1 · Contain publication | Core and release maintainers | A01, A24, A25 and exposure matrix | NEEDS FIX |
 | G2 · Preserve records | Import and desk maintainers | A02–A04, A17–A20, A28 and fault rehearsals | NEEDS FIX |
 | G3 · Reconcile meanings | Editor and Core maintainer | A06–A10, A21–A23, A26 and eligibility matrix | NEEDS FIX |
@@ -37,7 +39,7 @@ Baseline [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301
 ## G0 · Establish a reproducible baseline
 
 1. Record commit, both ZIP digests and headers, PHP, WordPress, database, site timezone, theme, active plugins, snippets, cron, cache layers, permalink settings, menus, roles and calendar provider. Compare declared floors to actual staging and intended production. Test supported combinations and explicitly settle any missing production version.
-2. Create a disposable private restore with outbound mail, payments, provider forms and scheduled external writes disabled. Store backups privately. Prove recovery on another clean copy by comparing counts per type and status, sample record IDs, parent links, active settings, term assignments, uploads and original meeting anchors. Require zero unexplained differences.
+2. Use gomadr.com as the staging test server. Record the private backups and replay steps needed to restore the working staging state, including the current theme and plugin ZIPs. Prove recovery in a coordinated staging rehearsal by comparing counts per type and status, sample record IDs, parent links, active settings, term assignments, uploads and original meeting anchors. Require zero unexplained differences. Disable outbound mail, payments, provider submissions and scheduled external writes during any recovery or mutation rehearsal that could trigger them.
 3. Run the [verification routes](42-codebase-map.md#verification-routes) and record expected versus actual results. Include PHP lint, standalone home selection, disposable WordPress checks, browser suite, clean package checks and staging isolation. The browser harness requires its own loopback fixtures. Never run destructive fixtures against a shared installation.
 4. Complete the [read-only orphan review](46-audit-findings.md#read-only-orphan-check-for-a-staging-copy) before repair. Recount after each repair. Keep IDs and evidence with private staff records. Require an owner and disposition for every exception and zero unexplained broken active links before G6.
 
@@ -94,7 +96,7 @@ Use one evidence row per case. Store private reports outside Git.
 
 | Gate and case | Candidate and environment | Owner and Pacific time | Fixture and expected result | Actual and evidence | Status and retest |
 | --- | --- | --- | --- | --- | --- |
-| G0 restore | Pending | Unassigned | Compare private snapshot | No restored-host evidence yet | NOT TESTED |
+| G0 restore | 2ed0051 · gomadr.com | Release maintainer · December 28, 2026 Pacific | Capture rollback, restore the verified staging database and compare the selected records | UpdraftPlus reported success. Three homepage selections, both completed batches and homepage settings matched. See the [checkpoint](50-g0-restore-evidence.md). | PASS |
 
 ## Future work after sign-off
 
