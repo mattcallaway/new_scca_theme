@@ -6,7 +6,7 @@ Read [the full 28-finding handoff](../HANDOFF.md#full-audit-record-for-the-next-
 
 Baseline [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) · 0.4.0-alpha.1 pair · 0.1.0-draft input · December 28, 2026. This is a remediation plan. The thresholds below are proposed engineering acceptance criteria adopted for this handoff. They are not measured performance claims.
 
-[Independent assessment for joint review](49-independent-assessment.md) · Read before G0. Resolve the staging fixture policy before mutation rehearsals. The assessment changes no acceptance thresholds or sign-offs.
+[Independent assessment for joint review](49-independent-assessment.md) · Read before G0. Use synthetic database fixtures only on disposable private copies as approved for G0. The assessment changes no acceptance thresholds or sign-offs.
 
 [G0 private restore evidence](50-g0-restore-evidence.md) records partial recovery and outstanding checks. Review the evidence before G1 code changes.
 
@@ -14,7 +14,7 @@ Baseline [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301
 
 | Gate | Accountable role | Required evidence | Current status |
 | --- | --- | --- | --- |
-| G0 · Freeze and restore | Release maintainer | Baseline, offline checks, verified restore, installed inventory | IN PROGRESS · partial evidence, no sign-off |
+| G0 · Freeze and restore | Release maintainer | Baseline, offline checks, verified restore, installed inventory | NOT TESTED on current staging · legacy restore evidence recorded |
 | G1 · Contain publication | Core and release maintainers | A01, A24, A25 and exposure matrix | NEEDS FIX |
 | G2 · Preserve records | Import and desk maintainers | A02–A04, A17–A20, A28 and fault rehearsals | NEEDS FIX |
 | G3 · Reconcile meanings | Editor and Core maintainer | A06–A10, A21–A23, A26 and eligibility matrix | NEEDS FIX |
@@ -96,7 +96,7 @@ Use one evidence row per case. Store private reports outside Git.
 
 | Gate and case | Candidate and environment | Owner and Pacific time | Fixture and expected result | Actual and evidence | Status and retest |
 | --- | --- | --- | --- | --- | --- |
-| G0 restore | 2ed0051 · private local copies | Release maintainer · December 28, 2026 Pacific | Compare two independent restores and boot the candidate | Database parity and read-only boot passed. See the [checkpoint](50-g0-restore-evidence.md) for the full record and remaining work. | G0 open |
+| G0 restore | 2ed0051 · private local copies | Release maintainer · December 28, 2026 Pacific | Compare two independent restores and boot the candidate | Both legacy copies matched by database and file checksums, and the candidate booted read-only. See the [checkpoint](50-g0-restore-evidence.md) for the browser failure and current-snapshot gaps. | PASS for legacy parity and boot |
 
 ## Future work after sign-off
 
