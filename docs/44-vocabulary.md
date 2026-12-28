@@ -61,6 +61,7 @@ Every key below is shown in full. `scca_info($id,$key)` prepends `_scca_` and ca
 | `_scca_note` | Private staff annotation | Keep separate from public why and item draft points. |
 | `_scca_credit`, `_scca_original` | Page/post headline attribution and legacy news target | Credit has no identified current front-page reader. Original participates in archive exclusion. |
 | `_scca_sample` | Legacy sample marker | Title, visibility and cleanup logic. Different from recognized synthetic weekly keys. |
+| `_scca_issue_links` | Per-issue curated external links (`scca_issue`) | Up to 6 sanitized `{label, url, note}` HTTPS rows rendered on `/campaigns/` alongside editor text blocks. |
 
 ### Structured post metadata
 

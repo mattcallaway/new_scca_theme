@@ -47,6 +47,16 @@ Rechecked on merged main f86c301. The runtime matches 8989369. The index covers 
 | [L176](../plugins/scca-site-core/companion-admin.php#L176) `function scca_mtw_history()` | Show private batch history and rollback controls | [Core/companion-admin.php L228](../plugins/scca-site-core/companion-admin.php#L228) | 0 |
 | [L207](../plugins/scca-site-core/companion-admin.php#L207) `function scca_mtw_screen()` | Dispatch upload, preview and history display | [Core/companion-admin.php L4](../plugins/scca-site-core/companion-admin.php#L4) | 0 |
 
+## plugins/scca-site-core/campaigns.php
+
+| Definition | Responsibility | Other mentions by file | T |
+| --- | --- | --- | ---: |
+| [L5](../plugins/scca-site-core/campaigns.php#L5) `function scca_campaigns_config()` | Read normalized `scca_campaigns` option (intro, ordered issue IDs, external links, archive toggle) | [Core/campaigns.php L62](../plugins/scca-site-core/campaigns.php#L62) · [Core/campaigns.php L175](../plugins/scca-site-core/campaigns.php#L175) | 0 |
+| [L16](../plugins/scca-site-core/campaigns.php#L16) `function scca_campaigns_clean_links($raw,$max=6)` | Sanitize HTTPS external link rows (`label`, `url`, `note`) | [Core/campaigns.php L11](../plugins/scca-site-core/campaigns.php#L11) · [Core/campaigns.php L31](../plugins/scca-site-core/campaigns.php#L31) | 0 |
+| [L30](../plugins/scca-site-core/campaigns.php#L30) `function scca_issue_links($id)` | Read sanitized `_scca_issue_links` external links for one `scca_issue` | [Core/campaigns.php L38](../plugins/scca-site-core/campaigns.php#L38) · [Core/campaigns.php L145](../plugins/scca-site-core/campaigns.php#L145) | 0 |
+| [L61](../plugins/scca-site-core/campaigns.php#L61) `function scca_campaigns_data()` | Assemble ordered active `scca_issue` modules with live actions, agenda items, events, outcomes, and consented partners | [Core/campaigns.php L178](../plugins/scca-site-core/campaigns.php#L178) · [Theme/page-campaigns.php L6](../theme/scca-action/page-campaigns.php#L6) | 0 |
+| [L173](../plugins/scca-site-core/campaigns.php#L173) `function scca_campaigns_settings()` | Render Command Center `Campaigns` tab controls with live counts and optimistic version check | [Core/desk.php L109](../plugins/scca-site-core/desk.php#L109) | 0 |
+
 ## plugins/scca-site-core/companion-store.php
 
 | Definition | Responsibility | Other mentions by file | T |

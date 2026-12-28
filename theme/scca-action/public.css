@@ -112,3 +112,30 @@
  .with-photo #local-finder{grid-column:3;grid-row:1/4}
  .with-photo:has(.documentary img[hidden]) .feature-copy{grid-column:1/3}
 }
+
+/* Modular Campaigns hub (/campaigns/) */
+.campaigns-hub{padding-block:26px 48px;font-size:1.06rem}
+.campaigns-hub :is(h1,h2,h3){font-family:Georgia,serif;line-height:1.15;letter-spacing:-.02em;text-wrap:pretty}
+.campaigns-hub h1{font-size:clamp(1.9rem,3.4vw,2.9rem);margin:.2em 0 .45em}
+.campaigns-hub h2{font-size:clamp(1.45rem,2.3vw,2rem);margin:.2em 0 .5em}
+.campaigns-hub h2 a{color:inherit;text-decoration:none}
+.campaigns-hub h2 a:hover{text-decoration:underline;text-decoration-thickness:1px}
+.campaigns-hub h3{font-size:1.18rem;margin:0 0 8px}
+.campaigns-hub p{max-width:66ch}
+.campaigns-jump{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;padding-top:12px;border-top:1px solid #acc2b6}
+.campaigns-jump a,.campaign-routes a{display:inline-block;min-height:44px;padding:10px 0;margin-right:16px}
+.campaign-module{border-top:3px solid var(--ink);padding-top:22px;margin-top:30px;scroll-margin-top:36px}
+.campaign-lead{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.campaign-links{margin:12px 0;padding-left:1.2em}
+.campaign-links li{margin:6px 0}
+.campaign-streams{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:18px;padding-top:16px;border-top:1px solid #acc2b6}
+.campaign-stream ul{margin:0;padding-left:1.15em}
+.campaign-stream li{margin:7px 0;line-height:1.45}
+.campaign-meta{font-size:.94rem;color:#42594f}
+.campaign-foot{margin-top:14px;padding-top:10px;border-top:1px solid #d4dfd8}
+.campaign-archive{border-top:3px solid var(--ink);margin-top:34px;padding-top:16px}
+.campaign-archive summary{cursor:pointer;font-family:Georgia,serif;font-size:1.25rem;font-weight:700;min-height:44px;padding:8px 0}
+@media(min-width:760px){
+ .campaign-lead.with-photo{grid-template-columns:minmax(0,1.45fr) minmax(240px,1fr);gap:24px}
+ .campaign-streams{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+}
