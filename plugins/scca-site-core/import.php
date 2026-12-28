@@ -96,6 +96,7 @@ function scca_import_entry($key,$entry){
     return $result.' #'.$id;
 }
 function scca_import_step($mode,$run,$cursor){
+    if (!scca_desk_demo_allowed()) throw new RuntimeException('Starter content is unavailable on this site.');
     $state=get_option('scca_job',[]);
     $pack=is_readable(__DIR__.'/starter.json')?json_decode(file_get_contents(__DIR__.'/starter.json'),true):null;
     if(count((array)($pack['images']??[]))!==16 || count((array)($pack['entries']??[]))!==14)
@@ -130,6 +131,7 @@ function scca_import_step($mode,$run,$cursor){
     return $state;
 }
 add_action('wp_ajax_scca_import',function(){
+    if (!scca_desk_demo_allowed()) wp_send_json_error('Starter content is unavailable on this site.',403);
     check_ajax_referer('scca_import','nonce');
     foreach(['manage_options','publish_pages','publish_posts','upload_files'] as $cap)
         if(!current_user_can($cap))wp_send_json_error('Administrator with publishing and upload access required.',403);

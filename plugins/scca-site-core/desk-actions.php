@@ -11,12 +11,10 @@ function scca_desk_actions() {
 }
 
 function scca_desk_demo_allowed() {
-    foreach ([home_url(),site_url()] as $url) {
-        $host=strtolower((string)wp_parse_url($url,PHP_URL_HOST));
-        if (!in_array($host,['gomadr.com','www.gomadr.com'],true)
-            && !(wp_get_environment_type()==='local' && in_array($host,['localhost','127.0.0.1'],true))) return false;
-    }
-    return true;
+    $home=strtolower((string)wp_parse_url(home_url(),PHP_URL_HOST));
+    $site=strtolower((string)wp_parse_url(site_url(),PHP_URL_HOST));
+    return $home===$site && (in_array($home,['gomadr.com','www.gomadr.com'],true)
+        || (wp_get_environment_type()==='local' && in_array($home,['localhost','127.0.0.1'],true)));
 }
 
 function scca_desk_demo($p) {
@@ -59,6 +57,7 @@ function scca_desk_block($m,$op,$today) {
     $status=scca_info($id,'org_status');
     if ($m->post_password!=='' || !in_array($m->post_status,['draft','publish'],true) || scca_info($id,'sample')) return 'Review protected or restricted record individually';
     if ($op==='demo_off' || $op==='withdraw' || $op==='hide' || $op==='pause' || $op==='tags') return '';
+    if (scca_test_only($id)) return 'Demo fixtures are unavailable on this host';
     if ($op==='approve') return scca_activity_meeting($m,$today)?'':'Activate the meeting first';
     if ($op==='show' && !scca_open($id)) return 'Activate the meeting first';
     if ($op==='resume' && ($m->post_status!=='publish' || $status==='pending')) return 'Use Publish & activate first';
@@ -67,10 +66,15 @@ function scca_desk_block($m,$op,$today) {
     return '';
 }
 
-// Reconstruct the review from current records on POST. Never accept client-supplied fields or item IDs.
-function scca_desk_plan($ids,$op) {
+function scca_desk_require_access($op) {
     $demo=in_array($op,['demo_on','demo_off'],true);
     scca_mtw_require(current_user_can('edit_others_posts') && (isset(scca_desk_actions()[$op]) || ($demo && scca_desk_demo_allowed())),'Action unavailable.');
+}
+
+// Reconstruct the review from current records on POST. Never accept client-supplied fields or item IDs.
+function scca_desk_plan($ids,$op) {
+    scca_desk_require_access($op);
+    $demo=in_array($op,['demo_on','demo_off'],true);
     list($meetings,$items)=scca_desk_records();
     $today=scca_clock()->format('Y-m-d');
     $rows=$skip=[];
@@ -81,6 +85,9 @@ function scca_desk_plan($ids,$op) {
         if ($reason) { $skip[$id]=$reason; continue; }
         foreach (($onlyItems?[]:[$id=>$m])+(($demo || $onlyItems)?($items[$id]??[]):[]) as $key=>$p) {
             $item=$key!==$id;
+            if (scca_test_only($key) && !in_array($op,['demo_off','withdraw','hide','pause','tags'],true)) {
+                $skip[$key]='Demo fixtures are unavailable on this host'; continue;
+            }
             if ($demo && !scca_desk_demo($p)) { $skip[$key]='Outside demo'; continue; }
             if ($p->post_password!=='' || !in_array($p->post_status,['draft','publish'],true)
                 || scca_info($key,'sample') || ($item && scca_info($key,'paused') && $op!=='demo_off' && $op!=='withdraw')) {
@@ -117,6 +124,7 @@ function scca_desk_plan($ids,$op) {
 }
 
 function scca_desk_apply($ids,$op,$signature) {
+    scca_desk_require_access($op);
     return scca_mtw_lock(function() use ($ids,$op,$signature) {
         $plan=scca_desk_plan($ids,$op);
         scca_mtw_require($plan['rows'] && hash_equals(wp_hash(serialize($plan)),$signature),'Records changed. Review the selection again.');
