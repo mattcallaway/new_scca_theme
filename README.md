@@ -1,14 +1,20 @@
 # Sonoma County Conservation Action | WordPress redevelopment
 
+## First task · Stabilize merged main before Phase 2.5
+
+**HOLD · 0 of 7 gates signed off.** Start with a verified private restore, then prevent unintended writes and public exposure. Follow the [Phase 2.5 handoff and benchmarks](docs/47-phase-2-5-handoff.md) and [integration contracts](docs/48-integration-contracts.md). The [full audit record](HANDOFF.md#full-audit-record-for-the-next-maintainer) covers A01–A28. Original Phase 2.5 goals in documents 39–41 are **future work**. This order supersedes earlier instructions below.
+
+[PR #1](https://github.com/mattcallaway/new_scca_theme/pull/1) merged into main at [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38). The release pair remains 0.4.0-alpha.1 with Weekly JSON 0.1.0-draft. Merge and documentation updates do not deploy WordPress.
+
 ## Required reading for every change and handoff
 
-Read the [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md) and [audit findings](docs/46-audit-findings.md) before planning, coding or handing off work.
+Read the [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md), [audit findings](docs/46-audit-findings.md), [gate record](docs/47-phase-2-5-handoff.md) and [reader and writer contracts](docs/48-integration-contracts.md) before planning, coding or handing off work.
 
-Use the established terms and keys. Search for an existing owner before adding a helper, flag or synonym. Document new terms, aliases, functions, tests and behavior in the affected references in the same change. Mark proposals as future work until verified. **Repeat this requirement and the links in every successor handoff**, including replacements and summaries. Carry forward the revision, release pair, schema version, open finding IDs, verification gaps and next check.
+Use the established terms and keys. Search for an existing owner before adding a helper, flag or synonym. Document new terms, aliases, functions, tests and behavior in the affected references in the same change. Mark proposals as future work until verified. **Repeat this requirement and the links in every successor handoff**, including replacements and summaries. Carry forward the revision, release pair, schema version, all finding dispositions, gate statuses, verification gaps and next check.
 
 **December 28, 2026 · [Phase 2.5 priority and timing plan](docs/41-phase-2-5-priority-deadlines-and-discovery.md).** The proposed weekly writer and importer contract gives every agenda item a suggested 1–3 priority, staff task and review time. Public cutoffs require separate evidence. See the [writer instructions](docs/30-edition-import.md#what-to-ask-the-weekly-writer-for) and [minutes workflow](docs/40-phase-2-5-agenda-minutes-notes-and-decisions.md). Continue using 0.1.0-draft with the current uploader. No release change.
 
-## Next review · Phase 2.5 · December 28, 2026
+## Future pilot after G6 · Phase 2.5 · December 28, 2026
 
 [Organizing and civic participation plan](docs/39-phase-2-5-organizing-and-civic-participation.md) · [Technical map](docs/11-technical-map.md) · [Engineering handoff](HANDOFF.md) · [Original discussion](docs/38-organizing-and-elections-ideas.md)
 
@@ -32,9 +38,9 @@ The [Phase 1 selection rules](docs/35-phase-1-connect-what-we-built.md) and [Pha
 
 Meeting controls now open first. Review publication, homepage placement, agenda approvals and issue tags separately. On gomadr.com use Activate demo for the existing fictional import and Return to drafts after testing. Keep the alpha.1.13 theme. Local testing only.
 
-[Staging site](https://gomadr.com/) · [Production reference](https://scconservationaction.org/) · [Draft PR 1](https://github.com/mattcallaway/new_scca_theme/pull/1) · [Engineering handoff](HANDOFF.md) · [Selected hybrid](design/hybrid/README.md)
+[Staging site](https://gomadr.com/) · [Production reference](https://scconservationaction.org/) · [Merged PR 1](https://github.com/mattcallaway/new_scca_theme/pull/1) · [Engineering handoff](HANDOFF.md) · [Selected hybrid](design/hybrid/README.md)
 
-The development branch is `codex/restored-site-recovery`. The two 0.2.1 ZIPs in `dist/` are historical 0.2.1 packages. Do not use the old theme ZIP to reproduce the current site. There is no approved 0.3.0 production release.
+The recovery branch was merged into `main` in PR #1. The two 0.2.1 ZIPs in `dist/` are historical 0.2.1 packages. Do not use the old theme ZIP to reproduce the current site. There is no approved 0.3.0 production release.
 
 ## Earlier development candidate · December 27, 2026
 
@@ -77,7 +83,7 @@ WordPress owns the records, media, permissions and Main menu. SCCA Site Core own
 
 The [handoff](HANDOFF.md) contains file ownership, build commands, test paths, failure modes and rollback. Start there before modifying the installation. The [cutover procedure](docs/24-cutover.md) defers database reconciliation, media regeneration, redirects, cache changes and migration to a fresh clone of final data. Do not rerun the starter importer against restored content.
 
-## Next milestone
+## Existing verification tasks under G0–G6
 
 1. Finish accessibility and compatibility checks on real devices, including the legacy board, campaign and form headings. Retain the review gate on Canvass Hub.
 2. Prove staff-selected content overrides the study on a restricted clone. Exercise expiration, cancellation, empty weeks, image loss and provider failure.

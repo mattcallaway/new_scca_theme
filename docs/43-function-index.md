@@ -2,7 +2,7 @@
 
 [Audit home](42-codebase-map.md) · [Fields and flags](44-vocabulary.md) · [Findings](46-audit-findings.md)
 
-Source baseline 8989369. Core means plugins/scca-site-core and Theme means theme/scca-action. Links point to definitions. Reference links give the first other line mentioning the exact symbol in each application or tool file, including callbacks, capability probes and same-file uses. T counts test source lines. Counts are lexical evidence only. Check dynamic callers and compatibility before removing a symbol.
+Rechecked on merged main f86c301. The runtime matches 8989369. The index covers 95 Core and 34 theme named PHP functions, 68 hook and registration sites, and separate script, test and anonymous routine inventories. See [integration contracts](48-integration-contracts.md) for control flow and [A12–A15](46-audit-findings.md) for candidates. Recheck all declaration lines, callbacks and test counts after moving code. Core means plugins/scca-site-core and Theme means theme/scca-action. Links point to definitions. Reference links give the first other line mentioning the exact symbol in each application or tool file, including callbacks, capability probes and same-file uses. T counts test source lines. Counts are lexical evidence only. Check dynamic callers and compatibility before removing a symbol.
 
 ## plugins/scca-site-core/activity-admin.php
 

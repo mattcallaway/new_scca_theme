@@ -1,5 +1,7 @@
 # 41 | Phase 2.5 — Priority, deadlines and finding the right agenda item
 
+**Phase 2.5 feature work is on hold.** [Stabilization handoff and seven required gates](47-phase-2-5-handoff.md) · [Complete 28-finding record](../HANDOFF.md#full-audit-record-for-the-next-maintainer) · [Integration contracts](48-integration-contracts.md). Resolve the audit before starting the original pilot. All new capabilities in 39–41 remain future work.
+
 **December 28, 2026 · Proposed workflow and data contract · Planning only**
 
 [Weekly writer](30-edition-import.md) · [Uploader](32-weekly-uploader.md) · [Desk](34-command-center.md) · [Phase 2.5](39-phase-2-5-organizing-and-civic-participation.md) · [Identity and evidence](40-phase-2-5-agenda-minutes-notes-and-decisions.md)

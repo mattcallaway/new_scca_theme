@@ -100,14 +100,14 @@
 | `review_status` | Optional | literal | const `"draft"` |
 | `meeting_ref` | Required | string | minLength `1` · maxLength `96` · pattern `"^[a-zA-Z0-9][a-zA-Z0-9_.:-]*$"` |
 | `number` | Required | string | minLength `1` · maxLength `96` |
-| `numbers` | Optional | array | maxItems `20` · members string · maxLength `96` |
+| `numbers` | Optional | array | maxItems `20` · members string · minLength `1` · maxLength `96` |
 | `title` | Required | string | minLength `1` · maxLength `500` |
 | `title_source` | Optional | string | minLength `1` · maxLength `250` |
 | `item_time` | Optional | string or null | minLength `1` · maxLength `100` · pattern `"^([01][0-9]\|2[0-3]):[0-5][0-9]$"` |
 | `decision_stage` | Optional | string or null | minLength `1` · maxLength `250` |
 | `issue_summary` | Required | string | minLength `1` · maxLength `6000` |
 | `why_it_matters` | Required | string | minLength `1` · maxLength `6000` |
-| `issue_tags` | Required | array | maxItems `25` · members string · pattern `^[a-z0-9]+(-[a-z0-9]+)*$` · maxLength `64` |
+| `issue_tags` | Required | array | maxItems `25` · members string · minLength `1` · pattern `^[a-z0-9]+(-[a-z0-9]+)*$` · maxLength `64` |
 | `tag_status` | Optional | literal | enum `["suggested", "approved"]` |
 | `staff_report_url` | Optional | string or null | minLength `1` · maxLength `1800` · pattern `"^https://[^ <>]+$"` |
 | `official_item_url` | Optional | string or null | minLength `1` · maxLength `1800` · pattern `"^https://[^ <>]+$"` |
@@ -125,7 +125,7 @@
 | `title` | Required | string | minLength `1` · maxLength `250` |
 | `tagline` | Optional | string or null | minLength `1` · maxLength `250` |
 | `description` | Required | string | minLength `1` · maxLength `6000` |
-| `organizers` | Optional | array | maxItems `100` · members string · maxLength `250` |
+| `organizers` | Optional | array | maxItems `100` · members string · minLength `1` · maxLength `250` |
 | `speakers` | Optional | array | maxItems `100` · members object |
 | `start_local` | Required | string | minLength `1` · maxLength `100` · pattern `"^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]\|2[0-3]):[0-5][0-9]$"` |
 | `end_local` | Optional | string or null | minLength `1` · maxLength `100` · pattern `"^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]\|2[0-3]):[0-5][0-9]$"` |
@@ -136,8 +136,8 @@
 | `refreshments` | Optional | string | minLength `1` · maxLength `250` |
 | `seating` | Optional | string | minLength `1` · maxLength `250` |
 | `rsvp` | Optional | object or null | See parent rules |
-| `issue_tags` | Optional | array | maxItems `25` · members string · pattern `^[a-z0-9]+(-[a-z0-9]+)*$` · maxLength `64` |
-| `suggested_issue_tags` | Optional | array | maxItems `25` · members string · pattern `^[a-z0-9]+(-[a-z0-9]+)*$` · maxLength `64` |
+| `issue_tags` | Optional | array | maxItems `25` · members string · minLength `1` · pattern `^[a-z0-9]+(-[a-z0-9]+)*$` · maxLength `64` |
+| `suggested_issue_tags` | Optional | array | maxItems `25` · members string · minLength `1` · pattern `^[a-z0-9]+(-[a-z0-9]+)*$` · maxLength `64` |
 | `display_status` | Optional | string | minLength `1` · maxLength `250` |
 
 ## events[].speakers[]
@@ -172,7 +172,7 @@
 | --- | --- | --- | --- |
 | `publish` | Required | literal | const `false` |
 | `as_of` | Optional | string | minLength `1` · maxLength `100` · pattern `"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"` |
-| `notes` | Optional | array | maxItems `30` · members string · maxLength `6000` |
+| `notes` | Optional | array | maxItems `30` · members string · minLength `1` · maxLength `6000` |
 
 ## From accepted input to stored records
 
@@ -192,3 +192,14 @@
 - Item tags become suggestions. Explicit import tag approval assigns terms where permitted. It cannot approve the public summary. The optional homepage review checkbox writes `review` to `_scca_mtw_priority`. Both are preview choices outside the wire schema.
 - Input context such as participation links, alternate source links, item time, tag review status and event RSVP details does not automatically supply public buttons, timed cutoffs or publication consent. Check the destination fields in [44](44-vocabulary.md). Preserve an independently reviewed public action.
 - New records start as drafts. Existing matches can supply references. Re-preview after changes and inspect the batch history on interruption. Undo checks snapshots and known incoming links before trashing created rows. It cannot undo external edits, provider activity or the starter import.
+
+## Parser checks beyond a schema-only review
+
+[Parser and semantic validation](../plugins/scca-site-core/companion.php#L24) · [Preview controls](../plugins/scca-site-core/companion-admin.php#L66) · [Apply and snapshots](../plugins/scca-site-core/companion-store.php#L173)
+
+- Upload a JSON file up to 1 MiB. Decode depth is 24. Unknown keys fail. The reader validates plain text, URL credentials, HTTPS, real dates and Pacific time round trips in addition to schema constraints. The narrow historical S3 exception is for source-link evidence only.
+- Outside an event fragment, supply a keyed Monday–Sunday edition. A correction requires a nonempty revision. An event fragment must have events and zero meetings and items. Validate counts against actual arrays. The array limits of 30 meetings, 80 items and 15 events still apply even though individual count fields permit larger numbers.
+- References must be unique across groups. A coverage meeting reference must resolve within its jurisdiction. Meeting dates belong to the edition. Validate the primary number plus alternatives against the same parent. An event end must be later than its start.
+- The import form edits title, description, summary, why, points, tags, related issue and action IDs, explicit tag assignment and homepage review where applicable. Suggested tag edits allow up to 25 lowercase hyphenated slugs of at most 64 characters each. These staff choices are separate from the upload.
+- Reconcile selected, reused, held, omitted and created rows by group. Selecting a child without selecting its new parent can omit that child from the work list. Existing matches do not receive refreshed text from this path. Reordering source object properties can change comparison even if the identity key is stable. See A20 and A28.
+- The current format has no numeric priority, minutes, staff task or verified participation deadline contract. [G2](47-phase-2-5-handoff.md) must pass on current fixtures. Only after all gates may a new version be implemented and tested alongside this format.

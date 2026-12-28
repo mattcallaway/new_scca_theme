@@ -1,18 +1,71 @@
 # Sonoma County Conservation Action | Engineering handoff
 
+## First task · Stabilize merged main before Phase 2.5
+
+**HOLD · 0 of 7 gates signed off.** Start with a verified private restore, then prevent unintended writes and public exposure. Follow the [Phase 2.5 handoff and benchmarks](docs/47-phase-2-5-handoff.md) and [integration contracts](docs/48-integration-contracts.md). The [full audit record](HANDOFF.md#full-audit-record-for-the-next-maintainer) covers A01–A28. Original Phase 2.5 goals in documents 39–41 are **future work**. This order supersedes earlier instructions below.
+
+[PR #1](https://github.com/mattcallaway/new_scca_theme/pull/1) merged into main at [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38). The release pair remains 0.4.0-alpha.1 with Weekly JSON 0.1.0-draft. Merge and documentation updates do not deploy WordPress.
+
 ## Required reading for every change and handoff
 
-Read the [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md) and [audit findings](docs/46-audit-findings.md) before planning, coding or handing off work.
+Read the [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md), [audit findings](docs/46-audit-findings.md), [gate record](docs/47-phase-2-5-handoff.md) and [reader and writer contracts](docs/48-integration-contracts.md) before planning, coding or handing off work.
 
-Use the established terms and keys. Search for an existing owner before adding a helper, flag or synonym. Document new terms, aliases, functions, tests and behavior in the affected references in the same change. Mark proposals as future work until verified. **Repeat this requirement and the links in every successor handoff**, including replacements and summaries. Carry forward the revision, release pair, schema version, open finding IDs, verification gaps and next check.
+Use the established terms and keys. Search for an existing owner before adding a helper, flag or synonym. Document new terms, aliases, functions, tests and behavior in the affected references in the same change. Mark proposals as future work until verified. **Repeat this requirement and the links in every successor handoff**, including replacements and summaries. Carry forward the revision, release pair, schema version, all finding dispositions, gate statuses, verification gaps and next check.
+
+### Audit evidence and limits
+
+December 28, 2026. Compared the merge with the pull request tip 22bb729 and found zero changed files. Reviewed first-party theme, Core, admin flows, schema, tests, packaging and staging tools. Rechecked 129 named PHP declarations, 68 registration and hook sites, the five helpers without other application references and 105 weekly field paths. Clean release packages, staging packaging, recovery inventory and all four JS syntax checks passed. These checks establish source and package consistency only.
+
+PHP CLI was unavailable. WordPress, browser, cache, role, performance, assistive technology and database checks remain outstanding. No production or staging site was changed. Issues [#2](https://github.com/mattcallaway/new_scca_theme/issues/2), [#3](https://github.com/mattcallaway/new_scca_theme/issues/3), [#4](https://github.com/mattcallaway/new_scca_theme/issues/4), [#5](https://github.com/mattcallaway/new_scca_theme/issues/5) and [#6](https://github.com/mattcallaway/new_scca_theme/issues/6) were open at audit time. Preserve the baseline and repeat failed or unrun checks with evidence.
+
+## Full audit record for the next maintainer
+
+**All 28 findings are open.** A01–A16 were rechecked against the merge. A17–A28 extend the review. “Observed” describes source behavior. “Investigate” is a hypothesis or a policy decision that requires evidence. No incident or live orphan count is inferred. Gate numbers set the order of work. Read the linked evidence and test procedures before making changes.
+
+| ID | Gate | Observed in the merged tree | Investigate, resolve and demonstrate |
+| --- | --- | --- | --- |
+| A01 | G1 | The clean plugin includes a starter writer that can publish, create media and change settings. The weekly demo host guard is separate. | Remove the writer from production or block it server-side. Verify zero writes and trace existing samples across all delivery channels. |
+| A02 | G2 | Meeting matching supplements source keys with same-body and date candidates. Multiple candidates block. | Exercise joint, regular and special sessions, corrections, repeated titles and renumbering. Preserve distinct IDs and require staff resolution of ambiguity. |
+| A03 | G2 | Weekly apply, rollback and desk apply share a lock with cleanup on normal exit. A terminated worker may strand it. | Establish ownership, age, recovery and exclusion. Rehearse interruption and concurrent edits without clearing a live lock. |
+| A04 | G2 | Undo checks snapshots and some links, then trashes sequentially. Settings, ordinary content and external links escape this scan. | Inventory dependencies, log residual IDs and prove safe resume after interruption. See A17 for a specific omitted field. |
+| A05 | G5 | Activity, desk and matching read large collections before paging. | Measure query count, latency, memory, parity and write cost at three scales. Profile the hottest reads before proposing an index. |
+| A06 | G3 | Desk list formats and sorts raw midnight. Public views treat unverified midnight as unknown. Sidebar already shares public IDs. | Unify time interpretation. Recheck real midnight, blank, invalid, tied and daylight-saving times. |
+| A07 | G3 | “Approve” can assign tags, publish a child, or toggle its visibility. Writers use different label rules. | Make verbs explicit, consolidate assignment semantics and test each role and entry point without changing unrelated permissions. |
+| A08 | G3 | The import review string, featured lead, local slot, duplicate-suppression ID and proposed rating represent different meanings of priority. | Keep current review behavior isolated. Confirm no existing field is silently treated as numeric priority or public urgency. |
+| A09 | G3 | Scalar and plural relationships reach different surfaces. Partner credit applies to a whole record. | Trace each direction. Require renewed permission if a credited set changes. Verify a second partner cannot inherit unintended credit. |
+| A10 | G3 | An empty body area can replace fallback areas. A stored list of seeded slugs cannot verify term existence. | Reconcile restored terms, explicit locations and body coverage. Resolve missing keys without guessing from venue text. |
+| A11 | G4 | Four lower sections are ordered, then filtered, deduplicated and capped. Setup still displays 0.2.1. | Distinguish order from visibility. Trace all slots and labels, remove stale version claims and verify starter action eligibility. |
+| A12 | G4 | `scca_week` has no other reviewed mention and ends Sunday. Public selection can cross weeks. | Check integrations, document the four-meeting rule and prove Sunday to Monday behavior before retirement. |
+| A13 | G4 | `sca_cta`, `sca_copy` and `sca_week_context` lack other reviewed mentions. `scca_agenda_items` has only test references. | Check snippets, child themes and API commitments. Retain with owner and coverage or deprecate with migration proof. |
+| A14 | G4 | A probe for `sca_hub_home` gates logic that calls another renderer. Old panel markup and unused calendar locals remain. | Check old panel links, missing Core and mixed versions. Remove dead reads only after fallback tests. |
+| A15 | G4 | Older labels, attribution fields, sample removal and CSS have incomplete or shared usage. | Trace settings through HTML, templates, mobile styles and restored records. Preserve required compatibility and document each disposition. |
+| A16 | G4 | Editions, outcomes and placements have staff-side uses without equivalent public automation. | Retain the models. Test that no internal result, evidence or draft promotion appears publicly by accident. |
+| A17 | G2 | Undo omits `_scca_requires_meeting` from the scalar dependency list. A restored or programmatically linked action could reference the batch. | Determine reachability through each writer. Block removal of a referenced draft and report the dependent ID even for legacy links. |
+| A18 | G2 | Bulk desk writes are sequential. Parent state is captured at review, but individual rows are rechecked against their own snapshots as the loop advances. | Rehearse a parent change after confirmation and failure on the second child. Recheck dependencies and reconcile every completed, skipped or failed ID. |
+| A19 | G2 | Structured edits check their own version. Scalar details, page links and partner credit save separately. One group can save even if another is stale. | Reproduce two-editor changes. Preserve the newer data, report partial saves and prevent a stale relationship from granting credit. |
+| A20 | G2 | Selecting a new child without its new meeting silently skips that child in work planning. An edition can still be selected independently. | Preview effective selections and omissions. Reconcile created, reused and excluded item IDs with edition membership before reporting success. |
+| A21 | G3 | Discovery can accept past pending meetings. Desk child approval uses that same history rule. | Decide how unconfirmed history is labeled. Prove rollover alone cannot imply a meeting occurred or a vote passed. |
+| A22 | G3 | The unfiltered group list can include a meeting or child with no tags or place. Discovery rows require at least one dimension. | Explain a marked meeting missing from the full hub. Define unclassified content handling and test zero, one and two dimensions. |
+| A23 | G3 | A linked item action needs an explicit relationship plus overlapping tags and places. Only the separate meeting dependency binds the action lifecycle globally. | Test independent and bound campaigns after cancellation, correction and expiry. Reject unrelated asks and give staff an exclusion reason. |
+| A24 | G1 | The staging marker branch checks only the home host and bypasses the normal environment and placeholder toggle. Desk demo approval checks both hosts. | Align preview policy, test mismatched hosts and verify that turning off previews actually removes test presentation. |
+| A25 | G1 | Archive queries split by date. The theme can still display inactive titles and links. Public types also register REST support. | Define permitted historical visibility and test each route signed out. Separate harmless history from prohibited sample, private and actionable content. |
+| A26 | G3 | Multi-day events store the last day but current eligibility rejects any earlier start day. Hub classification also uses the start. | Decide whether ongoing events remain actionable. Verify first, middle, last and following days across cards, registration and archives. |
+| A27 | G4 | The connected homepage, legacy summary and full hub use different ranking and paging rules. | Preserve intentional differences, test conflicting dates and pins and explain the winner on each surface. Eliminate contradictory or stale calls to action. |
+| A28 | G2 | The import change digest depends on serialized input order. Local references are removed but alternate key ordering can still change the digest. | Replay equivalent reordered JSON and distinguish it from a substantive correction. Preserve old keys and snapshots. Never create a duplicate or silently replace staff edits. |
+
+**Unresolved beyond source review.** Verify installed plugin and theme versions, real PHP and WordPress targets, active custom snippets, calendar owner, role changes, cache behavior, legacy links, actual database orphans and restored content. Keep private evidence out of Git. The next owner must record observed outcomes and unresolved exceptions individually. No issue is closed by this handoff.
+
+## Earlier checkpoints and future proposals
+
+The following material records project history and feature intent. Use the gate order above for the next session.
 
 **December 28, 2026 · [Phase 2.5 priority and timing plan](docs/41-phase-2-5-priority-deadlines-and-discovery.md).** Read document 41 before changing the weekly writer, parser, staff queue or public ranking. First rehearse a priority 3 due today and a priority 1 due next week. Preserve legacy imports and existing identity keys. Keep staff overrides separate from original values and require independent verification for public cutoffs. The new triage object is a proposal. Do not send it to the current ZIPs. Run the 21 additional cases before enabling the new producer.
 
-## Start here · December 28, 2026 · Phase 2.5 planning
+## Planning context · December 28, 2026 · Phase 2.5 planning
 
 Read [the Phase 2.5 implementation plan](docs/39-phase-2-5-organizing-and-civic-participation.md), [technical map](docs/11-technical-map.md) and [decision register](docs/05-roadmap-and-decisions.md). [The organizing ideas](docs/38-organizing-and-elections-ideas.md) explain the longer-term direction. Phase 3 is undecided. The new examples, fields and checks are proposals. No schema change, deployment, paid service or automatic contact is authorized by these documents.
 
-**Baseline.** Use the head of [draft PR 1](https://github.com/mattcallaway/new_scca_theme/pull/1) on `codex/restored-site-recovery`. Commit [c320228](https://github.com/mattcallaway/new_scca_theme/commit/c32022892ae806dc0ec14bfdc974db1d99bad540) contains the paired 0.4.0-alpha.1 build and [422ebcc](https://github.com/mattcallaway/new_scca_theme/commit/422ebcce93dcbeb0a6d1edcb9309a3bd041d6be5) adds the discussion. Confirm installed versions separately. Ignore older independent upgrade advice below for this pair.
+**Baseline.** Use current `main` and review the diff from f86c301 before editing. Commit [c320228](https://github.com/mattcallaway/new_scca_theme/commit/c32022892ae806dc0ec14bfdc974db1d99bad540) contains the paired 0.4.0-alpha.1 build and [422ebcc](https://github.com/mattcallaway/new_scca_theme/commit/422ebcce93dcbeb0a6d1edcb9309a3bd041d6be5) adds the discussion. Confirm installed versions separately. Ignore older independent upgrade advice below for this pair.
 
 1. When development is authorized, reproduce [the alpha baseline](docs/37-connected-public-experience.md) on a disposable restore. Preserve the original ZIPs, old email links, selected IDs and staff settings. Keep issues #2 through #6 open pending real evidence.
 2. Choose one city and one county body with differing contact rules. Trace one approved agenda item through a formal submission route, verified disposition and follow-up. Build private previews first. No public projection from raw internal posts or partial saves into the structured relationship form.
@@ -21,7 +74,7 @@ Read [the Phase 2.5 implementation plan](docs/39-phase-2-5-organizing-and-civic-
 
 **Known traps.** Upcoming groups drop history. Use the approved historical item selection for outcomes. An agency inbox may not accept formal comments. Check every purpose separately. A published partner cannot establish project consent. Validate actual production PHP before launch and keep addresses out of the pilot.
 
-**December 27, 2026 · Active branch `codex/restored-site-recovery` · [Draft PR 1](https://github.com/mattcallaway/new_scca_theme/pull/1)**
+**December 27, 2026 · Former branch `codex/restored-site-recovery` · [Merged PR 1](https://github.com/mattcallaway/new_scca_theme/pull/1)**
 
 ## Connected public experience · 0.4.0-alpha.1 · December 27, 2026
 
@@ -63,7 +116,7 @@ The goal is a dependable organizing site where residents can understand a local 
 |---|---|
 | [Staging](https://gomadr.com/) | SCCA Action 0.3.0-alpha.1.12, Site Core 0.2.1. Public visitor views confirmed. Treat all staging output as public. WordPress 7.2 and PHP 7.4.33 were reported by staging Site Health during this work. Recheck before compatibility decisions. |
 | [Production](https://scconservationaction.org/) | Reference only. Runtime, backups and delivery remain unverified. No cutover. |
-| Git | Compare the PR head, current main and local changes before edits. [e7cd3e1](https://github.com/mattcallaway/new_scca_theme/commit/e7cd3e128b0689f370b5262263010b1788da2953) introduced the hybrid study build, [2a2d644](https://github.com/mattcallaway/new_scca_theme/commit/2a2d6446cef5c34b4fba524ad91b434423aac7c2) the visitor preview and [fbbda78](https://github.com/mattcallaway/new_scca_theme/commit/fbbda786bf29aceb1b0936e4fca4a156b6a5f309) the current header. |
+| Git | Compare the merged baseline, current main and local changes before edits. [e7cd3e1](https://github.com/mattcallaway/new_scca_theme/commit/e7cd3e128b0689f370b5262263010b1788da2953) introduced the hybrid study build, [2a2d644](https://github.com/mattcallaway/new_scca_theme/commit/2a2d6446cef5c34b4fba524ad91b434423aac7c2) the visitor preview and [fbbda78](https://github.com/mattcallaway/new_scca_theme/commit/fbbda786bf29aceb1b0936e4fca4a156b6a5f309) the current header. |
 | Settings outside Git | Nimble site-wide header/footer uses the active theme. Main is assigned to Primary. WPCode global header scroll script was removed. Conditional snippet 4024 skips Donate, leaving gala/event handling intact. Autoptimize and legacy calendar snippets remain active. Verify before changing anything. |
 
 ### Recovery status against the original P0 register
@@ -162,13 +215,17 @@ State includes `scca_config`, `scca_previous`, `scca_job`, `scca_import_lock`, `
 
 ## 8. Build, verify and roll back
 
-Use a clean checkout on the PR branch. Check for subsequent commits and installed version drift first. Keep the plugin at its verified version unless deliberately testing a plugin change. Use a fresh temporary output path.
+Use a clean checkout based on current `main`. Check for subsequent commits and installed version drift first. Keep the plugin at its verified version unless deliberately testing a plugin change. Use a fresh temporary output path.
 
 ```sh
 git status --short --branch
 git log -5 --oneline
 python3 tests/check-recovery.py
 python3 tests/check-staging.py
+python3 tests/check-release.py dist
+node --check plugins/scca-site-core/desk.js
+node --check plugins/scca-site-core/import.js
+node --check theme/scca-action/activity.js
 node --check theme/scca-action/menu.js
 php tests/check-home.php
 out=$(mktemp -d)
@@ -200,7 +257,7 @@ With no directory argument check-release.py checks the historical 0.2.1 files on
 
 Keep a verified restorable copy before consequential changes. Rebuild an earlier staging theme from its commit in a separate checkout with the same staging hostname and reinstall that archive. To reverse only the latest layout, use 2a2d644 and retest. That version has the first-paint shift. WordPress settings and restored modules are separate rollback layers. See [staging changes](docs/22-alpha-layout.md) before touching them. Never overwrite recent submissions by restoring a stale database. Cutover and private recovery records belong outside this public repo.
 
-## 9. Next session
+## 9. Earlier follow-up items to incorporate into G0–G6
 
 - Start with the anonymous keyboard and zoom retest. Resolve section heading ownership at the template boundary. Board currently has two builder H1s around the WordPress title. Never broadly rewrite provider form HTML. Preserve heading relationships and counts of bios, links and forms.
 - Recheck all placements on 3988, 4059 and 4663 with a restricted copy. Record keep, move, archive or omit decisions for each. Review before exposure. Repeat the [baseline](docs/16-restored-site-audit.md) when final data is available. Do not clean temporary data twice.

@@ -1,6 +1,6 @@
 # 44 | SCCA vocabulary, records and controls
 
-**Current through 8989369 · December 28, 2026.** [Audit home](42-codebase-map.md) · [Functions](43-function-index.md) · [Wire contract](45-weekly-fields.md) · [Conflicts](46-audit-findings.md)
+**Rechecked on main f86c301 · December 28, 2026.** [Audit home](42-codebase-map.md) · [Functions](43-function-index.md) · [Wire contract](45-weekly-fields.md) · [Conflicts](46-audit-findings.md)
 
 Use the first column as the preferred wording for new handoffs, issue descriptions, tests and staff help. Existing keys stay intact until a reviewed migration. “Future” reserves a concept without creating a working field.
 
@@ -126,3 +126,36 @@ Each suffix below expands to `_scca_org_<suffix>`. References are local post IDs
 - Transport action names are `scca_settings`, `scca_weekly`, `scca_desk` and `scca_review_hubs` under admin-post plus `scca_import` under authenticated AJAX. Post editor inputs include `scca_values`, `scca_token`, `hybrid_links`, `scca_link_token`, `scca_org`, `scca_org_complete`, `scca_org_version`, `scca_org_nonce`, `scca_public_credit` and `scca_credit_nonce`. Nonces are request checks, not publication flags.
 - Activity rows carry `id`, `kind`, `title`, `date`, `sort`, `places`, `tags`, `text`, `why`, `body`, `number`, `source` and `parent`. The public row body is a meeting label, not an internal body post. Parent is a local ID. The selection returns `place`, `topic`, `valid`, `label`, `alerts`, `upcoming` and `recent`. Scope adds `filtered`, `by_type`, `groups`, `watched`, `partners` and `partner_work`.
 - Public “deadline” today means an inclusive date on an eligible record. Future internal `review_by`, `act_by` and evidence-based `deadlines` remain distinct. See [document 41](41-phase-2-5-priority-deadlines-and-discovery.md).
+
+## Additional control dictionary on merged main
+
+[Writer responsibilities and reader order](48-integration-contracts.md) · [Benchmarks](47-phase-2-5-handoff.md). Names below supplement the current keys above. A form name is scoped to its handler. Do not introduce matching database fields simply because a request contains a value.
+
+| Names | Boundary and permitted meaning |
+| --- | --- |
+| `scca_hub`, `scca_panel`, `scca_past` | Public routing switches for the full hub, older summary and historical archive. Values are listed above. |
+| `preview`, `batch`, `batch_page`, `done` | Weekly GET preview token, selected journal ID, history page of ten, rollback result. No GET value grants write access. |
+| `changed`, `saved`, `reviewed` | GET feedback for desk changes, homepage save and older review count. POST `reviewed` is confirmation in the desk and weekly forms. |
+| `pg`, `hub_page`, `scca_slice` | Separate paging for desk (20), older review (30) and public results (10). Keep each route's existing parameter. |
+| `scca_trace`, `width` | Staging diagnostics nonce and visitor preview width. Width accepts 320, 390, 880, 1050 or 1440, default 390. |
+| `op`, `mode`, `ids`, `signature` | Weekly and desk operations use op. Settings and starter actions use mode. Desk IDs are reviewed meeting selections. The signature covers the reconstructed plan. |
+| `token`, `pick`, `edit`, `complete`, `confirm`, `companion` | Weekly preview or batch identifier, row-key selections, row edits, end-of-form marker, rollback acknowledgement and uploaded file. |
+| `records`, `decision` | Older review targets individual item IDs with include or remove. Only include requests enable visibility. |
+| `version`, `scca_org_version` | Hashes of previous settings and prior structured fields respectively. Neither is a release number or JSON schema version. |
+| `run`, `cursor`, `next` | Starter run identifier, expected number of attempted steps and next entry key. Errors are logged separately from progress. |
+| `desk_when`, `desk_state`, `desk_items` | Meeting post-list columns for Pacific date, visibility and agenda items. These are derived labels. |
+| `rows`, `skip`, `op`, `today` | Desk plan including row operations and excluded IDs with reasons. Each change contains `meta`, `tags`, `status`, `hash` and a parent snapshot where applicable. |
+| `created`, `trashed`, `counts`, `matches`, `revision`, `notes`, `state` | Private batch log. Created maps IDs to snapshots. Trashed tracks rollback. Counts describe the submission and matches describe planning outcomes. Neither counts successfully published records. |
+| `#local-activity`, `#local-result`, `#activity-ID`, `#scca-about` | Full picker target, legacy summary, result row and support band. Preserve the separate meeting anchor `#agenda-ID`. |
+
+### Controlled language for handoffs
+
+Use **assign tags**, **publish and approve item**, **mark meeting**, **activate meeting**, **credit partner**, **flag for homepage review** and **select regional lead** as separate verbs. Never use “approve everything” or “make live” as an acceptance criterion. Say **staff review time** for private follow-up, **public cutoff** for a verified participation method and **last active day** for the current inclusive date.
+
+| Future vocabulary only | Definition owner | Existing value to preserve |
+| --- | --- | --- |
+| Verified authority, representative lookup, opportunity and partner consent | [39 · Civic participation](39-phase-2-5-organizing-and-civic-participation.md) | Internal governing body, public partner, record-level permission and manually approved external destinations |
+| Permanent appearance ID, matter, alias, motion, source revision, outcome review and supersession | [40 · Identity and controlled values](40-phase-2-5-agenda-minutes-notes-and-decisions.md) | Current row key, local post ID, item number, original evidence and agenda anchor |
+| Suggested priority, effective priority, staff override, review time, task state and method-specific deadline | [41 · Triage dictionary](41-phase-2-5-priority-deadlines-and-discovery.md) | Existing review string, configured lead, action end date and watch flag |
+
+Treat the controlled lists in those plans as proposed extensions. Register the final spelling, type, ownership, default, visibility, aliases, migration and test here before introducing a new runtime meaning.

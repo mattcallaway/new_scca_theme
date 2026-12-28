@@ -1,5 +1,19 @@
 # 11 | Technical map for the SCCA organizing hub
 
+## Merged technical baseline · December 28, 2026
+
+**Phase 2.5 feature work is on hold.** [Stabilization handoff and seven required gates](47-phase-2-5-handoff.md) · [Complete 28-finding record](../HANDOFF.md#full-audit-record-for-the-next-maintainer) · [Integration contracts](48-integration-contracts.md). Resolve the audit before starting the original pilot. All new capabilities in 39–41 remain future work.
+
+| Workstream | Current implementation | Required stabilization | Future owner after G6 |
+| --- | --- | --- | --- |
+| Release and environment | Clean Core includes a starter writer. Preview marker and demo controls use separate checks. | G0–G1, private restore, host and route matrix, prevent sample writes | Release maintainer verifies production compatibility and cutover independently |
+| Import and identity | Weekly draft keys, source digests, parent links and batch snapshots | G2, repair matching, interruption recovery and action dependency checks | Core owns permanent IDs, minutes, evidence and reviewed corrections |
+| Administrative state | Multiple editor saves, two approval surfaces and a desk | G2–G3, reconcile writers, permission checks and state transitions | Desk adds follow-up only after the existing controls agree |
+| Public discovery | Shared selection feeds different reader policies | G3–G4, enforce documented time, place, consent, ordering and archival rules | Core supplies approved decisions, contacts and deadlines to theme presentation |
+| Growth | Request-local cache and broad reads | G5–G6, prove capacity and equivalent results on a restored candidate | Consider a rebuildable index only if measurements justify it |
+
+The [merged source](https://github.com/mattcallaway/new_scca_theme/tree/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) preserves the inventoried runtime below. The following older implementation and planning notes retain their original dates.
+
 ## Implementation inventory · December 28, 2026
 
 [Code paths](42-codebase-map.md) · [Function owners](43-function-index.md) · [Terms and flags](44-vocabulary.md) · [Wire fields](45-weekly-fields.md) · [Risk register](46-audit-findings.md)

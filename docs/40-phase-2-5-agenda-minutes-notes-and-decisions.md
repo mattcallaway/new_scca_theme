@@ -1,5 +1,7 @@
 # 40 | Phase 2.5 — From agendas and meeting notes to verified decisions
 
+**Phase 2.5 feature work is on hold.** [Stabilization handoff and seven required gates](47-phase-2-5-handoff.md) · [Complete 28-finding record](../HANDOFF.md#full-audit-record-for-the-next-maintainer) · [Integration contracts](48-integration-contracts.md). Resolve the audit before starting the original pilot. All new capabilities in 39–41 remain future work.
+
 **December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** The proposed weekly input in document 41 adds triage per appearance. It leaves the permanent ID, readable code and existing follow-up contract independent of changes in priority, assignment or time.
 
 **December 28, 2026 · Proposed integration map and data dictionary**  

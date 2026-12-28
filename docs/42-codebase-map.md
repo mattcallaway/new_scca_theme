@@ -1,6 +1,10 @@
 # 42 | How SCCA works
 
-**Read first for changes to the site.** December 28, 2026 · [source snapshot 8989369](https://github.com/mattcallaway/new_scca_theme/tree/8989369ecdc565b110968f7f93d089870b5a1ea3) · paired 0.4.0-alpha.1 · Weekly JSON 0.1.0-draft. This describes the development branch. Confirm installed versions and content separately.
+**Phase 2.5 feature work is on hold.** [Stabilization handoff and seven required gates](47-phase-2-5-handoff.md) · [Complete 28-finding record](../HANDOFF.md#full-audit-record-for-the-next-maintainer) · [Integration contracts](48-integration-contracts.md). Resolve the audit before starting the original pilot. All new capabilities in 39–41 remain future work.
+
+**Second-pass checks.** Recovery inventory and URL checks, current clean ZIP parity, staging packaging and all four JavaScript syntax checks passed. PHP CLI, a disposable WordPress runtime and browser fixtures were unavailable for this review. No restored database, deployed cache or external snippet inventory was tested. Record the next run in 47.
+
+**Read first for changes to the site.** December 28, 2026 · [source snapshot 8989369](https://github.com/mattcallaway/new_scca_theme/tree/8989369ecdc565b110968f7f93d089870b5a1ea3) · paired 0.4.0-alpha.1 · Weekly JSON 0.1.0-draft. The reviewed source is now on main at f86c301. Confirm installed versions and content separately.
 
 | Question | Authority |
 | --- | --- |
@@ -74,8 +78,8 @@ Use a disposable WordPress installation for mutation checks. Read setup requirem
 
 1. Before naming anything, search the preferred term, aliases and actual keys in 43–45, the schema, PHP, JS, fixtures, plans and tests. Reuse the existing concept and owner. If behavior differs, document the distinction first.
 2. For a new concept record its preferred term, aliases to avoid, literal spelling, type, allowed values, absent/empty behavior, owner, writers, readers, visibility, lifecycle, example and test. Classify it as **current**, **internal**, **legacy**, **future** or **candidate for removal**. A plan alone cannot promote a term to current.
-3. In the same change update 11 and 42 for ownership or flows, 43 for functions, references and hooks, 44 for terms and controls, 45 for wire changes and 46 for findings and closure evidence. Update the writer guide, schema version, migration, compatibility tests and roadmap when affected. Preserve prior spellings in an alias history with retirement criteria.
+3. In the same change update 11 and 42 for ownership or flows, 43 for functions, references and hooks, 44 for terms and controls, 45 for wire changes, 46 for findings and closure evidence, 47 for gate status and 48 for writer and reader contracts. Update the writer guide, schema version, migration, compatibility tests and roadmap when affected. Preserve prior spellings in an alias history with retirement criteria.
 4. Recount named declarations by file, trace callbacks and string uses separately from tests, walk every schema property including array members and compare required flags and enums. Recheck links and line anchors after source edits. Record the exact review baseline, tests run and gaps. Keep old snapshots reproducible.
 5. Carry the following instruction into **every** subsequent handoff, replacement README and agent brief. Repair links relative to the new file. A handoff missing this instruction is incomplete.
 
-> Read the technical map and documents 42–46 before planning or changing code. Use the established vocabulary. Document new terms and meanings in the same change, distinguish current behavior from future work, and repeat this instruction in every successor handoff. Record source revision, release pair, wire version, unresolved finding IDs, checks run or skipped, and the next verification step.
+> Read the technical map and documents 42–48 before planning or changing code. Use the established vocabulary. Document new terms and meanings in the same change, distinguish current behavior from future work, and repeat this instruction in every successor handoff. Record source revision, release pair, wire version, unresolved finding IDs, checks run or skipped, and the next verification step.

@@ -1,5 +1,11 @@
 # 05 | Planning roadmap, decision register and acceptance gates
 
+## December 28, 2026 · Merged baseline and prerequisites
+
+**Phase 2.5 feature work is on hold.** [Stabilization handoff and seven required gates](47-phase-2-5-handoff.md) · [Complete 28-finding record](../HANDOFF.md#full-audit-record-for-the-next-maintainer) · [Integration contracts](48-integration-contracts.md). Resolve the audit before starting the original pilot. All new capabilities in 39–41 remain future work.
+
+PR #1 merged at f86c301 with no file differences from its reviewed tip. The new order is baseline and restore, publication isolation, record integrity, editorial meaning, compatibility, scale and sign-off. Earlier phase sequences resume only after G6. The merge itself supplies no deployment or acceptance evidence.
+
 ## December 28, 2026 · Code ownership and language
 
 Adopt the [maintenance contract](42-codebase-map.md) and [canonical vocabulary](44-vocabulary.md) for each change and every downstream handoff. Check [A01–A16](46-audit-findings.md) before expanding the relevant workflows. Resolve starter publication risk before production. Preserve weekly import keys and distinguish import review from proposed numeric triage. These are documentation decisions. No runtime change or release.

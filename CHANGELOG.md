@@ -1,5 +1,9 @@
 # Changelog
 
+## Merged baseline and audit · December 28, 2026
+
+Merged PR #1 into main at f86c301. The [full handoff](HANDOFF.md) records 28 open findings. [Seven stabilization gates and the QA log](docs/47-phase-2-5-handoff.md) now precede the original Phase 2.5 pilot. Updated the technical map and reference dictionaries and documented [integration contracts](docs/48-integration-contracts.md). This documentation checkpoint changes no runtime file, release version or deployment.
+
 ## Connected public experience · 0.4.0-alpha.1 · December 27, 2026
 
 [Install, test results, open issues and remaining plan](docs/37-connected-public-experience.md) · [Site Core ZIP](dist/scca-site-core-0.4.0-alpha.1.zip) · [gomadr.com theme ZIP](dist/scca-action-gomadr-0.4.0-alpha.1.zip)

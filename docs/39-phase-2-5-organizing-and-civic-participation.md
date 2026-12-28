@@ -1,6 +1,8 @@
 # 39 | Phase 2.5 — Organizing and civic participation
 
-**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** Companion to §§4–8. Use [agenda identity and outcomes](40-phase-2-5-agenda-minutes-notes-and-decisions.md) with the proposed writer triage fields, staff review queue and public method cutoffs. Extend the two-cycle pilot with the 21 checks in document 41. No runtime changes.
+**Phase 2.5 feature work is on hold.** [Stabilization handoff and seven required gates](47-phase-2-5-handoff.md) · [Complete 28-finding record](../HANDOFF.md#full-audit-record-for-the-next-maintainer) · [Integration contracts](48-integration-contracts.md). Resolve the audit before starting the original pilot. All new capabilities in 39–41 remain future work.
+
+**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** Companion to ``4–8. Use [agenda identity and outcomes](40-phase-2-5-agenda-minutes-notes-and-decisions.md) with the proposed writer triage fields, staff review queue and public method cutoffs. Extend the two-cycle pilot with the 21 checks in document 41. No runtime changes.
 
 **December 28, 2026 · Implementation plan for review · No production or staging changes**
 
