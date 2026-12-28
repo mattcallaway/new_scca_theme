@@ -1,14 +1,25 @@
 # Project instructions for design and development agents
 
-## First task · Stabilize merged main before Phase 2.5
+## Canonical Baseline · Start Here
 
-**HOLD · 0 of 7 gates signed off.** Start with a verified private restore, then prevent unintended writes and public exposure. Follow the [Phase 2.5 handoff and benchmarks](docs/47-phase-2-5-handoff.md) and [integration contracts](docs/48-integration-contracts.md). The [full audit record](HANDOFF.md#full-audit-record-for-the-next-maintainer) covers A01–A28. Original Phase 2.5 goals in documents 39–41 are **future work**. This order supersedes earlier instructions below.
+**Read [00-canonical-baseline.md](docs/00-canonical-baseline.md) first.** It is the owner-approved single source of truth reconciling `docs/01`–`docs/49`. Where any older document or lower section conflicts with `docs/00-canonical-baseline.md`, **`docs/00-canonical-baseline.md` wins**.
 
-[PR #1](https://github.com/mattcallaway/new_scca_theme/pull/1) merged into main at [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38). The release pair remains 0.4.0-alpha.1 with Weekly JSON 0.1.0-draft. Merge and documentation updates do not deploy WordPress.
+Key locked decisions (see [00-canonical-baseline.md](docs/00-canonical-baseline.md) for full details):
+- **Homepage & product:** 3-column reporting-first hybrid ([design/hybrid/README.md](design/hybrid/README.md)) — revert `0.4.0-alpha.1`'s two-area Composition A drift before launch.
+- **Meetings & workflow:** Keep the 4-meeting chronological homepage cap + full calendar/hub link; start with LLM companion JSON upload (`0.1.0-draft`), deferring automated scrapers until post-launch.
+- **Architecture, type & imagery:** Permanent hybrid PHP theme (D05 block-theme retired); Source Serif 4 headlines + Source Sans 3 UI/body; strict ban on AI-generated imagery **and no illustrations at all** (genuine SCCA/local photography only).
+- **Command Center & hubs:** Keep the 4-tab Command Center + `Weekly JSON` uploader and Municipality + Issue Activity Hubs.
+- **Phase 2.5 & branches:** **Defer ALL of Phase 2.5 (`docs/38`–`41`, `codex/phase-2-5-pilot`) until after production cutover.** Review/merge `codex/g0-restore-evidence` and `codex/g1-contain-publication`; follow G0–G6 → restore 3-column hybrid → close P0 recovery → production cutover.
+
+## First task · Stabilize merged main before production cutover
+
+**HOLD · 0 of 7 gates signed off on `main`.** Start with a verified private restore (G0), then prevent unintended writes and public exposure (G1), then complete G2–G6, restore the 3-column hybrid layout, and close P0 recovery items. Follow [00-canonical-baseline.md](docs/00-canonical-baseline.md), [47-phase-2-5-handoff.md](docs/47-phase-2-5-handoff.md), [48-integration-contracts.md](docs/48-integration-contracts.md), and [49-independent-assessment.md](docs/49-independent-assessment.md). The [full audit record](HANDOFF.md#full-audit-record-for-the-next-maintainer) covers A01–A28. All Phase 2.5 goals in documents 38–41 are **deferred until after production cutover**. This order supersedes earlier instructions below.
+
+[PR #1](https://github.com/mattcallaway/new_scca_theme/pull/1) merged into main at [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) (`main` is at `2ed0051`). The release pair remains 0.4.0-alpha.1 with Weekly JSON 0.1.0-draft. Merge and documentation updates do not deploy WordPress.
 
 ## Required reading for every change and handoff
 
-Read the [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md), [audit findings](docs/46-audit-findings.md), [gate record](docs/47-phase-2-5-handoff.md) and [reader and writer contracts](docs/48-integration-contracts.md) before planning, coding or handing off work.
+Read [00-canonical-baseline.md](docs/00-canonical-baseline.md), [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md), [audit findings](docs/46-audit-findings.md), [gate record](docs/47-phase-2-5-handoff.md), [reader and writer contracts](docs/48-integration-contracts.md), and [independent assessment](docs/49-independent-assessment.md) before planning, coding or handing off work.
 
 Use the established terms and keys. Search for an existing owner before adding a helper, flag or synonym. Document new terms, aliases, functions, tests and behavior in the affected references in the same change. Mark proposals as future work until verified. **Repeat this requirement and the links in every successor handoff**, including replacements and summaries. Carry forward the revision, release pair, schema version, all finding dispositions, gate statuses, verification gaps and next check.
 
@@ -42,4 +53,4 @@ Read in order:
 Each later visual proposal must state: task, content hierarchy, design contract conformance, real assets, mobile order, edge cases, contrast/keyboard considerations, rejected defaults, any deliberate exception and next decision. A later build must also include rendered evidence, source-integrity and functional tests, integration safety and QA results. No “looks premium” acceptance criterion.
 
 ## Staging content policy
-On the testing server, fill empty editorial areas with visibly identified Lorem ipsum placeholders so reviewers can judge layout and density. This includes Meetings to Watch when no upcoming staff selections exist, lead stories, participation, history and empty content areas. Prefer real content immediately when available. Keep the weekly calendar accessible. Never invent dates, agencies, positions, events, donation targets or calls to action. Never save sample records to WordPress. Use tools/staging-theme.py with the test hostname and a separate ZIP destination. Never deploy a preview ZIP to production. Check the public release contains no staging-preview.php and disable preview settings before cutover.
+Clearly labeled synthetic/demo records and Lorem ipsum placeholders are **allowed on approved staging (`gomadr.com`) and local dev** for layout review and G1/G2 testing, under strict guardrails: **opt-in only (off by default)**, **excluded from production ZIPs**, and **real outbound forms/emails suppressed**. Prefer real content immediately when available and keep the weekly calendar accessible. Never present invented dates, agencies, positions, events, donation targets or calls to action as real SCCA content. Use `tools/staging-theme.py` with the test hostname and a separate ZIP destination. Never deploy a preview ZIP to production. Check that any public release contains no `staging-preview.php` or starter writer and disable preview/demo settings before cutover.

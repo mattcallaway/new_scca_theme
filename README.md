@@ -1,16 +1,20 @@
 # Sonoma County Conservation Action | WordPress redevelopment
 
-## First task · Stabilize merged main before Phase 2.5
+## Canonical Baseline · Start Here
 
-**HOLD · 0 of 7 gates signed off.** Start with a verified private restore, then prevent unintended writes and public exposure. Follow the [Phase 2.5 handoff and benchmarks](docs/47-phase-2-5-handoff.md) and [integration contracts](docs/48-integration-contracts.md). The [full audit record](HANDOFF.md#full-audit-record-for-the-next-maintainer) covers A01–A28. Original Phase 2.5 goals in documents 39–41 are **future work**. This order supersedes earlier instructions below.
+**Read [00-canonical-baseline.md](docs/00-canonical-baseline.md) first.** It is the owner-approved single source of truth reconciling `docs/01`–`docs/49` (3-column reporting-first hybrid, 4-meeting homepage cap, LLM companion JSON `0.1.0-draft`, permanent hybrid PHP theme, genuine photography only with no illustrations, 4-tab Command Center + Municipality/Issue hubs, opt-in labeled staging demos/Lorem ipsum, and all Phase 2.5 work deferred until after production cutover). Where any lower section or older doc conflicts with `docs/00-canonical-baseline.md`, **`docs/00-canonical-baseline.md` wins**.
 
-[PR #1](https://github.com/mattcallaway/new_scca_theme/pull/1) merged into main at [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38). The release pair remains 0.4.0-alpha.1 with Weekly JSON 0.1.0-draft. Merge and documentation updates do not deploy WordPress.
+## First task · Stabilize merged main before production cutover
 
-**For joint review** · [Independent assessment of the merged source](docs/49-independent-assessment.md) covers the A20 clarification, unresolved staging policy, partner selection and recommended G0–G6 sequence. All findings remain open.
+**HOLD · 0 of 7 gates signed off on `main`.** Start with a verified private restore (G0), then prevent unintended writes and public exposure (G1), then complete G2–G6, restore the 3-column hybrid homepage layout, and close P0 recovery items before production cutover. Follow [00-canonical-baseline.md](docs/00-canonical-baseline.md), [47-phase-2-5-handoff.md](docs/47-phase-2-5-handoff.md), [48-integration-contracts.md](docs/48-integration-contracts.md), and [49-independent-assessment.md](docs/49-independent-assessment.md). The [full audit record](HANDOFF.md#full-audit-record-for-the-next-maintainer) covers A01–A28. All Phase 2.5 goals in documents 38–41 (and parked branch `codex/phase-2-5-pilot`) are **deferred until after production cutover**. This order supersedes earlier instructions below.
+
+[PR #1](https://github.com/mattcallaway/new_scca_theme/pull/1) merged into main at [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) (`main` is at `2ed0051`). The release pair remains 0.4.0-alpha.1 with Weekly JSON 0.1.0-draft. Merge and documentation updates do not deploy WordPress.
+
+**For joint review** · [Independent assessment of the merged source](docs/49-independent-assessment.md) covers the A20 clarification, partner selection, and recommended G0–G6 sequence (the staging fixture policy is now resolved in [00-canonical-baseline.md](docs/00-canonical-baseline.md)). All findings remain open.
 
 ## Required reading for every change and handoff
 
-Read the [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md), [audit findings](docs/46-audit-findings.md), [gate record](docs/47-phase-2-5-handoff.md) and [reader and writer contracts](docs/48-integration-contracts.md) before planning, coding or handing off work.
+Read [00-canonical-baseline.md](docs/00-canonical-baseline.md), [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md), [audit findings](docs/46-audit-findings.md), [gate record](docs/47-phase-2-5-handoff.md), [reader and writer contracts](docs/48-integration-contracts.md), and [independent assessment](docs/49-independent-assessment.md) before planning, coding or handing off work.
 
 Use the established terms and keys. Search for an existing owner before adding a helper, flag or synonym. Document new terms, aliases, functions, tests and behavior in the affected references in the same change. Mark proposals as future work until verified. **Repeat this requirement and the links in every successor handoff**, including replacements and summaries. Carry forward the revision, release pair, schema version, all finding dispositions, gate statuses, verification gaps and next check.
 

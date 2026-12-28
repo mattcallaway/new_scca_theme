@@ -1,0 +1,78 @@
+# 00 | Canonical Project Baseline (Single Source of Truth)
+
+**Effective:** December 28, 2026 (Owner-approved reconciliation of `docs/01`–`docs/49`)  
+**Supersedes:** Conflicting product framing, layout, staging-policy, architecture, and Phase 2.5 instructions in `docs/01`–`docs/41` and earlier handoff sections.  
+**Current `main` revision:** `2ed0051` (PR #1 merged at `f86c301`) · **Release pair:** `0.4.0-alpha.1` · **Weekly JSON:** `0.1.0-draft`  
+**Stabilization status:** **HOLD · 0 of 7 gates (G0–G6) signed off on `main`** · **Findings:** `A01`–`A28` all open (see [46-audit-findings.md](46-audit-findings.md), [47-phase-2-5-handoff.md](47-phase-2-5-handoff.md), [49-independent-assessment.md](49-independent-assessment.md)).
+
+> **Rule for every contributor and agent:** Start here. When any older document (`docs/01`–`docs/41`) or legacy section contradicts this file, **this file wins**. Do not prepend conflicting status banners to older documents; update this baseline and the active technical references ([11](11-technical-map.md), [42](42-codebase-map.md)–[49](49-independent-assessment.md)) instead.
+
+---
+
+## 1. Locked Owner Decisions
+
+| # | Area | Authoritative Decision | Explicitly Retired / Superseded |
+|---|---|---|---|
+| **1** | **Product & homepage identity** | **3-column reporting-first hybrid** ([design/hybrid/README.md](../design/hybrid/README.md)): editorial/reporting lead in Column 1, action & organizing in Column 2, government dates in Column 3. | `0.4.0-alpha.1`'s shift to Phase 2 Composition A's two-area layout (unauthorized drift — revert/reconcile back to the 3-column hybrid before launch). Retires the unresolved tension between D01/D02 and D29. |
+| **2a** | **Homepage meetings display** | Keep the **4-meeting chronological cap** on the homepage (first four marked dates from today onward) + clear link to the full calendar/activity hub. | Removing the 4-meeting cap or driving the homepage column directly from raw uncurated feeds. |
+| **2b** | **Weekly ingestion workflow** | Start with **LLM companion JSON upload** (`0.1.0-draft`, paired with the existing weekly email workflow from [30-edition-import.md](30-edition-import.md)). Add automated source monitoring/collection (Legistar/Granicus) + WordPress review **after** production launch. | WordPress-first EveryAction HTML exporter ([28-weekly-edition.md](28-weekly-edition.md)) and automated scrapers before launch ([26-meeting-sources.md](26-meeting-sources.md)). |
+| **3** | **Staging (`gomadr.com`) demo, sample & Lorem ipsum policy** | Clearly labeled synthetic/demo records and Lorem ipsum are **allowed on approved staging (`gomadr.com`) and local dev** for testing and review, under strict guardrails: **opt-in only (off by default)**, **excluded from production ZIPs**, and **real outbound forms/emails suppressed**. | Blanket prohibition in earlier `AGENTS.md` (*"Never save sample records to WordPress"*) that deadlocked G1/G2 mutation testing, and `0.2.1`'s default-on Lorem ipsum behavior. |
+| **4a** | **Theme architecture** | **Hybrid PHP theme** (`theme/scca-action`) is the **permanent canonical architecture**. | D05's native block-theme / Full Site Editing target ([04](04-technical-architecture.md), [05](05-roadmap-and-decisions.md)). |
+| **4b** | **Typography** | [DESIGN.md](../DESIGN.md) pairing: **Source Serif 4** for editorial headlines; **Source Sans 3** for navigation, UI, metadata, and body copy. | [12-brand-and-language-plan.md](12-brand-and-language-plan.md)'s inverted sans-headline / serif-body proposal. |
+| **4c** | **Imagery & illustrations** | **Strict ban on AI-generated imagery everywhere** (including drafts, icons, textures, SVGs, placeholders) **AND no illustrations at all** — **genuine SCCA/local photography only**. | `river.svg` and any allowance for original illustrations in [DESIGN.md](../DESIGN.md#L17). |
+| **5a** | **Command Center shape** | Keep the current **4-tab Command Center** (`Meetings`, `Homepage`, `Add & edit content`, `Staging setup`) + `Weekly JSON` uploader ([34-command-center.md](34-command-center.md)) and evolve incrementally in place. | [27-command-center-week.md](27-command-center-week.md)'s 5-view editorial workflow (`Today`/`Coverage`/`Edition`/`Homepage`/`Follow-up`). |
+| **5b** | **Public filtering & discovery** | Keep [33-activity-hubs.md](33-activity-hubs.md)'s **Municipality + Issue** pickers and Activity Hubs. Governing Body pickers and cutoff displays are optional post-launch additions. | [29-local-action.md](29-local-action.md)'s Jurisdiction + Body dropdowns and *"Pin an ongoing issue"* homepage UI as pre-launch requirements. |
+| **6** | **Phase 2.5 scope** | **Defer ALL of Phase 2.5** ([docs/38](38-organizing-and-elections-ideas.md)–[41](41-phase-2-5-priority-deadlines-and-discovery.md) and branch docs `52`–`53`) until **after** the core 3-column hybrid + restored site is live in production. | Starting civic profiles, representative lookup, multi-file minutes/opaque-ID contracts (`40`), or `0.2.0-draft` 1–3 priority/deadline triage (`41`) before production cutover. |
+| **7a** | **Execution sequence** | **Strict path to production:** (1) Finish G0–G6 stabilization → (2) restore the 3-column hybrid homepage layout → (3) close open P0 recovery items (Canvass Hub, heading hierarchy, EveryAction forms, legacy calendar) → (4) production cutover → (5) only then revisit Phase 2.5. | Parallel Phase 2.5 feature development on the production track or shipping unverified design shifts. |
+| **7b** | **Remote branch disposition** | Review and merge **`codex/g0-restore-evidence`** (`docs/50`) and **`codex/g1-contain-publication`** (`docs/51`) into `main` once verified. **Pause/park `codex/phase-2-5-pilot`** (`docs/52`–`53`, `experiments/phase-2-5/`) as an unmerged future experiment. | Treating `codex/phase-2-5-pilot` as an active pre-launch deliverable. |
+
+---
+
+## 2. Canonical Terminology (Disambiguated)
+
+To prevent the terminology collisions documented in [44-vocabulary.md](44-vocabulary.md) and [46-audit-findings.md](46-audit-findings.md) (`A07`, `A08`), use these exact terms in all docs, UI labels, and handoffs:
+
+| Canonical Term | Meaning | Do NOT Call It | Existing Code / Storage Owner |
+|---|---|---|---|
+| **Homepage Lead** | The single staff-selected featured story/item in Column 1 of the 3-column hybrid homepage. | "Priority" | `scca_config.lead` |
+| **Review Flag** | Boolean/marker set during Weekly JSON import indicating an agenda item needs staff attention. Never creates a public placement or numeric rating. | "Priority" | `_scca_mtw_priority` (`'review'` string) |
+| **Publish** | Change a WordPress post/meeting/item status from `draft` to `publish`. | "Approve" | WordPress `post_status` |
+| **Show in Hubs** | Opt an already-published agenda item into public Activity Hub listings. | "Approve" | `_scca_item_public` / hub visibility flag |
+| **Create Tag** | Explicitly authorize creation of a new issue/jurisdiction taxonomy term during Weekly JSON import. | "Approve" | Weekly JSON import tag confirmation |
+| **Working Edition** | Internal non-public staff working list grouping meetings/items for a week (`scca_edition` CPT). It is **not** a frozen public email snapshot. | "Published Edition" / "Frozen Email Snapshot" | `scca_edition` CPT |
+| **Command Center** | The 4-tab WordPress admin desk (`Meetings`, `Homepage`, `Add & edit content`, `Staging setup`) plus the `Weekly JSON` menu. | 5-view desk / Triage queue | `plugins/scca-site-core/desk.php`, `admin.php` |
+
+*(Code identifiers such as `_scca_mtw_priority` remain as-is until a gated refactor updates [44-vocabulary.md](44-vocabulary.md) and [45-weekly-fields.md](45-weekly-fields.md) in the same change.)*
+
+---
+
+## 3. Document Map: Active vs. Historical
+
+Existing files in `docs/01`–`docs/49` remain in place so historical links stay intact, but only the **Active** tier governs current work:
+
+### Active Governing Documents
+1. **[00-canonical-baseline.md](00-canonical-baseline.md)** *(this file)* — Sole authoritative product, policy, sequence, and terminology baseline.
+2. **[AGENTS.md](../AGENTS.md)**, **[README.md](../README.md)**, **[HANDOFF.md](../HANDOFF.md)** — Agent rules, project status, and engineering handoff (subordinate to `00` if any legacy lower section conflicts).
+3. **[design/hybrid/README.md](../design/hybrid/README.md)** & **[DESIGN.md](../DESIGN.md)** — Selected 3-column hybrid layout, color/type tokens (Source Serif 4 + Source Sans 3), and anti-generic standards (subject to Section 1 rules: genuine photography only, no illustrations).
+4. **Code & Stabilization References:** [11-technical-map.md](11-technical-map.md), [42-codebase-map.md](42-codebase-map.md), [43-function-index.md](43-function-index.md), [44-vocabulary.md](44-vocabulary.md), [45-weekly-fields.md](45-weekly-fields.md), [46-audit-findings.md](46-audit-findings.md), [47-phase-2-5-handoff.md](47-phase-2-5-handoff.md), [48-integration-contracts.md](48-integration-contracts.md), and [49-independent-assessment.md](49-independent-assessment.md).
+5. **Recovery & Cutover References:** [16-restored-site-audit.md](16-restored-site-audit.md), [17-recovery-plan.md](17-recovery-plan.md), [24-cutover.md](24-cutover.md).
+
+### Historical / Superseded / Deferred Documents (Do Not Treat as Active Scope)
+- **Early planning (`docs/01`–`15`):** Historical context for SCCA's audit, IA, and `0.1.x`–`0.2.x` builds. Superseded wherever they conflict with Section 1 (block theme, publication vs. organizing framing, `river.svg`, default-on Lorem ipsum, Doc 12 typography).
+- **Recovery logs & workflow pivots (`docs/18`–`34`):** Historical build logs. Doc 26 (scraper-first), Doc 27 (5-view Command Center), Doc 28 (WP-first email exporter), and Doc 29 (Body picker / issue pinning) are **retired**; Doc 30 (LLM JSON upload), Doc 33 (Municipality + Issue hubs), and Doc 34 (4-tab Command Center) describe the retained baseline features.
+- **Phase 1 / Phase 2 redesign (`docs/35`–`37`):** Historical record of `0.4.0-alpha.1`. Composition A's two-area homepage in `docs/36`–`37` is **reverted** in favor of the 3-column hybrid.
+- **Phase 2.5 & Future Ideas (`docs/38`–`41`, plus `codex/phase-2-5-pilot` docs `52`–`53`):** **Deferred until after production cutover.** Do not implement or add schemas (`0.2.0-draft`, `scca.meeting-index`, etc.) before launch.
+
+---
+
+## 4. Current Baseline & Immediate Next Step
+
+- **Repository baseline:** `main` at `2ed0051` (PR #1 merged at `f86c301`), release pair `0.4.0-alpha.1`, Weekly JSON `0.1.0-draft`.
+- **Open findings & gates:** `A01`–`A28` remain open; **0 of 7 gates (G0–G6)** are signed off on `main`.
+- **Outstanding verification gaps:** Real PHP/WordPress runtime, browser matrix (desktop + mobile + keyboard/screen reader), cache invalidation, role boundaries, EveryAction form delivery, Canvass Hub/heading-hierarchy resolution, and legacy calendar verification.
+- **Immediate next check:**
+  1. Review and merge `codex/g0-restore-evidence` (`docs/50`) and `codex/g1-contain-publication` (`docs/51`) into `main`, keeping `codex/phase-2-5-pilot` parked.
+  2. Close remaining G0/G1 residuals and complete **G2–G6** on one candidate while restoring the **3-column reporting-first hybrid** homepage layout and closing open P0 recovery items.
+  3. Complete production cutover before reopening any Phase 2.5 work.
+
+**Handoff requirement:** Every successor handoff must link this file (`docs/00-canonical-baseline.md`) plus [11](11-technical-map.md) and [42](42-codebase-map.md)–[49](49-independent-assessment.md), and carry forward the revision, release pair, schema version, finding dispositions, gate statuses, verification gaps, and next check.
