@@ -168,6 +168,13 @@ function sca_public_home($s,$lead,$news,$action,$org,$history,$archive){
             $rows=$kind==='partner'?$s['partners']:array_map('get_post',array_keys($types[$type]??[]));
         } else {
             $rows=scca_records($type);
+            if ($kind==='issue' && function_exists('scca_campaigns_config')) {
+                $ordered=[];
+                foreach (scca_campaigns_config()['featured'] as $cid) {
+                    if (get_post_type($cid)==='scca_issue') $ordered[]=get_post($cid);
+                }
+                if ($ordered) $rows=array_merge($ordered,$rows);
+            }
             if ($kind==='partner' && $org) array_unshift($rows,$org);
             if ($kind==='action' && $action) array_unshift($rows,$action);
         }
@@ -196,7 +203,11 @@ function sca_public_home($s,$lead,$news,$action,$org,$history,$archive){
             if ($cta=scca_destination($p->ID,$s)) sca_link_to($cta[0],$cta[1].' →');
             echo '</article>';
         }
-        if ($list) sca_link_to($local?scca_activity_url($s['place'],$s['topic']):($kind==='partner'?(sca_route('Coalitions','resources/coalitions')?:get_post_type_archive_link($type)):get_post_type_archive_link($type)),$local?'All matching updates →':'Explore '.strtolower(scca_types()[$type]).' →');
+        if ($list) {
+            $more_url=$local?scca_activity_url($s['place'],$s['topic']):($kind==='partner'?(sca_route('Coalitions','resources/coalitions')?:get_post_type_archive_link($type)):($kind==='issue'?(sca_route('Campaigns','campaigns')?:get_post_type_archive_link($type)):get_post_type_archive_link($type)));
+            $more_label=$local?'All matching updates →':($kind==='issue'?'Explore campaigns →':'Explore '.strtolower(scca_types()[$type]).' →');
+            sca_link_to($more_url,$more_label);
+        }
         echo '</section>';
     }
     if ($history && !isset($used[$history->ID])) {
