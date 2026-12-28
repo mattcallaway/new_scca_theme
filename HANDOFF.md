@@ -57,6 +57,10 @@ PHP CLI was unavailable. WordPress, browser, cache, role, performance, assistive
 
 **Unresolved beyond source review.** Verify installed plugin and theme versions, real PHP and WordPress targets, active custom snippets, calendar owner, role changes, cache behavior, legacy links, actual database orphans and restored content. Keep private evidence out of Git. The next owner must record observed outcomes and unresolved exceptions individually. No issue is closed by this handoff.
 
+### December 28, 2026 · G1 candidate installed on gomadr.com
+
+[PR #8](https://github.com/mattcallaway/new_scca_theme/pull/8) records the installed clean Site Core and gomadr-marked theme candidate at `f4ac46c`, after the recovery rehearsal in [PR #7](https://github.com/mattcallaway/new_scca_theme/pull/7). The starter was absent, sampled requests made no tracked writes, and the three homepage selections and two completed batches matched. Signed-out demo visibility, remaining host and role cases, and preview-off and cache transitions are recorded in [the G1 checkpoint and handoff](docs/51-g1-publication-containment.md). The release headers remain 0.4.0-alpha.1 and Weekly JSON remains 0.1.0-draft. G1 and A25 remain open.
+
 ## Earlier checkpoints and future proposals
 
 The following material records project history and feature intent. Use the gate order above for the next session.
