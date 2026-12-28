@@ -119,6 +119,8 @@ Each suffix below expands to `_scca_org_<suffix>`. References are local post IDs
 | `scca_import_lock`, `scca_mtw_busy` | Starter option lock with 180-second stale check and shared weekly/desk operation lock with finally cleanup. Different recovery behavior. |
 | `scca_mtw_{user}_{token}`, `scca_mtw_notice_{user}`, `scca_org_error_{user}_{id}` | Hour-long preview and short-lived per-user notices for import and structured saves. Never copy tokens into reports. |
 
+The **staging plugin package** contains the starter publisher and uses the same WordPress plugin directory as the clean package. The starter is available only when both site hosts pass the demo allowlist. The **staging theme package** carries the host marker for visual preview. The marker and the Homepage placeholder switch must both permit preview. Agenda item publication still requires its own editorial approval. See [G1 verification](51-g1-publication-containment.md).
+
 ### Request and rendering contracts
 
 - Public GET keys are `scca_hub=1`, `scca_place`, `scca_topic`, `scca_slice`, `scca_past=1` and legacy `scca_panel=activity`. Missing selection dimensions mean all. Invalid arrays, repeated or unknown filter values fail closed in the current scope path. `#agenda-<item ID>` links to approved content within the parent. `#local-finder` and `#meetings` are in-page destinations.

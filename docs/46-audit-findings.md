@@ -41,6 +41,8 @@ The [function index](43-function-index.md) counts exact textual mentions. A capa
 
 ## Read-only orphan check for a staging copy
 
+The [G1 publication containment record](51-g1-publication-containment.md) tracks the starter and preview candidate for A01 and A24 and the remaining A25 exposure checks.
+
 1. Record source and installed versions, date, timezone and site identity. Inventory each registered type by status including trash. Report counts and IDs privately. Avoid copying staff notes or raw imports to Git.
 2. Walk every typed reference in [44](44-vocabulary.md) in both directions. Distinguish absent optional values, wrong type, missing target, trashed target, inaccessible target and a legitimate draft. Check meeting to body, item to meeting, outcome to item and next, edition to items, placement to target and action dependencies. Detect self-links and successor cycles.
 3. Compare scalar and plural references, homepage IDs, selected pages, assigned terms, pending suggestions and the fixed location directory. Flag credit changes and links to expired asks separately from broken references.

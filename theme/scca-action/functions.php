@@ -60,14 +60,17 @@ function sca_directory(){
     }
 }
 function sca_preview_content(){
+    if (!function_exists('wp_get_environment_type') || !function_exists('scca_placeholder') || !scca_placeholder()) return false;
+    $home=strtolower((string)wp_parse_url(home_url('/'),PHP_URL_HOST));
+    $site=strtolower((string)wp_parse_url(site_url('/'),PHP_URL_HOST));
+    if ($home==='' || $home!==$site || preg_match('/(?:^|\.)scconservationaction\.org\.?$/D',$home)) return false;
+    $test_environment=in_array(wp_get_environment_type(),['local','development','staging'],true);
     $marker=__DIR__.'/staging-preview.php';
     if(is_file($marker)){
         $host=require $marker;
-        return $host && $host===wp_parse_url(home_url('/'),PHP_URL_HOST);
+        return $host===$home && ($test_environment || (function_exists('scca_desk_demo_allowed') && scca_desk_demo_allowed()));
     }
-    return function_exists('wp_get_environment_type') &&
-        in_array(wp_get_environment_type(),['local','development','staging'],true) &&
-        function_exists('scca_placeholder') && scca_placeholder();
+    return $test_environment;
 }
 function sca_lorem(){
     if(sca_preview_content()) echo '<p class="placeholder"><small>Placeholder</small> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>';

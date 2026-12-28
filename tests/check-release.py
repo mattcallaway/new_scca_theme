@@ -5,13 +5,24 @@ import json, re, sys
 base=Path(__file__).resolve().parents[1]
 historical=len(sys.argv)==1
 folder=base/'dist' if historical else Path(sys.argv[1])
-for filename, root, required in [
-    ('scca-site-core','scca-site-core',['admin.php','hybrid.php','starter.json','import.php','import.js','display.php','scca-site-core.php']),
-    ('scca-action-theme','scca-action',['index.php','front-page.php','style.css','theme.json','logo.webp','hybrid.css','menu.js'])]:
+staging_plugin=sys.argv[2:]==['--staging-plugin-only']
+starter_files={'starter.json','import.php','import.js'}
+components=[
+    ('scca-site-core','scca-site-core',['admin.php','hybrid.php','display.php','scca-site-core.php']),
+    ('scca-action-theme','scca-action',['index.php','front-page.php','style.css','theme.json','logo.webp','hybrid.css','menu.js'])]
+if staging_plugin:
+    _, root, required=components[0]
+    components=[('scca-site-core-staging',root,required)]
+for filename, root, required in components:
     source=base/('theme' if root=='scca-action' else 'plugins')/root
     header='style.css' if root=='scca-action' else 'scca-site-core.php'
     version='0.2.1' if historical else re.search(r'(?m)^ *\*? *Version: *([0-9a-zA-Z.-]+)',(source/header).read_text()).group(1)
     with ZipFile(folder/f'{filename}-{version}.zip') as z:
+        if root=='scca-site-core':
+            if historical or staging_plugin:
+                required += sorted(starter_files)
+            else:
+                assert not starter_files.intersection(Path(member).name for member in z.namelist())
         if not historical:
             assert z.read(root+'/'+header)==(source/header).read_bytes()
             if root=='scca-site-core':

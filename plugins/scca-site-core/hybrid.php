@@ -36,7 +36,7 @@ function scca_save_hybrid($new,$data){
     return $new;
 }
 add_action('init',function(){add_post_type_support('page','excerpt');},20);
-require_once __DIR__.'/import.php';
+if (is_file(__DIR__.'/import.php')) require_once __DIR__.'/import.php';
 
 // Keep editorial links editable even when a regular page is used as a homepage feature.
 function scca_link_fields(){
