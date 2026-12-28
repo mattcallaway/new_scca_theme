@@ -84,7 +84,20 @@ These 7 check valves exist specifically to prevent intention drift, speculative 
 
 ---
 
-## 5. Current Baseline & Immediate Next Step
+## 5. Post-Cutover Draft Trajectory (Deferred — Phase 3A / 3B / 4)
+
+*Draft roadmap only — **all items below remain deferred until after G0–G6 sign-off, P0 recovery, and production cutover** (per §1 #6 and #7a). No code, schema (`0.2.0-draft`), or speculative sub-specs before launch.*
+
+| Wave | Scope | Maintenance & Gate Principle |
+|---|---|---|
+| **Launch (Active Track)** | G0–G6 stabilization + P0 recovery + production cutover on `0.4.0-alpha.1` (`reconcile/canonical-baseline`). Prove the weekly LLM JSON → Command Center → Homepage/Hubs loop live for 4+ weeks. | Active now. Preserve the approved `0.4.0-alpha.1` homepage layout. |
+| **Phase 3A (Low maintenance, high payoff)** | (1) **"What Happened?"** closing the loop on *Meetings to Watch* via `scca_outcome` + weekly email recap; (2) **Time-based participation filter** (`2 min`, `10 min`, `30 min`, `Evening`, `Ongoing`) on existing actions/volunteer roles; (3) **Issue-level "Who Decides?" tables** (distinguishing emailing an official vs. formal public comment) + a clean **Official Representative Lookup** handoff page (Santa Rosa, Sonoma County, CA Legislature, U.S. House). | Low ongoing editorial burden; reuses existing CPTs (`scca_outcome`, `scca_action`, `scca_issue`). |
+| **Phase 3B (After 3A is sustainable)** | (4) **Action-oriented Coalition Directory** (reusing `scca_partner` + place/issue tags + reviewed partner update form); (5) **Board Watcher coverage table & observation intake** (only with a named staff/volunteer owner to follow up on submissions). | Requires active staff triage capacity to prevent stale listings. |
+| **Phase 4 (Dedicated data/research capacity)** | (6) Anonymous street-address-to-district GIS **Representative Finder** (no addresses stored in WordPress/CRM/logs; City/County/State/Fed first, special districts later); (7) Year-round **Elections & Accountability Center** anchored to SCCA-followed decisions + official minutes links; (8) Personalized EveryAction/RSS issue subscriptions; (9) Optional self-hosted `Source Serif 4` + `Source Sans 3` upgrade and Spanish-language delivery. | Separate owner decision after Phase 3 evidence and staffing review. |
+
+---
+
+## 6. Current Baseline & Immediate Next Step
 
 - **Repository baseline:** `main` at `2ed0051` (PR #1 merged at `f86c301`), release pair `0.4.0-alpha.1`, Weekly JSON `0.1.0-draft`. Active stabilization branch: `reconcile/canonical-baseline` (ported 12 clean G1 containment files, fixed High + Medium audit bugs, retired dead helpers `A12`–`A14`, and aligned reference docs `11`/`42`–`44`/`46`/`48`).
 - **Verified live staging (`gomadr.com`, `VERIFIED LIVE` Dec 28, 2026):** WordPress `7.2`, PHP `7.4.33` (LiteSpeed, EOL — blocks some plugin updates), MariaDB `10.11.20`, `WP_ENVIRONMENT_TYPE=production`; active `SCCA Action 0.4.0-alpha.1` + `SCCA Site Core 0.4.0-alpha.1` (G1 clean build: `Staging setup` tab absent); 10 active demo meetings + 3 Santa Rosa 2027 homepage meetings (marked "No location for picker"); Lorem ipsum checked on; Donate/Join URLs blank; 7 legacy `Code Snippets` active; `AccessiYes` overlay active; 2 homepage 404 thumbnails.
