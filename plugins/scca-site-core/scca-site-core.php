@@ -78,10 +78,6 @@ function scca_records($type,$limit=0) {
     });
     return $limit?array_slice($rows,0,$limit):$rows;
 }
-function scca_week(){
-    $end=scca_clock()->modify('sunday this week')->format('Y-m-d');
-    return array_filter(scca_records('scca_meeting'),function($r) use ($end){return scca_info($r->ID,'watch') && scca_info($r->ID,'date')<=$end;});
-}
 function scca_fields($type) {
     $f=[];
     if(in_array($type,['scca_event','scca_meeting'],true)){

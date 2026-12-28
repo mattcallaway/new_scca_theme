@@ -1,15 +1,13 @@
 # 11 | Technical map for the SCCA organizing hub
 
-## Merged technical baseline · December 28, 2026
+**Canonical baseline:** [00-canonical-baseline.md](00-canonical-baseline.md) · **Phase 2.5 feature work is deferred until after production cutover.** [Stabilization handoff and seven required gates](47-phase-2-5-handoff.md) · [Complete 28-finding record](../HANDOFF.md#full-audit-record-for-the-next-maintainer) · [Integration contracts](48-integration-contracts.md) · [Independent assessment](49-independent-assessment.md).
 
-**Phase 2.5 feature work is on hold.** [Stabilization handoff and seven required gates](47-phase-2-5-handoff.md) · [Complete 28-finding record](../HANDOFF.md#full-audit-record-for-the-next-maintainer) · [Integration contracts](48-integration-contracts.md). Resolve the audit before starting the original pilot. All new capabilities in 39–41 remain future work.
-
-| Workstream | Current implementation | Required stabilization | Future owner after G6 |
+| Workstream | Current implementation (`reconcile/canonical-baseline`) | Required stabilization | Future owner after cutover |
 | --- | --- | --- | --- |
-| Release and environment | Clean Core includes a starter writer. Preview marker and demo controls use separate checks. | G0–G1, private restore, host and route matrix, prevent sample writes | Release maintainer verifies production compatibility and cutover independently |
-| Import and identity | Weekly draft keys, source digests, parent links and batch snapshots | G2, repair matching, interruption recovery and action dependency checks | Core owns permanent IDs, minutes, evidence and reviewed corrections |
-| Administrative state | Multiple editor saves, two approval surfaces and a desk | G2–G3, reconcile writers, permission checks and state transitions | Desk adds follow-up only after the existing controls agree |
-| Public discovery | Shared selection feeds different reader policies | G3–G4, enforce documented time, place, consent, ordering and archival rules | Core supplies approved decisions, contacts and deadlines to theme presentation |
+| Release and environment | Production ZIPs exclude `import.php`/`import.js`/`starter.json`. `publication.php` contains `_scca_sample`/`scca-demo:*` fixtures and closed CPTs. `sca_preview_content()` enforces opt-in Lorem ipsum + matching host + production-domain block. | G0–G1 runtime verification on PHP 7.4.33 / `gomadr.com` host & cache matrix | Release maintainer verifies production compatibility and cutover independently |
+| Import and identity | Weekly draft keys, canonical-sorted digests (`scca_mtw_canonical`), exact-key-first matching, 300s stale-lock recovery, omission logging (`$log['skipped']`), and `_scca_requires_meeting` undo check | G2 runtime verification of matching, interruption recovery, and undo | Core owns permanent IDs, minutes, evidence and reviewed corrections |
+| Administrative state | Optimistic version checks across all four `save_post` metaboxes, parent snapshot check in `scca_desk_apply`, unified midnight handling (`A06`), and consistent topic labels (`A07`) | G2–G3 runtime verification of concurrent edits, roles and state transitions | Desk adds follow-up only after production cutover |
+| Public discovery | Shared selection (`scca_scope`) with first-hit partner preservation (`A09`), reciprocal plural related-work queries, multi-day event eligibility (`A26`), non-empty body-area inheritance (`A10`), and disk-checked thumbnails (`sca_has_photo`) | G3–G4 runtime verification of ordering, archival rules, and P0 recovery | Core supplies approved decisions, contacts and deadlines post-launch |
 | Growth | Request-local cache and broad reads | G5–G6, prove capacity and equivalent results on a restored candidate | Consider a rebuildable index only if measurements justify it |
 
 The [merged source](https://github.com/mattcallaway/new_scca_theme/tree/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) preserves the inventoried runtime below. The following older implementation and planning notes retain their original dates.
@@ -30,7 +28,7 @@ Baseline **8989369 · Site Core and SCCA Action 0.4.0-alpha.1**. Current means p
 | Current | SCCA Action PHP theme | Responsive navigation, connected homepage, full hub, archives, details and fallback pages. Uses theme.json. Site Core supplies durable data. |
 | Current | Staff and external destinations | Staff supply official links, action URLs and donation or membership destinations. The theme can link out. Submission, payment and receipt handling belong to the destination. |
 | Internal | Site Core | Weekly editions, proposed placements and outcome records. Storage does not imply automated scheduling or a public decision feed. |
-| Staging only | Release tooling and setup | Domain-bound preview theme, diagnostics and restoration checks. The separate starter writer is bundled in Core and needs the [A01 production guard](46-audit-findings.md). |
+| Staging only | Release tooling and setup | Domain-bound preview theme, diagnostics and restoration checks. Starter writer (`import.php`/`import.js`/`starter.json`) is excluded from clean production ZIPs (`--staging-plugin-only` only) and server-side gated by `scca_desk_demo_allowed()`. |
 
 ### Future work and dependencies
 

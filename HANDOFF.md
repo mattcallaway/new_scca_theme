@@ -10,11 +10,13 @@
 
 [PR #1](https://github.com/mattcallaway/new_scca_theme/pull/1) merged into main at [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) (`main` is at `2ed0051`). The release pair remains 0.4.0-alpha.1 with Weekly JSON 0.1.0-draft. Merge and documentation updates do not deploy WordPress.
 
-**For joint review** · [Independent assessment of the merged source](docs/49-independent-assessment.md) covers the A20 clarification, partner selection, and recommended G0–G6 sequence (the staging fixture policy is now resolved in [00-canonical-baseline.md](docs/00-canonical-baseline.md)). All findings remain open.
+**For joint review** · [Independent assessment of the merged source](docs/49-independent-assessment.md) covers the A20 clarification, partner selection, and recommended G0–G6 sequence (the staging fixture policy is now resolved in [00-canonical-baseline.md](docs/00-canonical-baseline.md)). Code fixes for 19 of 28 findings are staged on branch `reconcile/canonical-baseline` awaiting PHP 7.4.33 / WordPress runtime verification (see [46-audit-findings.md](docs/46-audit-findings.md)).
 
 ## Required reading for every change and handoff
 
 Read [00-canonical-baseline.md](docs/00-canonical-baseline.md), [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md), [audit findings](docs/46-audit-findings.md), [gate record](docs/47-phase-2-5-handoff.md), [reader and writer contracts](docs/48-integration-contracts.md), and [independent assessment](docs/49-independent-assessment.md) before planning, coding or handing off work.
+
+Follow the **7 Anti-Drift Check Valves** in [AGENTS.md](AGENTS.md) and [00-canonical-baseline.md](docs/00-canonical-baseline.md) §4, and include the **5-Line Handoff Check** in every successor handoff.
 
 Use the established terms and keys. Search for an existing owner before adding a helper, flag or synonym. Document new terms, aliases, functions, tests and behavior in the affected references in the same change. Mark proposals as future work until verified. **Repeat this requirement and the links in every successor handoff**, including replacements and summaries. Carry forward the revision, release pair, schema version, all finding dispositions, gate statuses, verification gaps and next check.
 
@@ -120,7 +122,7 @@ The goal is a dependable organizing site where residents can understand a local 
 
 | Surface | Current state |
 |---|---|
-| [Staging](https://gomadr.com/) | SCCA Action 0.3.0-alpha.1.12, Site Core 0.2.1. Public visitor views confirmed. Treat all staging output as public. WordPress 7.2 and PHP 7.4.33 were reported by staging Site Health during this work. Recheck before compatibility decisions. |
+| [Staging](https://gomadr.com/) | `VERIFIED LIVE` (Dec 28, 2026): **SCCA Action `0.4.0-alpha.1`**, **SCCA Site Core `0.4.0-alpha.1`** (G1 clean build; `Staging setup` tab absent). WordPress `7.2`, PHP `7.4.33` (LiteSpeed, EOL), MariaDB `10.11.20`, `WP_ENVIRONMENT_TYPE=production`. Treat all staging output as public. |
 | [Production](https://scconservationaction.org/) | Reference only. Runtime, backups and delivery remain unverified. No cutover. |
 | Git | Compare the merged baseline, current main and local changes before edits. [e7cd3e1](https://github.com/mattcallaway/new_scca_theme/commit/e7cd3e128b0689f370b5262263010b1788da2953) introduced the hybrid study build, [2a2d644](https://github.com/mattcallaway/new_scca_theme/commit/2a2d6446cef5c34b4fba524ad91b434423aac7c2) the visitor preview and [fbbda78](https://github.com/mattcallaway/new_scca_theme/commit/fbbda786bf29aceb1b0936e4fca4a156b6a5f309) the current header. |
 | Settings outside Git | Nimble site-wide header/footer uses the active theme. Main is assigned to Primary. WPCode global header scroll script was removed. Conditional snippet 4024 skips Donate, leaving gala/event handling intact. Autoptimize and legacy calendar snippets remain active. Verify before changing anything. |

@@ -1,6 +1,6 @@
 # 44 | SCCA vocabulary, records and controls
 
-**Rechecked on main f86c301 · December 28, 2026.** [Audit home](42-codebase-map.md) · [Functions](43-function-index.md) · [Wire contract](45-weekly-fields.md) · [Conflicts](46-audit-findings.md)
+**Canonical baseline:** [00-canonical-baseline.md](00-canonical-baseline.md) · **Updated on `reconcile/canonical-baseline` · December 28, 2026.** [Audit home](42-codebase-map.md) · [Functions](43-function-index.md) · [Wire contract](45-weekly-fields.md) · [Conflicts](46-audit-findings.md)
 
 Use the first column as the preferred wording for new handoffs, issue descriptions, tests and staff help. Existing keys stay intact until a reviewed migration. “Future” reserves a concept without creating a working field.
 
@@ -18,7 +18,7 @@ Use the first column as the preferred wording for new handoffs, issue descriptio
 | Action | `scca_action` | Public ask. “Alert” means an eligible action in discovery. “Take Action” is the label. A destination link alone is not an action record. |
 | Event | `scca_event` | Attendance opportunity distinct from a government meeting. |
 | Partner | `scca_partner` | Public organization. “Coalitions” is the collection label. Project credit requires its own review. |
-| Weekly edition | `scca_edition` | Internal editorial selection for a week. Never use this as the identity of the meeting or its agenda. |
+| Working Edition | `scca_edition` | Internal non-public staff working list for a week (not a frozen public email snapshot). Never use this as the identity of the meeting or its agenda. |
 | Placement | `scca_placement` | Internal proposed promotion record. The current homepage reads settings and meeting marks independently. |
 | Outcome | `scca_outcome` | Internal result tied to an item. Reviewed public decisions, individual motions and evidence revisions are future work. |
 | Import batch | `scca_mtw_batch` | Private operational journal. Several attempts may concern the same edition. |
@@ -27,11 +27,11 @@ Use the first column as the preferred wording for new handoffs, issue descriptio
 | Activity hub | `scca_hub=1` | Paged public result view. Activity hubs in admin is a second, older item approval surface. |
 | Published | WordPress `publish` | Publication status of one record. It does not imply eligibility, approval or placement. |
 | Active | `scca_open()` | Public type passes current date, status, protection, pause and dependency checks. Historical discovery is a separate test. |
-| Approved item | `_scca_public_item` | Explicit permission to surface an otherwise eligible internal agenda summary. |
+| Show in Hubs | `_scca_public_item` | Explicit permission to surface an otherwise eligible internal agenda summary in Activity Hubs. Do not call this "Approve". |
 | Marked meeting | `_scca_watch` | A candidate for the first four chronological slots. Avoid calling this “scheduled” or “published”. |
-| Featured priority | `scca_config.lead` | Regional editorial feature. Different from an import review request or the proposed 1–3 importance scale. |
-| Homepage review flag | `_scca_mtw_priority` | String `review` written from the import checkbox. It does not rank, publish or mark a record. |
-| Organizing priority | Future `triage.priority` | Proposed 1–3 importance rating in document 41. Never reinterpret the checkbox value 1 as an importance rating. |
+| Homepage Lead | `scca_config.lead` | Regional editorial feature on the homepage. Do not call this "Priority". |
+| Review Flag | `_scca_mtw_priority` | String `review` written from the import checkbox. It does not rank, publish or mark a record. Do not call this "Priority". |
+| Organizing priority | Deferred (Phase 2.5, doc 41) | Proposed 1–3 importance rating (deferred until after production cutover). Never reinterpret the checkbox value 1 as an importance rating. |
 
 ## Records, fields and sources of truth
 

@@ -10,11 +10,13 @@
 
 [PR #1](https://github.com/mattcallaway/new_scca_theme/pull/1) merged into main at [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) (`main` is at `2ed0051`). The release pair remains 0.4.0-alpha.1 with Weekly JSON 0.1.0-draft. Merge and documentation updates do not deploy WordPress.
 
-**For joint review** · [Independent assessment of the merged source](docs/49-independent-assessment.md) covers the A20 clarification, partner selection, and recommended G0–G6 sequence (the staging fixture policy is now resolved in [00-canonical-baseline.md](docs/00-canonical-baseline.md)). All findings remain open.
+**For joint review** · [Independent assessment of the merged source](docs/49-independent-assessment.md) covers the A20 clarification, partner selection, and recommended G0–G6 sequence (the staging fixture policy is now resolved in [00-canonical-baseline.md](docs/00-canonical-baseline.md)). Code fixes for 19 of 28 findings are staged on branch `reconcile/canonical-baseline` awaiting PHP 7.4.33 / WordPress runtime verification (see [46-audit-findings.md](docs/46-audit-findings.md)).
 
 ## Required reading for every change and handoff
 
 Read [00-canonical-baseline.md](docs/00-canonical-baseline.md), [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md), [audit findings](docs/46-audit-findings.md), [gate record](docs/47-phase-2-5-handoff.md), [reader and writer contracts](docs/48-integration-contracts.md), and [independent assessment](docs/49-independent-assessment.md) before planning, coding or handing off work.
+
+Follow the **7 Anti-Drift Check Valves** in [AGENTS.md](AGENTS.md) and [00-canonical-baseline.md](docs/00-canonical-baseline.md) §4, and include the **5-Line Handoff Check** in every successor handoff.
 
 Use the established terms and keys. Search for an existing owner before adding a helper, flag or synonym. Document new terms, aliases, functions, tests and behavior in the affected references in the same change. Mark proposals as future work until verified. **Repeat this requirement and the links in every successor handoff**, including replacements and summaries. Carry forward the revision, release pair, schema version, all finding dispositions, gate statuses, verification gaps and next check.
 

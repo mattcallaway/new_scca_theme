@@ -1,15 +1,12 @@
 <?php
 if(!function_exists('scca_slots')){require get_theme_file_path('index.php');return;}
-$finder=function_exists('scca_activity_selection') && function_exists('sca_hub_home');
+$finder=function_exists('scca_activity_selection') && function_exists('sca_hub_request');
 if ($finder && sca_hub_request()) {
     get_header();
     sca_hub_full();
     get_footer();
     return;
 }
-$sca_calendar=get_page_by_path('city-county-board-calendar');
-$sca_calendar_url=$sca_calendar && $sca_calendar->post_status==='publish' && !$sca_calendar->post_password
-    ? get_permalink($sca_calendar) : false;
 get_header();
 $c=scca_config();
 $today=scca_clock()->format('Y-m-d');
@@ -25,7 +22,6 @@ $action=sca_slot('action','scca_action');
 $org=sca_slot('organize','scca_partner');
 $history=sca_slot('history');
 $archive=sca_slot('news');
-$show=sca_preview_content();
 if ($finder) {
     if (empty($c['slots']['action'])) $action=null;
     if (empty($c['slots']['organize'])) $org=null;

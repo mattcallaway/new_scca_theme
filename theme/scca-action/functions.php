@@ -80,15 +80,6 @@ function sca_slot($key,$fallback=''){
     if(scca_eligible($id))return get_post($id);
     return $fallback?(scca_records($fallback,1)[0]??null):null;
 }
-function sca_cta($r,$class='more'){
-    $cta=scca_destination($r->ID);
-    $url=$cta?$cta[0]:get_permalink($r);
-    printf('<a class="%s" href="%s">%s →</a>',esc_attr($class),esc_url($url),esc_html($cta?$cta[1]:sca_label('more')));
-}
-function sca_copy($r){
-    if(!$r || !sca_summary($r)){sca_lorem();return;}
-    echo '<p>'.esc_html(sca_summary($r)).'</p>';
-}
 add_filter('the_content',function($content){
     if(is_singular() && in_the_loop() && is_main_query() && !post_password_required() && trim(get_post_field('post_content',get_the_ID()))===''){
         ob_start();sca_lorem();$content.=ob_get_clean();
@@ -145,17 +136,6 @@ function sca_has_photo($id){
     if(!$thumb) return false;
     $file=get_attached_file($thumb);
     return $file && is_file($file);
-}
-
-// The legacy widget lists an entire calendar week, including elapsed days.
-function sca_week_context($markup,$today){
-    preg_match_all('~\b(\d{1,2})/(\d{1,2})/(\d{4})\b~',wp_strip_all_tags($markup),$dates,PREG_SET_ORDER);
-    if(!$dates)return 'Weekly calendar';
-    foreach($dates as $parts){
-        if(!checkdate((int)$parts[1],(int)$parts[2],(int)$parts[3]) ||
-            sprintf('%04d-%02d-%02d',$parts[3],$parts[1],$parts[2]) >= $today)return 'This week';
-    }
-    return 'Earlier this week';
 }
 
 if(is_admin() && sca_preview_content() && is_file(__DIR__.'/visitor-preview.php')){

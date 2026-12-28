@@ -129,13 +129,6 @@ function sca_hub_result($s){
     }
     echo '</div>';
 }
-function sca_hub_home(){
-    $s=sca_hub_selection();
-    echo '<section id="local-finder" aria-labelledby="local-title"><div class="ey">Organize with SCCA</div><h2 id="local-title">Find local activity</h2>';
-    sca_hub_picker($s);
-    sca_hub_result($s);
-    echo '</section>';
-}
 function sca_hub_full(){
     $s=sca_hub_selection();
     $page=sca_hub_page();

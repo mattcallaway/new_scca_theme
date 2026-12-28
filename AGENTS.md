@@ -31,9 +31,9 @@ Key locked decisions (see [00-canonical-baseline.md](docs/00-canonical-baseline.
 
 Read [00-canonical-baseline.md](docs/00-canonical-baseline.md), [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md), [audit findings](docs/46-audit-findings.md), [gate record](docs/47-phase-2-5-handoff.md), [reader and writer contracts](docs/48-integration-contracts.md), and [independent assessment](docs/49-independent-assessment.md) before planning, coding or handing off work.
 
-Use the established terms and keys. Search for an existing owner before adding a helper, flag or synonym. Document new terms, aliases, functions, tests and behavior in the affected references in the same change. Mark proposals as future work until verified. **Repeat this requirement and the links in every successor handoff**, including replacements and summaries. Carry forward the revision, release pair, schema version, all finding dispositions, gate statuses, verification gaps and next check.
+Use the established terms and keys from [00-canonical-baseline.md](docs/00-canonical-baseline.md) §2 and [44-vocabulary.md](docs/44-vocabulary.md). Search for an existing owner before adding a helper, flag or synonym. Document new terms, aliases, functions, tests and behavior in the affected references in the same change. Mark proposals as future work until verified. **Repeat this requirement, the links, and the 5-Line Handoff Check in every successor handoff**, including replacements and summaries.
 
-Development of the staging prototype is authorized. See [current scope](docs/13-staging-0.1.0.md). Keep production deployment, real transactions, server changes and migration separate. Exclude private uploads, backups and credentials from Git.
+Development of the staging prototype is authorized under [00-canonical-baseline.md](docs/00-canonical-baseline.md). Keep production deployment, real transactions, server changes and migration separate. Exclude private uploads, backups and credentials from Git.
 Read in order:
 1. [README.md](README.md) for project goals and status.
 2. [DESIGN.md](DESIGN.md) for the SCCA design contract, deliberate visual vocabulary and prohibited generic defaults.

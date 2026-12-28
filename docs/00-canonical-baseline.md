@@ -86,12 +86,12 @@ These 7 check valves exist specifically to prevent intention drift, speculative 
 
 ## 5. Current Baseline & Immediate Next Step
 
-- **Repository baseline:** `main` at `2ed0051` (PR #1 merged at `f86c301`), release pair `0.4.0-alpha.1`, Weekly JSON `0.1.0-draft`.
-- **Verified live staging (`gomadr.com`, Dec 28, 2026):** WordPress `7.2`, PHP `7.4.33` (LiteSpeed, EOL — blocks some plugin updates), MariaDB `10.11.20`, `WP_ENVIRONMENT_TYPE=production`; active `SCCA Action 0.4.0-alpha.1` + `SCCA Site Core 0.4.0-alpha.1` (G1 clean build: `Staging setup` tab absent); 10 active demo meetings + 3 Santa Rosa 2027 homepage meetings (marked "No location for picker"); Lorem ipsum checked on; Donate/Join URLs blank; 7 legacy `Code Snippets` active; `AccessiYes` overlay active; 2 homepage 404 thumbnails.
-- **Open findings & gates:** `A01`–`A28` remain open; **0 of 7 gates (G0–G6)** are signed off on `main`.
+- **Repository baseline:** `main` at `2ed0051` (PR #1 merged at `f86c301`), release pair `0.4.0-alpha.1`, Weekly JSON `0.1.0-draft`. Active stabilization branch: `reconcile/canonical-baseline` (ported 12 clean G1 containment files, fixed High + Medium audit bugs, retired dead helpers `A12`–`A14`, and aligned reference docs `11`/`42`–`44`/`46`/`48`).
+- **Verified live staging (`gomadr.com`, `VERIFIED LIVE` Dec 28, 2026):** WordPress `7.2`, PHP `7.4.33` (LiteSpeed, EOL — blocks some plugin updates), MariaDB `10.11.20`, `WP_ENVIRONMENT_TYPE=production`; active `SCCA Action 0.4.0-alpha.1` + `SCCA Site Core 0.4.0-alpha.1` (G1 clean build: `Staging setup` tab absent); 10 active demo meetings + 3 Santa Rosa 2027 homepage meetings (marked "No location for picker"); Lorem ipsum checked on; Donate/Join URLs blank; 7 legacy `Code Snippets` active; `AccessiYes` overlay active; 2 homepage 404 thumbnails.
+- **Open findings & gates:** 19 of 28 findings (`A01`–`A03`, `A06`, `A07`, `A09`–`A14`, `A17`–`A20`, `A24`–`A26`, `A28`) have code fixes on `reconcile/canonical-baseline` awaiting PHP 7.4.33 / WordPress runtime verification (see [46-audit-findings.md](46-audit-findings.md)). **0 of 7 gates (G0–G6)** are signed off on `main`.
 - **Immediate next check:**
-  1. Pull the 12 clean G1 containment files from `codex/g1-contain-publication` onto `reconcile/canonical-baseline` and run a targeted code audit against `A01`–`A28` (keeping `main`'s approved front-page layout intact).
-  2. Close remaining G0/G1 residuals, complete **G2–G6**, and resolve open P0 recovery items before production cutover.
+  1. Run `php -l` (PHP 7.4.33) and the WordPress PHP test suites (`tests/check-*.php`) against `reconcile/canonical-baseline` on a disposable runtime, and verify staging ZIP builds on `gomadr.com`.
+  2. Review and merge `reconcile/canonical-baseline` (and G0 evidence from `codex/g0-restore-evidence`) into `main`, close remaining G2–G6 + P0 recovery items, and complete production cutover.
   3. Keep `codex/phase-2-5-pilot` parked until after production cutover.
 
 **Handoff requirement:** Every successor handoff must link this file (`docs/00-canonical-baseline.md`) plus [11](11-technical-map.md) and [42](42-codebase-map.md)–[49](49-independent-assessment.md), and include the 5-Line Handoff Valve above.
