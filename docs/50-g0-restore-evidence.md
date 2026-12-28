@@ -36,17 +36,26 @@ Observed in the authenticated gomadr.com dashboard on December 28, 2026. This is
 | Meetings and imports | Command Center shows 20 meetings, 13 active, 7 paused, 10 identified as demo, and 3 in the homepage queue. These views overlap. Weekly JSON shows two completed batches, with displayed times of 06:53 and 07:18 on December 27. | Compare exact IDs, batch journals, term assignments, links and agenda anchors privately after restore. Signed-out homepage parity was outside this dashboard inspection. |
 | Backup availability | UpdraftPlus lists four sets. The latest visible entry, December 27 at 20:27, is database only. The December 27 at 05:59 entry lists database, plugins, themes, uploads and others. Its displayed time precedes both displayed import-history times. An older set reports a missing uploads archive. | Confirm timestamps and backup contents privately. The newest visible database is a candidate for the completed batches. Establish a matching file set or use an authorized current private clone before claiming recovery parity. No backup was created, downloaded or restored during the dashboard inspection. |
 
-**G0 remains open.** Dashboard evidence confirms that gomadr.com contains editorial state absent from the legacy snapshot. It does not establish recovery of the current staging state.
+## Verified recovery inputs for gomadr.com
 
-## Approved staging workflow
+The project owner confirmed gomadr.com as the test and recovery server. Production media is intentionally excluded from the current staging recovery criteria to save space. Preserve staging-specific assets needed for the agreed smoke checks.
 
-The project owner designated gomadr.com as the testing server and confirmed that it can be rebuilt from backups. Develop and review changes in GitHub, then test the approved candidate on gomadr.com. A separate local staging installation is optional. The earlier local checks remain evidence for the legacy snapshot and standalone fixtures.
+| Recovery input | Verification |
+| --- | --- |
+| Staging database | Downloaded the existing December 27, 2026 20:27 database-only entry from UpdraftPlus. The dump loaded successfully into an offline inspection schema. No additional WordPress site was built. The archive contains 76 tables and identifies SCCA Action, Site Core and Pacific time. |
+| Meetings to Watch | The three eligible, published homepage selections match the live Command Center by ID and order. |
+| Weekly JSON | Both completed batch journals match the live history by batch ID, scope, state and displayed timestamp. Restoring the database preserves those existing IDs and journals. |
+| Homepage controls | The stored lead ID, slot IDs and placeholder switch match the corresponding live Homepage controls. |
+| Working packages | The local gomadr.com theme ZIP and paired Site Core ZIP are byte-identical to the GitHub distribution files and pass ZIP integrity checks. The gomadr.com theme ZIP SHA-256 is `b6f5272e26f9c7c8d78547f7627acceb04cc58b271229bc9530093a2c623ae54`. The Site Core digest is recorded above. |
 
-1. Before changing staging, identify the recovery inputs for the current state. The owner reports having production backups and the working theme and plugin ZIPs. Record which staging database backup or replay steps recover settings, selected meetings, completed imports and agenda links. Keep backup contents and record identifiers private.
-2. Use gomadr.com for site checks and the agreed recovery rehearsal. Compare the recovered site with the recorded baseline. Use staging-only test data and inert destinations for any authorized mutation checks that could otherwise trigger mail, payments, form submissions or scheduled external writes. Perform destructive rehearsals only during a coordinated, recoverable staging window.
-3. Complete the [read-only orphan review](46-audit-findings.md#read-only-orphan-check-for-a-staging-copy), reproduce the meeting-detail browser failure on staging where the same test case can be established, and record restored-state and compatibility gaps. Use the [verification routes](42-codebase-map.md#verification-routes) according to each test's environment requirements.
+## Recovery procedure
 
-G1 code changes remain on hold pending review of the restore evidence. Production deployment requires explicit authorization.
+1. Before a staging overwrite, record the current staging baseline and preserve a rollback point if staff have made changes since the December 27 20:27 database snapshot. Use the authorized gomadr.com recovery window. Confirm both WordPress URLs are gomadr.com and prevent real mail, payments, provider submissions and scheduled external writes during the rehearsal.
+2. In the gomadr.com dashboard, open Settings → UpdraftPlus Backups → Existing backups. For a database-only recovery on the existing installation, choose the verified December 27 20:27 database entry and select Database in the restore wizard. For a fresh host rebuild, use the owner’s existing WordPress and base file backups, then use the verified staging database as the database recovery point and install the paired 0.4.0-alpha.1 Site Core and gomadr.com theme ZIPs. Use the staging database for the final state instead of applying the production database over it. [Paired package instructions](37-connected-public-experience.md)
+3. Confirm the installed versions and both gomadr.com URLs. In SCCA → Meetings, reconcile the same three ordered homepage IDs. In SCCA → Import weekly JSON, reconcile the same two completed journals. Compare the lead, slots and placeholder switch. Verify the expected meeting links and agenda anchors on staging. Use the private baseline for record-level comparison. Re-importing the weekly fixtures would create a different recovery path and is unnecessary for restoring the verified journals.
+4. Record expected versus actual results in this checkpoint and retain the rollback path until validation is complete. Review any differences before reopening scheduled integrations or proceeding to G1.
+
+**Status.** Archive verification for the current staging editorial state passed. The dashboard remained operational during the check. An overwrite and post-restore smoke test on gomadr.com have not been performed. G0 remains open for the coordinated recovery rehearsal and review. G1 code changes remain on hold.
 
 [Engineering handoff](../HANDOFF.md) · [Gate criteria](47-phase-2-5-handoff.md) · [Independent assessment](49-independent-assessment.md) · [Restored-site acceptance issue #4](https://github.com/mattcallaway/new_scca_theme/issues/4)
 
