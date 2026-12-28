@@ -2,7 +2,7 @@
 
 ## Canonical Baseline · Start Here
 
-**Read [00-canonical-baseline.md](docs/00-canonical-baseline.md) first.** It is the owner-approved single source of truth reconciling `docs/01`–`docs/49` (preserve `main` / `0.4.0-alpha.1`'s live front-page layout, 4-meeting homepage cap, LLM companion JSON `0.1.0-draft`, permanent hybrid PHP theme, genuine photography only with no illustrations, 4-tab Command Center + Municipality/Issue hubs, opt-in labeled staging demos/Lorem ipsum, and all Phase 2.5 work deferred until after production cutover). Where any lower section or older doc conflicts with `docs/00-canonical-baseline.md`, **`docs/00-canonical-baseline.md` wins**.
+**Read [00-canonical-baseline.md](docs/00-canonical-baseline.md) first.** It is the owner-approved single source of truth reconciling `docs/01`–`docs/49` (preserve `main` / `0.4.0-alpha.1`'s live front-page layout, 4-meeting homepage cap, LLM companion JSON `0.1.0-draft`, permanent hybrid PHP theme, Georgia + system sans for launch, genuine photography only with no illustrations, remove `AccessiYes` overlay before cutover, 4-tab Command Center + Municipality/Issue hubs, opt-in labeled staging demos/Lorem ipsum, and all Phase 2.5 work deferred until after production cutover). Where any lower section or older doc conflicts with `docs/00-canonical-baseline.md`, **`docs/00-canonical-baseline.md` wins**.
 
 ## First task · Stabilize merged main before production cutover
 
@@ -22,7 +22,7 @@ Use the established terms and keys. Search for an existing owner before adding a
 
 **December 28, 2026 · [Phase 2.5 priority and timing plan](docs/41-phase-2-5-priority-deadlines-and-discovery.md).** The proposed weekly writer and importer contract gives every agenda item a suggested 1–3 priority, staff task and review time. Public cutoffs require separate evidence. See the [writer instructions](docs/30-edition-import.md#what-to-ask-the-weekly-writer-for) and [minutes workflow](docs/40-phase-2-5-agenda-minutes-notes-and-decisions.md). Continue using 0.1.0-draft with the current uploader. No release change.
 
-## Future pilot after G6 · Phase 2.5 · December 28, 2026
+## Deferred until after production cutover · Phase 2.5 · December 28, 2026
 
 [Organizing and civic participation plan](docs/39-phase-2-5-organizing-and-civic-participation.md) · [Technical map](docs/11-technical-map.md) · [Engineering handoff](HANDOFF.md) · [Original discussion](docs/38-organizing-and-elections-ideas.md)
 
@@ -118,11 +118,9 @@ Build a living, member-supported organizing hub for action, coalition building a
 
 ## Planning documents
 
-### December 27, 2026 · Proposed weekly organizing workflow
+### Historical planning notes · December 27, 2026 · Weekly workflow evolution
 
-Start with [a staff walkthrough](docs/27-command-center-week.md) to see how one revised agenda affects the homepage, two decisions and an email already sent. [Meeting sources](docs/26-meeting-sources.md) covers feed checks, year filters, missing meetings and a private comparison trial. [Weekly edition](docs/28-weekly-edition.md) connects the ten calendar leads, issue histories, EveryAction sections, corrections and Board Watcher follow-up.
-
-**Updated pilot proposal.** [Local action](docs/29-local-action.md) connects the jurisdiction picker, agenda items and staff-pinned issues to talking points and approved campaigns. [Weekly companion import](docs/30-edition-import.md) starts from the existing LLM-assisted email workflow. Rehearse a paired email and JSON upload with two items at one meeting and a standing issue before automating collection. These are planning notes only.
+*(Historical context only — superseded by [00-canonical-baseline.md](docs/00-canonical-baseline.md) where conflicting. Docs 26–29 are retired; Doc 30's LLM companion JSON `0.1.0-draft` is retained.)* [Meeting sources](docs/26-meeting-sources.md), [staff walkthrough](docs/27-command-center-week.md), [weekly edition](docs/28-weekly-edition.md), [local action](docs/29-local-action.md), and [weekly companion import](docs/30-edition-import.md).
 
 | Document | Purpose |
 |---|---|

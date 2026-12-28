@@ -7,9 +7,9 @@
 Key locked decisions (see [00-canonical-baseline.md](docs/00-canonical-baseline.md) for full details):
 - **Homepage & product:** **Preserve `main` / `0.4.0-alpha.1`'s live front-page layout** (reporting-first 3-column desktop opening band: Feature copy | Photo | `#local-finder`, followed by full-width `Meetings to Watch` and editorial bands). Do **NOT** revert it.
 - **Meetings & workflow:** Keep the 4-meeting chronological homepage cap + full calendar/hub link; start with LLM companion JSON upload (`0.1.0-draft`), deferring automated scrapers until post-launch.
-- **Architecture, type & imagery:** Permanent hybrid PHP theme (D05 block-theme retired); Source Serif 4 headlines + Source Sans 3 UI/body; strict ban on AI-generated imagery **and no illustrations at all** (genuine SCCA/local photography only).
-- **Command Center & hubs:** Keep the 4-tab Command Center + `Weekly JSON` uploader and Municipality + Issue Activity Hubs.
-- **Phase 2.5 & branches:** **Defer ALL of Phase 2.5 (`docs/38`–`41`, `codex/phase-2-5-pilot`) until after production cutover.** Review/merge `codex/g0-restore-evidence` and `codex/g1-contain-publication`; follow G0–G6 → close P0 recovery → production cutover.
+- **Architecture, type & imagery:** Permanent hybrid PHP theme (D05 block-theme retired); **Georgia** headlines + **system sans-serif** UI/body for launch (`Source Serif 4` + `Source Sans 3` optional post-launch); strict ban on AI-generated imagery **and no illustrations at all** (genuine SCCA/local photography only); remove `AccessiYes Accessibility Widget` before production cutover.
+- **Command Center & hubs:** Keep the 4-tab Command Center (`Meetings`, `Public preview`, `Homepage`, `Add & edit content`, plus conditional `Staging setup` on staging only) + `Weekly JSON` uploader and Municipality + Issue Activity Hubs.
+- **Phase 2.5 & branches:** **Defer ALL of Phase 2.5 (`docs/38`–`41`, `codex/phase-2-5-pilot`) until after production cutover.** Review/merge `reconcile/canonical-baseline` (which carries the 12 clean G1 files + High/Medium fixes) and G0 evidence (`codex/g0-restore-evidence`); follow G0–G6 → close P0 recovery → production cutover.
 
 ## Anti-Drift Check Valves (Mandatory for Every LLM Session)
 
@@ -39,7 +39,7 @@ Read in order:
 2. [DESIGN.md](DESIGN.md) for the SCCA design contract, deliberate visual vocabulary and prohibited generic defaults.
 3. [Current-site audit](docs/01-current-site-audit.md) and [information architecture](docs/02-information-architecture.md) for evidence and user tasks.
 4. [Experience design](docs/03-experience-design.md), [technical architecture](docs/04-technical-architecture.md) and [roadmap](docs/05-roadmap-and-decisions.md) for scope and constraints.
-5. [Organizing hub and action modules](docs/07-organizing-hub-and-action-modules.md) for the user-directed organizing purpose, placement rules and workflows; this supersedes publication-first framing.
+5. [Organizing hub and action modules](docs/07-organizing-hub-and-action-modules.md) for historical organizing-hub context (subordinate to [00-canonical-baseline.md](docs/00-canonical-baseline.md) §1 where layout or framing differs).
 6. [Design research and review gate](docs/06-design-research-and-review.md) before preparing or reviewing visual work.
 7. [WordPress Command Center](docs/09-wordpress-command-center.md) for staff editing and import review. Preserve field corrections and separate public annotations from internal notes.
 8. [Mobile-first design](docs/10-mobile-first.md) for every public and administrative task. Start on a phone and verify wider layouts and external handoffs.
@@ -48,9 +48,9 @@ Read in order:
 ## Core design instructions (do not override casually)
 
 - Design an original information- and action-first organizing hub using approved SCCA brand and genuine local assets. Avoid generic AI-produced layouts: redundant labels/copy, enormous centered slogan heroes, identical icon cards, gratuitous rounded boxes, gradients, glass, glow, decorative animation and fake statistics. Use typography, alignment, editorial rules and purposeful spacing.
-- Make weekly selected agenda items, current issue campaigns, coalition initiatives and events first-class reusable records. Staff must be able to promote eligible records without code or duplication. Keep verified membership/donation routes easy to find, use approved EveryAction bindings and hosted fallbacks, and honor expiration/cancellation across every module. Do not make news the primary site structure.
+- Make weekly selected agenda items, current issue campaigns, coalition initiatives and events first-class reusable records. Staff must be able to promote eligible records without code or duplication. Keep verified membership/donation routes easy to find, use approved EveryAction bindings and hosted fallbacks, and honor expiration/cancellation across every module. Preserve the approved reporting-first 3-column opening band in [00-canonical-baseline.md](docs/00-canonical-baseline.md).
 - Before any page, identify the visitor's main task, real content and information hierarchy. Sketch two genuinely different layouts. Explain the specific SCCA connection and which real assets are needed. Do not jump from a vague prompt to code.
-- Use the project's own reviewed design tokens. Values in DESIGN.md are provisional until approved. Read approved decisions before changing them; log and explain any exception or change. Use visual references for principles, not as layouts/assets to copy.
+- Use the project's own reviewed design tokens. Launch typography (Georgia + system sans) and genuine-photography-only rules are locked in [00-canonical-baseline.md](docs/00-canonical-baseline.md); other color/spacing values in DESIGN.md are provisional until approved. Read approved decisions before changing them; log and explain any exception or change. Use visual references for principles, not as layouts/assets to copy.
 - Keep necessary context, dates, source links, instructions, error states, statuses and accessibility labels. Cut empty text, not relevant information.
 - Never invent public positions, sources, results, deadlines, images of real events, quotes, numbers, logos, supporters or testimonials. Preserve dated context, correctly attribute facts and positions. Draft copy needs authorized review.
 - Plan responsive and accessible behavior from the outset. Verify real content with long headlines, missing images, archived/expired/canceled states, empty results and keyboard/mobile interactions. Test and report PASS / NEEDS FIX / NOT TESTED with evidence. Do not claim a rendered test you have not performed.

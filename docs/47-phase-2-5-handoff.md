@@ -1,12 +1,12 @@
-# 47 | Phase 2.5 handoff and mandatory stabilization benchmarks
+# 47 | Stabilization handoff and mandatory benchmarks
 
-**STOP · Original Phase 2.5 feature work is blocked.** Resolve the audit first. Start with a recoverable baseline, then isolate staging writes and test public exposure. No new civic directory, contact projection, decision feed, minutes importer, task queue, rating field or writer version until G0–G6 all pass on one candidate. These gates override earlier “start here” instructions.
+**Canonical baseline:** [00-canonical-baseline.md](00-canonical-baseline.md) · **STOP · ALL Phase 2.5 feature work (`docs/38`–`41`, `codex/phase-2-5-pilot`) is deferred until after production cutover.** Resolve the audit and complete G0–G6 + P0 recovery + production cutover first. No new civic directory, contact projection, decision feed, minutes importer, task queue, rating field or writer version (`0.2.0-draft`) before production cutover.
 
-Read [the full 28-finding handoff](../HANDOFF.md#full-audit-record-for-the-next-maintainer), [technical map](11-technical-map.md), [system map](42-codebase-map.md), [function index](43-function-index.md), [vocabulary](44-vocabulary.md), [wire dictionary](45-weekly-fields.md), [evidence](46-audit-findings.md) and [integration contracts](48-integration-contracts.md). Reuse established terms. Document every new term, alias, flag and reader in the same change. Carry this requirement, the gate status and all open IDs into **every subsequent handoff**.
+Read [00-canonical-baseline.md](00-canonical-baseline.md), [the full 28-finding handoff](../HANDOFF.md#full-audit-record-for-the-next-maintainer), [technical map](11-technical-map.md), [system map](42-codebase-map.md), [function index](43-function-index.md), [vocabulary](44-vocabulary.md), [wire dictionary](45-weekly-fields.md), [evidence](46-audit-findings.md), [integration contracts](48-integration-contracts.md), and [independent assessment](49-independent-assessment.md). Reuse established terms and follow the 7 Anti-Drift Check Valves in [AGENTS.md](../AGENTS.md).
 
-Baseline [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) · 0.4.0-alpha.1 pair · 0.1.0-draft input · December 28, 2026. This is a remediation plan. The thresholds below are proposed engineering acceptance criteria adopted for this handoff. They are not measured performance claims.
+Baseline [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) (`main` at `2ed0051`; active fix branch `reconcile/canonical-baseline` addresses 19 of 28 findings in code awaiting PHP 7.4.33 / WordPress runtime verification) · 0.4.0-alpha.1 pair · 0.1.0-draft input · December 28, 2026.
 
-[Independent assessment for joint review](49-independent-assessment.md) · Read before G0. Resolve the staging fixture policy before mutation rehearsals. The assessment changes no acceptance thresholds or sign-offs.
+[Independent assessment for joint review](49-independent-assessment.md) · Point-in-time Dec 28 assessment at `d5d6a14` (note: the staging fixture policy is now resolved in [00-canonical-baseline.md](00-canonical-baseline.md) §1 #3).
 
 ## Work order and scorecard
 
@@ -96,6 +96,6 @@ Use one evidence row per case. Store private reports outside Git.
 | --- | --- | --- | --- | --- | --- |
 | G0 restore | Pending | Unassigned | Compare private snapshot | No restored-host evidence yet | NOT TESTED |
 
-## Future work after sign-off
+## Future work after production cutover
 
-Return to [39](39-phase-2-5-organizing-and-civic-participation.md) for the original limited city and county pilot. Revalidate the baseline, then use [40](40-phase-2-5-agenda-minutes-notes-and-decisions.md) for identity and evidence before public decisions, and [41](41-phase-2-5-priority-deadlines-and-discovery.md) for the separately versioned triage proposal. Retain their original acceptance matrices. No production deployment or Phase 3 decision follows automatically.
+Per [00-canonical-baseline.md](00-canonical-baseline.md) §1 (#6, #7a), **only after G0–G6 sign-off AND production cutover** may the team revisit [39](39-phase-2-5-organizing-and-civic-participation.md), [40](40-phase-2-5-agenda-minutes-notes-and-decisions.md), or [41](41-phase-2-5-priority-deadlines-and-discovery.md) (and the parked `codex/phase-2-5-pilot` branch). No production deployment or Phase 3 decision follows automatically.

@@ -1,6 +1,6 @@
 # SCCA design contract | Grassroots organizing hub
 
-**December 27, 2026 update.** Use the [selected hybrid](design/hybrid/README.md) for layout and the [restored-site audit](docs/16-restored-site-audit.md) for implementation gaps. Information leads with action and organizing close behind. No AI-generated imagery, including drafts, icons, textures, SVGs and placeholders. Lorem ipsum is allowed only as temporary staging text. The earlier design tokens below remain proposals.
+**Canonical baseline:** Read [docs/00-canonical-baseline.md](docs/00-canonical-baseline.md) first. The approved homepage layout is `main` / `0.4.0-alpha.1` (`theme/scca-action/public.php` + `public.css`: reporting-first 3-column desktop opening band — Feature copy | Photo | `#local-finder`, followed by full-width `Meetings to Watch` and editorial bands). **No AI-generated imagery and no illustrations at all** — genuine SCCA/local photography only. Opt-in Lorem ipsum is allowed only as clearly labeled staging text (off by default, excluded from production). **Georgia** (headlines) + **system sans-serif** (UI/body) ship for launch; **Source Serif 4** + **Source Sans 3** are an optional post-launch self-hosted upgrade.
 
 **Mobile-first requirement.** Design every public page, external form journey and WordPress staff workflow for phones first. Preserve full functionality on larger screens. See [mobile acceptance tests](docs/10-mobile-first.md).
 
@@ -14,7 +14,7 @@ SCCA is a long-established local environmental and grassroots political organizi
 
 - Lead with useful substance: current priority, stakes, upcoming decision, source, dated status and a meaningful action. Membership/donation and coalition routes stay easy to find.
 - Let text hierarchy, alignment, meaningful white space, and editorial rules organize the page. Most content is not a card.
-- Use locally relevant photographs with provenance, rather than generic nature/people stock images or generated photographs of supposedly real events. Where useful original illustrations are proposed, label them honestly.
+- Use locally relevant photographs with provenance, rather than generic nature/people stock images or generated imagery. **No AI-generated imagery and no illustrations at all** (genuine SCCA/local photography only).
 - Keep the site recognizable across homepage, article, issue, meeting, election, event, resources and participation pages. Consistency is about the visual system, not making every page the same.
 - Readable and welcoming for older members, newcomers and mobile users. Optimize for finding information, not for design-award aesthetics or a SaaS conversion funnel.
 
@@ -47,7 +47,7 @@ Calculated static candidate contrast ratios (sRGB, rounded): ink/paper 14.24:1, 
 
 ### Typography
 
-First pairing to evaluate: **Source Serif 4** for editorial titles, feature headline and selected article typography; **Source Sans 3** for navigation, metadata, forms, lists, utility UI and, initially, long-form body. Compare long-form serif body in prototype. Use Georgia and a platform sans-serif as robust fallbacks. Confirm font licenses, language coverage, font loading budgets, availability and accessibility before choosing or bundling.
+**Launch typography (locked in [docs/00-canonical-baseline.md](docs/00-canonical-baseline.md)):** **Georgia** for editorial titles and feature headlines; **system sans-serif** for navigation, metadata, forms, lists, utility UI, and body copy (zero external font overhead). Optional post-launch upgrade: self-hosted **Source Serif 4** + **Source Sans 3** after confirming font licenses, loading budgets, and accessibility. *(Doc 12's inverted sans-headline/serif-body proposal is retired.)*
 
 - One typographic voice per heading: no alternating serif/sans, italic words or gradient words for decoration.
 - Provisional sizing: feature display 40–52px desktop, 30–38px mobile; article title 34–44px desktop / 28–36px mobile; H2 26–32px; H3 20–24px; body 17–18px at 1.55–1.65 line-height; utility 15–16px; metadata 14px. Use responsive rem/clamp tokens, not fixed pixel text. Respect user zoom and default sizing.
@@ -72,7 +72,7 @@ First pairing to evaluate: **Source Serif 4** for editorial titles, feature head
 
 Compact header with SCCA identity, action-oriented navigation, search, visible Donate and a clear Join/Renew route. Use a compact approved mission identifier where helpful.
 
-Desktop: a curated lead issue, campaign, meeting item, event or coalition initiative with useful stakes, dated status and a specific action or relevant educational link; paired with a prominent Meetings to Watch This Week area linking selected agenda items, issue context and official participation information. A relevant real photo is optional. When no verified lead exists, use eligible reviewed records or a concise fallback without false urgency.
+Desktop: the approved `0.4.0-alpha.1` layout (`theme/scca-action/public.php` + `public.css`) — a 3-column reporting-first opening band (Feature copy | real local photograph | `#local-finder` community picker), followed by the full-width `Meetings to Watch` band (4-meeting chronological cap + full calendar/hub link) and lower editorial sections. When no verified lead exists, use eligible reviewed records or a concise fallback without false urgency.
 
 Below: active actions, compact issue directory, upcoming events, coalition initiatives and support; unique contextual updates and election guidance where relevant. Modules may be reordered/featured according to reviewed priorities, but weekly meetings and support routes remain accessible. Staff select reusable records with scheduling, expiration and validation; no custom homepage HTML, duplicate cards, autoplay or carousels. See [organizing hub](docs/07-organizing-hub-and-action-modules.md) for placement policy.
 

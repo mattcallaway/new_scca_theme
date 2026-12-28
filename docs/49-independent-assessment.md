@@ -1,6 +1,7 @@
 # 49 | Independent assessment before Phase 2.5
 
-**December 28, 2026 · For joint review · Documentation only**
+**December 28, 2026 · Point-in-time assessment at `d5d6a14` · Documentation only**  
+**Canonical baseline:** [00-canonical-baseline.md](00-canonical-baseline.md) — resolves the staging fixture policy flagged below (§1 #3), locks post-cutover deferral of Phase 2.5 (§1 #6), and tracks subsequent code fixes (including the `selection.php` partner overwrite fix and `docs/44` reference typing) on `reconcile/canonical-baseline`.
 
 Reviewed [main at d5d6a14](https://github.com/mattcallaway/new_scca_theme/tree/d5d6a14bc3143806f23b1518f13c804c3581fc7e), SCCA Action and Site Core 0.4.0-alpha.1, Weekly JSON 0.1.0-draft. [Engineering handoff](../HANDOFF.md) · [Finding evidence](46-audit-findings.md) · [Mandatory benchmarks](47-phase-2-5-handoff.md) · [Integration contracts](48-integration-contracts.md)
 

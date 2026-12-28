@@ -145,12 +145,12 @@ Each suffix below expands to `_scca_org_<suffix>`. References are local post IDs
 | `run`, `cursor`, `next` | Starter run identifier, expected number of attempted steps and next entry key. Errors are logged separately from progress. |
 | `desk_when`, `desk_state`, `desk_items` | Meeting post-list columns for Pacific date, visibility and agenda items. These are derived labels. |
 | `rows`, `skip`, `op`, `today` | Desk plan including row operations and excluded IDs with reasons. Each change contains `meta`, `tags`, `status`, `hash` and a parent snapshot where applicable. |
-| `created`, `trashed`, `counts`, `matches`, `revision`, `notes`, `state` | Private batch log. Created maps IDs to snapshots. Trashed tracks rollback. Counts describe the submission and matches describe planning outcomes. Neither counts successfully published records. |
+| `created`, `skipped`, `trashed`, `counts`, `matches`, `revision`, `notes`, `state` | Private batch log. Created maps IDs to snapshots. Skipped logs items omitted when their new parent meeting was unchecked. Trashed tracks rollback. Counts describe the submission and matches describe planning outcomes. Neither counts successfully published records. |
 | `#local-activity`, `#local-result`, `#activity-ID`, `#scca-about` | Full picker target, legacy summary, result row and support band. Preserve the separate meeting anchor `#agenda-ID`. |
 
 ### Controlled language for handoffs
 
-Use **assign tags**, **publish and approve item**, **mark meeting**, **activate meeting**, **credit partner**, **flag for homepage review** and **select regional lead** as separate verbs. Never use “approve everything” or “make live” as an acceptance criterion. Say **staff review time** for private follow-up, **public cutoff** for a verified participation method and **last active day** for the current inclusive date.
+Use **Create Tag**, **Publish**, **Show in Hubs**, **mark meeting**, **activate meeting**, **credit partner**, **Review Flag**, and **Homepage Lead** as separate terms (matching [00-canonical-baseline.md](00-canonical-baseline.md) §2). Never use “approve” as a catch-all or “make live” as an acceptance criterion. Say **staff review time** for private follow-up, **public cutoff** for a verified participation method and **last active day** for the current inclusive date.
 
 | Future vocabulary only | Definition owner | Existing value to preserve |
 | --- | --- | --- |
