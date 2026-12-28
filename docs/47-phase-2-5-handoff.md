@@ -6,7 +6,7 @@ Read [the full 28-finding handoff](../HANDOFF.md#full-audit-record-for-the-next-
 
 Baseline [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) · 0.4.0-alpha.1 pair · 0.1.0-draft input · December 28, 2026. This is a remediation plan. The thresholds below are proposed engineering acceptance criteria adopted for this handoff. They are not measured performance claims.
 
-[Independent assessment for joint review](49-independent-assessment.md) · Read before G0. Use synthetic database fixtures only on disposable private copies as approved for G0. The assessment changes no acceptance thresholds or sign-offs.
+[Independent assessment for joint review](49-independent-assessment.md) · Read before G0. The project owner designated gomadr.com as the staging test server. Use synthetic database fixtures only under conditions that isolate test effects. The assessment changes no acceptance thresholds or sign-offs.
 
 [G0 private restore evidence](50-g0-restore-evidence.md) records partial recovery and outstanding checks. Review the evidence before G1 code changes.
 
@@ -39,7 +39,7 @@ Baseline [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301
 ## G0 · Establish a reproducible baseline
 
 1. Record commit, both ZIP digests and headers, PHP, WordPress, database, site timezone, theme, active plugins, snippets, cron, cache layers, permalink settings, menus, roles and calendar provider. Compare declared floors to actual staging and intended production. Test supported combinations and explicitly settle any missing production version.
-2. Create a disposable private restore with outbound mail, payments, provider forms and scheduled external writes disabled. Store backups privately. Prove recovery on another clean copy by comparing counts per type and status, sample record IDs, parent links, active settings, term assignments, uploads and original meeting anchors. Require zero unexplained differences.
+2. Use gomadr.com as the staging test server. Record the private backups and replay steps needed to restore the working staging state, including the current theme and plugin ZIPs. Prove recovery in a coordinated staging rehearsal by comparing counts per type and status, sample record IDs, parent links, active settings, term assignments, uploads and original meeting anchors. Require zero unexplained differences. Disable outbound mail, payments, provider submissions and scheduled external writes during any recovery or mutation rehearsal that could trigger them.
 3. Run the [verification routes](42-codebase-map.md#verification-routes) and record expected versus actual results. Include PHP lint, standalone home selection, disposable WordPress checks, browser suite, clean package checks and staging isolation. The browser harness requires its own loopback fixtures. Never run destructive fixtures against a shared installation.
 4. Complete the [read-only orphan review](46-audit-findings.md#read-only-orphan-check-for-a-staging-copy) before repair. Recount after each repair. Keep IDs and evidence with private staff records. Require an owner and disposition for every exception and zero unexplained broken active links before G6.
 
