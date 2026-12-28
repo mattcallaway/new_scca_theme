@@ -97,7 +97,7 @@ Each suffix below expands to `_scca_org_<suffix>`. References are local post IDs
 | --- | --- |
 | WordPress publication | `draft`, `pending`, `future`, `private` and `publish` appear in editorial reads. `trash` participates in removal. A password suppresses public eligibility. WordPress scheduled publication differs from meeting schedule. |
 | Meeting schedule | `pending` unconfirmed, `scheduled` confirmed, `changed` requires recheck, `cancelled` cancelled, `held` completed. Blank legacy status passes the schedule gate. Historical discovery permits held or pending only for elapsed dates with other gates satisfied. |
-| Desk tabs | `meetings` default, `preview` read-only visitor diagnostics, `homepage` settings, `campaigns` Dynamic Campaigns Hub & per-campaign customizer, `content` shortcuts, `setup` staging-only administrator starter |
+| Desk tabs | `meetings` default, `preview` read-only visitor diagnostics, `homepage` settings, `campaigns` Dynamic Campaigns Hub & per-campaign customizer, `coalitions` Coalitions partner manager, `content` shortcuts, `setup` staging-only administrator starter |
 | Desk views | `all`, `review`, `active`, `paused`, `home`, `past`, `demo`. Sets overlap. Home count includes eligible overflow beyond four. |
 | Meeting operations | `activate` publishes, schedules and clears pause. `resume` clears pause where allowed. `pause` suppresses. `show` and `hide` only change watch. |
 | Item operations | `tags` adds reviewed suggestions. `approve` publishes and sets public_item. `withdraw` clears public_item while keeping underlying content. |
@@ -117,7 +117,7 @@ Each suffix below expands to `_scca_org_<suffix>`. References are local post IDs
 | `scca_config` | Option with lead ID, from, until, intro, donate, join, order, lorem, starter_ready, slots and labels. Empty dates permit open ends. The four order entries must be a permutation of action, issue, event, partner. |
 | `scca_config.slots` | action, organize, history, board, land, news and contact. Post IDs selected through the hybrid controls. |
 | `scca_config.labels` | eyebrow, action, organize, decisions, news, history, calendar, more and name. See findings for unused labels. |
-| `scca_campaigns` | Option with `intro`, ordered `featured` (`scca_issue` IDs), `external` (campaign-assignable HTTPS links), and `show_archive` toggle. |
+| `scca_campaigns`, `scca_coalitions` | Options for Dynamic Campaigns (`intro`, ordered `featured`, campaign-assignable `external`, `show_archive`) and Coalitions page (`intro`, `show_archive`). |
 | `scca_previous`, `scca_samples`, `scca_location_keys` | Previous settings snapshot, old sample IDs, seeded location keys |
 | `scca_job`, `scca_starter_ids`, `scca_starter_media` | Job run, total, log, errors and next key, plus entry and image ID maps. Starter is independent of Weekly JSON. |
 | `scca_import_lock`, `scca_mtw_busy` | Starter option lock with 180-second stale check and shared weekly/desk operation lock with 300-second stale-lock recovery plus finally cleanup. |

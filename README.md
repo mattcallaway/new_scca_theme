@@ -2,7 +2,7 @@
 
 ## Canonical Baseline · Start Here
 
-**Read [00-canonical-baseline.md](docs/00-canonical-baseline.md) first.** It is the owner-approved single source of truth reconciling `docs/01`–`docs/49` (preserve `main` / `0.4.0-alpha.1`'s live front-page layout, 4-meeting homepage cap, LLM companion JSON `0.1.0-draft`, permanent hybrid PHP theme, Georgia + system sans for launch, genuine photography only with no illustrations, remove `AccessiYes` overlay before cutover, 5-tab Command Center + Municipality/Issue hubs + Dynamic Campaigns Hub, opt-in labeled staging demos/Lorem ipsum, and all Phase 2.5 / Phase 3–4 work deferred until after production cutover). Where any lower section or older doc conflicts with `docs/00-canonical-baseline.md`, **`docs/00-canonical-baseline.md` wins**.
+**Read [00-canonical-baseline.md](docs/00-canonical-baseline.md) first.** It is the owner-approved single source of truth reconciling `docs/01`–`docs/49` (preserve `main` / `0.4.0-alpha.1`'s live front-page layout, 4-meeting homepage cap, LLM companion JSON `0.1.0-draft`, permanent hybrid PHP theme, Georgia + system sans for launch, genuine photography only with no illustrations, remove `AccessiYes` overlay before cutover, 6-tab Command Center + Municipality/Issue hubs + Dynamic Campaigns & Coalitions hubs, opt-in labeled staging demos/Lorem ipsum, and all Phase 2.5 / Phase 3–4 work deferred until after production cutover). Where any lower section or older doc conflicts with `docs/00-canonical-baseline.md`, **`docs/00-canonical-baseline.md` wins**.
 
 ## First task · Stabilize merged main before production cutover
 

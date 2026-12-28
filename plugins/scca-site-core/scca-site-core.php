@@ -169,3 +169,4 @@ require_once __DIR__.'/desk.php';
 require_once __DIR__.'/publication.php';
 require_once __DIR__.'/selection.php';
 require_once __DIR__.'/campaigns.php';
+require_once __DIR__.'/coalitions.php';

@@ -17,6 +17,13 @@ function scca_structure_box($post) {
     if ($post->post_type==='scca_meeting') {
         echo '<p>'.esc_html__('Only Scheduled or a blank legacy status allows upcoming participation. Check the separate calendar and direct links when a meeting changes.','scca-site-core').'</p>';
     }
+    if ($post->post_type==='scca_placement') {
+        echo '<div style="background:#f6f7f7;border-left:4px solid #1d5538;padding:10px 14px;margin:8px 0 14px">';
+        echo '<strong>'.esc_html__('Planned Promotion Record','scca-site-core').'</strong> — ';
+        echo esc_html__('Use Placements to plan and review upcoming homepage or local feature windows (target record, display area, start/end dates, and review deadline). For immediate live homepage or campaign changes, use ','scca-site-core');
+        echo '<a href="'.esc_url(admin_url('admin.php?page=scca&tab=homepage')).'">Command Center → Homepage</a> · ';
+        echo '<a href="'.esc_url(admin_url('admin.php?page=scca&tab=campaigns')).'">Campaigns</a>.</div>';
+    }
     foreach (scca_structure()[$post->post_type] as $name=>$field) {
         $kind=$field[1];
         $value=$saved[$name] ?? '';
@@ -101,3 +108,44 @@ add_action('admin_notices',function(){
         echo '<div class="notice notice-error"><p>'.esc_html__('Organizing relationships were not saved.','scca-site-core').' '.esc_html($message).'</p></div>';
     }
 });
+
+// User-friendly overview banner and readable columns on the Placements admin list.
+add_action('admin_notices',function(){
+    $screen=function_exists('get_current_screen')?get_current_screen():null;
+    if (!$screen || $screen->id!=='edit-scca_placement') return;
+    echo '<div class="notice notice-info"><p><strong>Placements (Planned Promotions):</strong> Plan upcoming homepage or local spotlight windows with start, end, and review dates. For immediate live homepage or campaign changes, use <a href="'.esc_url(admin_url('admin.php?page=scca&tab=homepage')).'">Command Center → Homepage</a> or <a href="'.esc_url(admin_url('admin.php?page=scca&tab=campaigns')).'">Campaigns</a>.</p></div>';
+});
+add_filter('manage_scca_placement_posts_columns',function($cols){
+    return [
+        'cb'=>$cols['cb']??'',
+        'title'=>__('Placement','scca-site-core'),
+        'scca_pl_target'=>__('Promoted record','scca-site-core'),
+        'scca_pl_slot'=>__('Display area','scca-site-core'),
+        'scca_pl_window'=>__('Schedule window','scca-site-core'),
+        'scca_pl_areas'=>__('Jurisdictions','scca-site-core'),
+        'date'=>$cols['date']??__('Updated','scca-site-core'),
+    ];
+});
+add_action('manage_scca_placement_posts_custom_column',function($col,$id){
+    $d=scca_structure_read($id);
+    if ($col==='scca_pl_target') {
+        $tid=(int)($d['target']??0);
+        if ($tid && get_post($tid)) {
+            $pt=get_post_type($tid);
+            $label=scca_types()[$pt]??($pt==='scca_item'?'Agenda item':$pt);
+            printf('<a href="%s"><strong>%s</strong></a> <small>(%s)</small>',esc_url(get_edit_post_link($tid)),esc_html(get_the_title($tid)),esc_html($label));
+        } else echo '—';
+    } elseif ($col==='scca_pl_slot') {
+        $slots=['home'=>'Homepage','local'=>'Local priority'];
+        echo esc_html($slots[$d['slot']??'']??'—');
+    } elseif ($col==='scca_pl_window') {
+        $parts=[];
+        if (!empty($d['start']) || !empty($d['end'])) $parts[]=($d['start']?:'Now').' → '.($d['end']?:'Open');
+        if (!empty($d['review'])) $parts[]='Review by '.$d['review'];
+        echo esc_html($parts?implode(' · ',$parts):'—');
+    } elseif ($col==='scca_pl_areas') {
+        $map=scca_jurisdictions();
+        $labels=array_values(array_intersect_key($map,array_flip((array)($d['areas']??[]))));
+        echo esc_html($labels?implode(', ',$labels):'All / unspecified');
+    }
+},10,2);

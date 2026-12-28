@@ -91,7 +91,7 @@ function scca_desk_review($op,$ids) {
 
 function scca_center() {
     if (!current_user_can('edit_others_posts')) wp_die('Editor access required.');
-    $tabs=['meetings'=>'Meetings','preview'=>'Public preview','homepage'=>'Homepage','campaigns'=>'Campaigns','content'=>'Add & edit content'];
+    $tabs=['meetings'=>'Meetings','preview'=>'Public preview','homepage'=>'Homepage','campaigns'=>'Campaigns','coalitions'=>'Coalitions','content'=>'Add & edit content'];
     if (function_exists('scca_import_panel') && current_user_can('manage_options') && scca_desk_demo_allowed()) $tabs['setup']='Staging setup';
     $tab=sanitize_key($_GET['tab']??'meetings');
     if (!isset($tabs[$tab])) $tab='meetings';
@@ -109,6 +109,7 @@ function scca_center() {
     if ($tab==='preview') scca_preview_scope();
     elseif ($tab==='homepage') scca_home_settings();
     elseif ($tab==='campaigns' && function_exists('scca_campaigns_settings')) scca_campaigns_settings();
+    elseif ($tab==='coalitions' && function_exists('scca_coalitions_settings')) scca_coalitions_settings();
     elseif ($tab==='setup') { echo '<p>Starter content for test sites only. Use Import weekly JSON for meetings.</p>';scca_import_panel(); }
     elseif ($tab==='content') {
         echo '<section><h2>Content library</h2>';
