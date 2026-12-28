@@ -24,15 +24,14 @@ Baseline [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301
 
 ## QA log · December 28, 2026
 
-| Check on f86c301 | Result | Scope |
+| Check | Result | Scope & Revision |
 | --- | --- | --- |
-| GitHub compare from 22bb729 | PASS | One merge commit, zero file differences |
-| Source reference review | PASS | 129 named PHP declarations, 68 hook and registration sites and 105 schema paths with required flags matched. Four helpers have no other reviewed code references and one has three test lines only. |
-| `python3 tests/check-recovery.py` | PASS | Snapshot inventory, URL preview and template checks |
-| `python3 tests/check-release.py dist` | PASS | Current clean plugin and theme ZIP parity |
-| `python3 tests/check-staging.py` | PASS | Offline packaging and host checks. Runtime preview policy still requires G1. |
-| `node --check` on menu.js, activity.js, desk.js and import.js | PASS | Syntax only |
-| PHP lint, WordPress, browser, restored-host and load tests | NOT TESTED | No PHP CLI or disposable WordPress installation here. No claim about active site behavior. |
+| GitHub compare from 22bb729 | PASS | `f86c301`: one merge commit, zero file differences |
+| `python tests/check-recovery.py`, `check-staging.py`, `check-release.py` | PASS | `reconcile/canonical-baseline` (`d9e96de`): clean plugin (`scca-site-core`, starter stripped), clean theme, and `gomadr.com` staging theme ZIPs all verified |
+| `node --check` on menu.js, activity.js, desk.js and import.js | PASS | Syntax verified on `reconcile/canonical-baseline` |
+| **Post-install live smoke on `gomadr.com` (WP 7.2 / PHP 7.4.33)** | **PASS** | `VERIFIED LIVE` (`d9e96de`): Homepage (`200`, `0` console/PHP errors, `0` image 404s — previous 2 thumbnail 404s resolved by `sca_has_photo`), desktop `1440px` & mobile `390px` responsive + menu toggle (`P0-01`), `/?scca_hub=1`, active & past meeting details (zero double-escaped entities), archives, Command Center 4 tabs (`Staging setup` absent, `A06` zero `12:00 am`, `A19` `scca_details_version` present), and `Tools → SCCA visitor preview` all passed. |
+| **Live P0 recovery audit on `gomadr.com`** | **PARTIAL** | `VERIFIED LIVE`: `PASS` on `/get-involved/`, `/donate/` (single `at.js`, VGS iframes), `/scca-p0-404-check/` (`404` + recovery links). `NEEDS FIX` (content/builder/snippets, not theme regressions): multiple `<h1>`s & missing uploads on `/scca-board-staff/`, `/campaigns/`, `/canvass-hub/` (`4663`); reCAPTCHA domain key on `/contact-us/`; legacy `Code Snippets` ORB CSS + elapsed/midnight events on `/city-county-board-calendar/`; hijacked `conservationaction.org` → `4dslotyes.com` image on `/gnd-es/`. |
+| Disposable WordPress PHP unit suites (`tests/check-*.php`), cache invalidation matrix, and G5 load benchmark | NOT TESTED | No PHP CLI locally; run on disposable WP/PHP 7.4.33+ runtime before closing G1–G6. |
 
 ## G0 · Establish a reproducible baseline
 

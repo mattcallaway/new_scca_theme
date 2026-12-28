@@ -99,12 +99,14 @@ These 7 check valves exist specifically to prevent intention drift, speculative 
 
 ## 6. Current Baseline & Immediate Next Step
 
-- **Repository baseline:** `main` at `2ed0051` (PR #1 merged at `f86c301`), release pair `0.4.0-alpha.1`, Weekly JSON `0.1.0-draft`. Active stabilization branch: `reconcile/canonical-baseline` (ported 12 clean G1 containment files, fixed High + Medium audit bugs, retired dead helpers `A12`–`A14`, and aligned reference docs `11`/`42`–`44`/`46`/`48`).
-- **Verified live staging (`gomadr.com`, `VERIFIED LIVE` Dec 28, 2026):** WordPress `7.2`, PHP `7.4.33` (LiteSpeed, EOL — blocks some plugin updates), MariaDB `10.11.20`, `WP_ENVIRONMENT_TYPE=production`; active `SCCA Action 0.4.0-alpha.1` + `SCCA Site Core 0.4.0-alpha.1` (G1 clean build: `Staging setup` tab absent); 10 active demo meetings + 3 Santa Rosa 2027 homepage meetings (marked "No location for picker"); Lorem ipsum checked on; Donate/Join URLs blank; 7 legacy `Code Snippets` active; `AccessiYes` overlay active; 2 homepage 404 thumbnails.
-- **Open findings & gates:** 19 of 28 findings (`A01`–`A03`, `A06`, `A07`, `A09`–`A14`, `A17`–`A20`, `A24`–`A26`, `A28`) have code fixes on `reconcile/canonical-baseline` awaiting PHP 7.4.33 / WordPress runtime verification (see [46-audit-findings.md](46-audit-findings.md)). **0 of 7 gates (G0–G6)** are signed off on `main`.
-- **Immediate next check:**
-  1. Run `php -l` (PHP 7.4.33) and the WordPress PHP test suites (`tests/check-*.php`) against `reconcile/canonical-baseline` on a disposable runtime, and verify staging ZIP builds on `gomadr.com`.
-  2. Review and merge `reconcile/canonical-baseline` (and G0 evidence from `codex/g0-restore-evidence`) into `main`, close remaining G2–G6 + P0 recovery items, and complete production cutover.
-  3. Keep `codex/phase-2-5-pilot` parked until after production cutover.
+- **Repository baseline:** `main` at `2ed0051` (PR #1 merged at `f86c301`), release pair `0.4.0-alpha.1`, Weekly JSON `0.1.0-draft`. Active stabilization branch: `reconcile/canonical-baseline` (ported 12 clean G1 containment files, fixed High + Medium audit bugs, retired dead helpers `A12`–`A14`, imported G0/G1 evidence logs `50`–`51`, and aligned all active reference docs).
+- **Verified live staging (`gomadr.com`, `VERIFIED LIVE` Dec 28, 2026):** Running `reconcile/canonical-baseline` (`d9e96de`) ZIPs (`SCCA Action 0.4.0-alpha.1` + `SCCA Site Core 0.4.0-alpha.1`, clean plugin with `Staging setup` absent) on WordPress `7.2`, PHP `7.4.33` (LiteSpeed, EOL), MariaDB `10.11.20`, `WP_ENVIRONMENT_TYPE=production`. **5/5 live smoke checks passed:** zero PHP 7.4 warnings/fatals, zero homepage console/image 404 errors (`sca_has_photo()` fixed both missing thumbnails), `390px`/`1440px` responsive + mobile menu passed, closed-record double-escaping fixed, `A06`/`A19` verified in Command Center, and signed-out Visitor Preview passed.
+- **Open findings & gates:** 19 of 28 findings have code fixes deployed and smoke-verified on `gomadr.com` (see [46-audit-findings.md](46-audit-findings.md) and [47-phase-2-5-handoff.md](47-phase-2-5-handoff.md)). **0 of 7 gates (G0–G6)** are formally signed off on `main`.
+- **Remaining P0 recovery & cutover blockers (content / config / host — not theme code bugs):**
+  1. Clean up hijacked `conservationaction.org` → `4dslotyes.com` link/image on `/gnd-es/` (and scan DB for any other `conservationaction.org` references).
+  2. Fix multiple `<h1>`s & missing uploads on `/scca-board-staff/`, `/campaigns/`, and `/canvass-hub/` (`4663`); reconcile header `/contact-us/` vs. footer `/scca-contact/`; add approved Donate/Join URLs; assign `Santa Rosa` location to homepage meetings `4977`–`4979`.
+  3. Audit/fix the 7 legacy `Code Snippets` powering `/city-county-board-calendar/` (broken `fullcalendar@6.1.8` CSS ORB error + elapsed/midnight events).
+  4. Remove `AccessiYes Accessibility Widget` and plan PHP upgrade off EOL `7.4.33` before production cutover.
+  5. Run automated `tests/check-*.php` suite on a disposable PHP/WordPress runtime and merge `reconcile/canonical-baseline` → `main`.
 
 **Handoff requirement:** Every successor handoff must link this file (`docs/00-canonical-baseline.md`) plus [11](11-technical-map.md) and [42](42-codebase-map.md)–[49](49-independent-assessment.md), and include the 5-Line Handoff Valve above.
