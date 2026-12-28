@@ -117,7 +117,7 @@ function scca_desk_plan($ids,$op) {
             if (!$tags && !$meta && $status===$p->post_status) continue;
             $hash=scca_mtw_snapshot($key);
             scca_mtw_require($hash!=='','Could not verify the selected records.');
-            $rows[$key]=compact('meta','tags','status','hash')+['parent'=>$item?scca_mtw_snapshot($id):''];
+            $rows[$key]=compact('meta','tags','status','hash')+['parent'=>$item?scca_mtw_snapshot($id):'','parent_id'=>$item?$id:0];
         }
     }
     return compact('rows','skip','op','today');
@@ -131,6 +131,9 @@ function scca_desk_apply($ids,$op,$signature) {
         $count=0;
         foreach ($plan['rows'] as $id=>$change) {
             scca_mtw_require(current_user_can('edit_post',$id) && $change['hash']===scca_mtw_snapshot($id),'A record changed. Refresh before continuing.');
+            if (!empty($change['parent']) && !empty($change['parent_id']) && !isset($plan['rows'][$change['parent_id']])) {
+                scca_mtw_require($change['parent']===scca_mtw_snapshot($change['parent_id']),'The parent meeting changed. Refresh before continuing.');
+            }
             foreach ($change['tags'] as $slug) {
                 $term=get_term_by('slug',$slug,'scca_issue_tag');
                 $new=$term?['term_id'=>$term->term_id]:wp_insert_term(scca_activity_topics()[$slug]??ucwords(str_replace('-',' ',$slug)),'scca_issue_tag',['slug'=>$slug]);

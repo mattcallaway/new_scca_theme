@@ -51,8 +51,12 @@ function scca_open($id) {
     if (get_post_type($id)==='scca_meeting' && !in_array(get_post_meta($id,'_scca_org_status',true),['','scheduled'],true)) return false;
     $today=scca_clock()->format('Y-m-d');
     $date=scca_info($id,'date');
-    if (in_array(get_post_type($id),['scca_meeting','scca_event'],true) && (!scca_valid_date($date) || $date<$today)) return false;
     $end=scca_info($id,'end');
+    if (get_post_type($id)==='scca_meeting' && (!scca_valid_date($date) || $date<$today)) return false;
+    if (get_post_type($id)==='scca_event') {
+        $last=scca_valid_date($end) && $end>=$date?$end:$date;
+        if (!scca_valid_date($date) || $last<$today) return false;
+    }
     if (get_post_type($id)==='scca_action') {
         if (!scca_valid_date($end) || !scca_link(scca_info($id,'url'))) return false;
         $bound=(int)scca_info($id,'requires_meeting');
@@ -63,11 +67,11 @@ function scca_open($id) {
 }
 function scca_records($type,$limit=0) {
     $q=['post_type'=>$type,'post_status'=>'publish','has_password'=>false,'posts_per_page'=>-1,'no_found_rows'=>true];
-    if(in_array($type,['scca_meeting','scca_event'],true)){
+    if($type==='scca_meeting'){
         $q+=['meta_key'=>'_scca_date','meta_value'=>scca_clock()->format('Y-m-d'),'meta_compare'=>'>=','orderby'=>'meta_value','order'=>'ASC'];
     }
     $rows=array_values(array_filter(get_posts($q),function($r){return scca_open($r->ID);}));
-    if(isset($q['meta_key'])) usort($rows,function($a,$b){
+    if(in_array($type,['scca_meeting','scca_event'],true)) usort($rows,function($a,$b){
         $first=scca_info($a->ID,'date').scca_sort_time($a->ID);
         $second=scca_info($b->ID,'date').scca_sort_time($b->ID);
         return strcmp($first,$second);

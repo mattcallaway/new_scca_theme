@@ -11,7 +11,9 @@ function scca_desk_date($id) {
     $date=scca_info($id,'date');
     if (!scca_valid_date($date)) return 'Date needed';
     $time=scca_info($id,'time');
-    return date_create_immutable($date)->format('D, M j, Y').(preg_match('/^\d\d:\d\d$/D',$time)?' · '.gmdate('g:i a',strtotime($time.' UTC')):'');
+    $label=date_create_immutable($date)->format('D, M j, Y');
+    if ($time==='00:00' && !scca_info($id,'midnight_verified')) return $label.' · Time to be confirmed';
+    return $label.(preg_match('/^\d\d:\d\d$/D',$time)?' · '.gmdate('g:i a',strtotime($time.' UTC')):'');
 }
 function scca_desk_state($m) {
     $id=$m->ID;
@@ -129,7 +131,7 @@ function scca_desk_list() {
     foreach ($meetings as $id=>$m) {
         $date=scca_info($id,'date');
         $past=$date && $date<$today;
-        $dates[$id]=($past?'1':'0').$date.(scca_info($id,'time')?:'99');
+        $dates[$id]=($past?'1':'0').$date.scca_sort_time($id);
         $sets['all'][]=$id;
         if ($past) $sets['past'][]=$id;
         elseif (scca_open($id)) {

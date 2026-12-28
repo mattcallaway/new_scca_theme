@@ -26,7 +26,7 @@ if (function_exists('scca_test_only') && scca_test_only(get_the_ID())) continue;
 if(is_singular()){ ?>
 <article><h1><?php the_title(); ?></h1>
 <?php if(is_singular('post'))echo '<time>'.esc_html(get_the_date()).'</time>';
-if (!is_singular(['scca_meeting','scca_action','scca_event']) && !post_password_required()) the_post_thumbnail('large');
+if (!is_singular(['scca_meeting','scca_action','scca_event']) && !post_password_required() && sca_has_photo(get_the_ID())) the_post_thumbnail('large');
 the_content();wp_link_pages(); ?></article>
 <?php }elseif(function_exists('scca_types') && isset(scca_types()[get_post_type()]) && !post_password_required()){
     if(!scca_open(get_the_ID())) {

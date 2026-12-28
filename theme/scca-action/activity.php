@@ -20,7 +20,7 @@ function sca_hub_selection(){
 add_filter('pre_get_document_title',function($title){
     if (!is_front_page() || !function_exists('scca_scope') || (!sca_hub_request() && !isset($_GET['scca_place']) && !isset($_GET['scca_topic']))) return $title;
     $s=sca_hub_selection();
-    return esc_html((!$s['valid']?'Selection unavailable':($s['label']?:'Local activity')).' | '.get_bloginfo('name'));
+    return (!$s['valid']?'Selection unavailable':($s['label']?:'Local activity')).' | '.get_bloginfo('name');
 });
 add_action('wp',function(){
     if (!sca_hub_request()) return;

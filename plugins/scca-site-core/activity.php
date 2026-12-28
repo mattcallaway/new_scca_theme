@@ -49,7 +49,8 @@ function scca_activity_places($p) {
         $body=(int)get_post_meta($p->ID,'_scca_org_body',true);
         if ($body && get_post_type($body)==='scca_body' && in_array(get_post_status($body),['publish','draft'],true)) {
             // Inherit only known directory keys. Never display a private body's title or notes.
-            $areas=(array)get_post_meta($body,'_scca_org_areas',true);
+            $body_areas=array_filter((array)get_post_meta($body,'_scca_org_areas',true),'is_string');
+            if ($body_areas) $areas=$body_areas;
         }
     }
     $explicit=scca_activity_terms($p->ID,'scca_location');

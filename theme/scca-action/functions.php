@@ -140,6 +140,12 @@ function sca_local_page_url($path){
     return $page && $page->post_status==='publish' && !$page->post_password
         && (!function_exists('scca_test_only') || !scca_test_only($page->ID)) ? get_permalink($page) : '';
 }
+function sca_has_photo($id){
+    $thumb=get_post_thumbnail_id($id);
+    if(!$thumb) return false;
+    $file=get_attached_file($thumb);
+    return $file && is_file($file);
+}
 
 // The legacy widget lists an entire calendar week, including elapsed days.
 function sca_week_context($markup,$today){

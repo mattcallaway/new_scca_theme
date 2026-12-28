@@ -13,10 +13,17 @@ function scca_mtw_records() {
         'orderby'=>'ID','order'=>'ASC','suppress_filters'=>true]);
 }
 
+function scca_mtw_canonical($v) {
+    if (!is_array($v) || !$v) return $v;
+    if (array_keys($v)!==range(0,count($v)-1)) ksort($v);
+    foreach ($v as $k=>$item) $v[$k]=scca_mtw_canonical($item);
+    return $v;
+}
+
 function scca_mtw_digest($row) {
     $data=$row['r'];
     unset($data['ref'],$data['meeting_ref']);
-    return hash('sha256',wp_json_encode([$row['title'],$data]));
+    return hash('sha256',wp_json_encode([$row['title'],scca_mtw_canonical($data)]));
 }
 
 function scca_mtw_plan($j) {
@@ -56,8 +63,8 @@ function scca_mtw_plan($j) {
         $pid=$parent['id']??0;
         $row['state']='new';
         $row['id']=0;
-        if ($group==='event') $matches+=($index[scca_mtw_key('event',[$r['title'],substr($r['start_local'],0,10)])]??[]);
-        if ($group==='meeting') {
+        if (!$matches && $group==='event') $matches+=($index[scca_mtw_key('event',[$r['title'],substr($r['start_local'],0,10)])]??[]);
+        if (!$matches && $group==='meeting') {
             foreach ([$r['body'],trim($row['title']),'#'.$pid] as $label) {
                 $matches+=($index[scca_mtw_key('meeting',[$label,$r['date']])]??[]);
             }
@@ -65,7 +72,7 @@ function scca_mtw_plan($j) {
         if ($group==='meeting' && !$matches && empty($r['source_key']) && $pid && $j['scope']==='correction') {
             $matches=$review['body-'.$pid]??[];
         }
-        if ($group==='item' && $pid) {
+        if (!$matches && $group==='item' && $pid) {
             $matches+=($index[scca_mtw_key('item-title',[$pid,$r['title']])]??[]);
             foreach (array_merge([$r['number']],$r['numbers']??[]) as $n) {
                 $matches+=($index[scca_mtw_key('item',[$pid,$n])]??[]);
@@ -161,7 +168,16 @@ function scca_mtw_values($row,$parent,$items,$edit,$j) {
 
 function scca_mtw_lock($fn) {
     scca_mtw_require(current_user_can('edit_others_posts'),'Editor access required.');
-    scca_mtw_require(add_option('scca_mtw_busy',time(),'',false),'A companion operation is in progress. Retry after it finishes.');
+    $now=time();
+    $got=add_option('scca_mtw_busy',$now,'',false);
+    if (!$got) {
+        $started=(int)get_option('scca_mtw_busy',0);
+        if ($started && ($now-$started)>300) {
+            delete_option('scca_mtw_busy');
+            $got=add_option('scca_mtw_busy',$now,'',false);
+        }
+    }
+    scca_mtw_require($got,'A companion operation is in progress. Retry after it finishes.');
     try { return $fn(); } finally { delete_option('scca_mtw_busy'); }
 }
 
@@ -277,7 +293,7 @@ function scca_mtw_undo($batch) {
             foreach (scca_structure()[$p->post_type]??[] as $name=>$field) {
                 if (in_array($field[1],['ref','refs'],true)) $links=array_merge($links,(array)($data[$name]??[]));
             }
-            foreach (['issue','action','partner'] as $field) $links[]=scca_info($p->ID,$field);
+            foreach (['issue','action','partner','requires_meeting'] as $field) $links[]=scca_info($p->ID,$field);
             scca_mtw_require(!array_intersect(array_keys($mine),$links),'Rollback stopped. Record #'.$p->ID.' references this batch.');
         }
         foreach (array_reverse(array_keys($mine)) as $id) {

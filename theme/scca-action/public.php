@@ -93,7 +93,7 @@ function sca_public_home($s,$lead,$news,$action,$org,$history,$archive){
     $scope=$s['label']?:($local?'Selection unavailable':'Across Sonoma County');
     $link=$id?scca_public_link($id,$s,!empty($featured['parent'])?$featured['id']:0):'';
     $isAlert=$id && get_post_type($id)==='scca_action';
-    $photo=$id && !$featured && has_post_thumbnail($id)?get_the_post_thumbnail($id,'large',['loading'=>'eager','fetchpriority'=>'high']):'';
+    $photo=$id && !$featured && sca_has_photo($id)?get_the_post_thumbnail($id,'large',['loading'=>'eager','fetchpriority'=>'high']):'';
     $train=!$photo && $preview && $lead && $lead->post_name==='smart-gives-the-green-light-to-a-geyserville-station' && is_file(__DIR__.'/study-train.webp');
     if ($train)
         $photo='<img src="'.esc_url(get_theme_file_uri('study-train.webp')).'" alt="SMART train at a station platform">';
@@ -205,7 +205,8 @@ function sca_public_home($s,$lead,$news,$action,$org,$history,$archive){
     if ($stories) {
         echo '<section class="public-band"><h2>'.esc_html($local?'Recent updates · '.$scope:sca_label('news')).'</h2>';
         foreach (array_slice($stories,0,3) as $p) {
-            echo '<article class="report">'.get_the_post_thumbnail($p,'thumbnail',['loading'=>'lazy']).'<div><time>'.esc_html(get_the_date('F j, Y',$p)).'</time><h3>';
+            $thumb=sca_has_photo($p->ID)?get_the_post_thumbnail($p,'thumbnail',['loading'=>'lazy']):'';
+            echo '<article class="report">'.$thumb.'<div><time>'.esc_html(get_the_date('F j, Y',$p)).'</time><h3>';
             sca_link_to(scca_public_link($p->ID,$s),$p->post_title);echo '</h3></div></article>';
         }
         sca_link_to($local?scca_activity_url($s['place'],$s['topic']):($archive?get_permalink($archive):sca_route('News','news')),$local?'More local activity →':'All news →');

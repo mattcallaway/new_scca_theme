@@ -61,7 +61,7 @@ add_filter('the_content',function($body){
         }
     }
     $after='';
-    if (!$open || scca_info($id,'sample')) $body=wpautop(esc_html(wp_strip_all_tags($body)));
+    if (!$open || scca_info($id,'sample')) $body=wpautop(function_exists('scca_closed_projection') && scca_closed_projection(get_post($id))?$body:esc_html(wp_strip_all_tags($body)));
     foreach ($related as $other=>$unused) {
         if ((!$open && get_post_type($other)==='scca_action') ||
             ($scope['filtered'] && !isset($scope['by_type'][get_post_type($other)][$other]) && !isset($scope['partners'][$other]))) unset($related[$other]);
