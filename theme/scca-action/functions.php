@@ -137,7 +137,8 @@ add_action('wp',function(){
 
 function sca_local_page_url($path){
     $page=get_page_by_path($path);
-    return $page && $page->post_status==='publish' && !$page->post_password ? get_permalink($page) : '';
+    return $page && $page->post_status==='publish' && !$page->post_password
+        && (!function_exists('scca_test_only') || !scca_test_only($page->ID)) ? get_permalink($page) : '';
 }
 
 // The legacy widget lists an entire calendar week, including elapsed days.

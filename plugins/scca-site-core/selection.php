@@ -3,8 +3,7 @@
 defined('ABSPATH') || exit;
 
 function scca_test_only($id) {
-    return (scca_info($id,'sample') || strpos(scca_info($id,'org_source_key'),'scca-demo:')===0)
-        && !scca_desk_demo_allowed();
+    return $id && !scca_desk_demo_allowed() && in_array((int)$id,scca_fixture_ids(),true);
 }
 
 function scca_selection_input() {

@@ -8,7 +8,7 @@ function scca_labels(){
     return ['eyebrow'=>'Featured reporting','action'=>'Take action','organize'=>'Organize with SCCA','decisions'=>'Upcoming government decisions','news'=>'News & analysis','history'=>'From the archives','calendar'=>'All meetings','more'=>'Read more','name'=>'Sonoma County Conservation Action'];
 }
 function scca_eligible($id){
-    if(!$id) return false;
+    if(!$id || scca_test_only($id)) return false;
     if(!in_array(get_post_type($id),['post','page'],true)) return scca_open($id);
     return get_post_status($id)==='publish' && !get_post_field('post_password',$id);
 }
