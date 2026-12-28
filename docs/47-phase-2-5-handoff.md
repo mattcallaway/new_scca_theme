@@ -104,3 +104,8 @@ Return to [39](39-phase-2-5-organizing-and-civic-participation.md) for the origi
 ## G1 checkpoint · 9aa3667
 
 The user-approved gomadr.com fixture visibility policy and two-state staging matrix are in [51](51-g1-publication-containment.md). Final staging posture: marked theme, clean Core, Homepage preview on, 10 active synthetic meetings/60 items, three ordinary homepage selections. Keep the seven-gate hold; no production deployment or newer feature work. Remaining G1 proof includes hosted role cases, legacy/starter provenance and an upstream cache HIT/invalidation test with the operator; record exact scope and results before closing.
+
+
+## G1 closeout and Phase 2.5 preparatory track · December 28
+
+See [51 residual case matrix](51-g1-publication-containment.md#outstanding-g1-evidence-in-execution-order). All eight source/test changes were already pushed and the four package hashes verified. Latest user direction authorizes beginning Phase 2.5. Proceed with a separate draft branch for planning, synthetic editorial rehearsal and offline-only checks; **no new runtime readers, persisted state, writers, schema or live collection/deployment** while activation hold remains. No gate score, release pair or wire version changes. Continue G0–G6 in the stated order. The gomadr.com public fixture policy stands; do not treat visible, labeled demos as failures. G1 residual evidence remains required.

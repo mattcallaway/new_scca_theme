@@ -82,3 +82,8 @@ The merge at f86c301 preserved all files from 22bb729. A01–A16 remain open. Hi
 ## G1 continuation dispositions (PR #8 · 9aa3667)
 
 A01 candidate excludes starter from clean packages and rejects hosts before lock access. A24 matched host and preview toggle behavior passed the staged transition. A25 demo visibility is deliberately permitted on matching approved staging hosts per user clarification; markers on other hosts are suppressed across source query, direct REST and embed paths. Closed-body link/form projections now use readable history rather than active links. See [51](51-g1-publication-containment.md) for exact passes and residual checks. A01, A24 and A25 are **not signed off as a complete G1 gate**; retain all other finding dispositions. No Phase 2.5 work.
+
+
+### G1 residual ledger · December 28 continuation
+
+[51](51-g1-publication-containment.md#outstanding-g1-evidence-in-execution-order) breaks A01, A24 and A25 into reproducible hosted role, ownership, final preview/host, protected/closure, cache and provider cases. No additional finding is closed. Phase 2.5 preparatory work starts separately at the user's direction; runtime activation and release remain gated. All A02–A23, A26–A28 dispositions carry forward unchanged.

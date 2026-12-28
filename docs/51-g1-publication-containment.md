@@ -90,3 +90,65 @@ Final local WordPress 7.2/PHP 8.4.29 SQLite runtime re-ran organizing, activity,
 
 **G1 remains open pending evidence; Phase 2.5 HOLD, 0/7 gate sign-offs.** Do not merge or begin G2/Phase 2.5 until the applicable gate criteria are met or reviewed by the user. The present approved staging content posture is intentional. The [gate record](47-phase-2-5-handoff.md), [finding register](46-audit-findings.md), and [engineering handoff](../HANDOFF.md) carry remaining work. Next: arrange a read-only redacted inventory via authorized WordPress export or host access, verify actual cache layer with its operator and inert closed/protected markers, and re-run sign-off on the exact application revision. No production changes or real transactions.
 
+
+
+## Continuation closeout ledger · December 28, 2026 · G1 work recorded, not signed off
+
+**User instruction:** record every gap and push all completed G1 work, then begin Phase 2.5. Approved visible synthetic content on gomadr.com is not a defect. Begin Phase 2.5 as a separate preparatory/review-only workstream; do not mark the stabilization checks passed, merge PR #8, deploy a new feature, or change production. A decision to release the activation hold still belongs to G6 or an explicit reviewed change to the gate criteria. The installed application remains 9aa3667, paired 0.4.0-alpha.1, Weekly JSON 0.1.0-draft, WordPress 7.2/PHP 7.4.33 on gomadr.com. Documentation-only commits do not change that application.
+
+### Source, packaging and local reconciliation
+
+Compared every file in the extracted working source with the original archive at 0641b0e41eec749492b3761d037806dd5e82d36c, then queried the remote branch (head 03aa5e5faf39a64a5bd27b6c4e1a9ced5cd2bad6). All eight intentional modified/added files match the remote Git blob IDs byte-for-byte. The source change is already committed and pushed at 9aa3667; there is no missing first-party source patch. The older recovery checkout at d9126f8 was clean and is not the G1 checkout. Do not overwrite the modern branch with that snapshot.
+
+| Path | Remote and local matching Git blob |
+| --- | --- |
+| plugins/scca-site-core/desk-actions.php | 7f103d84ed1ee38ebf47734c1ac1aeffff31936a |
+| plugins/scca-site-core/hybrid.php | 24cdd6544a65633fc1553629e7a444c8c4216b03 |
+| plugins/scca-site-core/publication.php | 56f9ee893e48c33bc9cd58332539b73330022dc5 |
+| plugins/scca-site-core/scca-site-core.php | 0b1e8da3d210acaa4f7c60d3d7880e3492a5244d |
+| plugins/scca-site-core/selection.php | 4cb0e29f5322d0678352038ca85d823b295d78ea |
+| tests/check-g1-publication.php | e077d950eceb1b33ab66828b34c4b68e8e47c1fd |
+| tests/check-g1-visibility.php | 916fd6fbe7c6f62df251d88dbfe039716c473249 |
+| theme/scca-action/functions.php | 5f0e3d9c1215cf69b027f7b396de76bfe346559a |
+
+
+Generated Python bytecode, ZIPs, local WordPress database/backups, private raw HTTP captures, session data and IDs are deliberately excluded. Historical dist archives are not replaced. Original working ZIPs were rehashed:
+
+| Built artifact | SHA-256 | Deployment |
+| --- | --- | --- |
+| Clean Core | f680a83aa3b0fb2e7e0f94e79cc4aa7a28e5683336eb391e83f048477c96d368 | Installed |
+| Clean theme | 81ed5d0556ada361f5bf2860e79f59bfc93de9201c4d9b46b796aa2345cc9077 | Built, not the installed staging variant |
+| Staging-only Core | 8d66e80619b50ca0bc30227dd95c2997c48de7cdbc0be65c8f1b10952ea93767 | Built/tested, NOT installed |
+| gomadr-marked theme | 86aae1e3bcf87226a0b404820ecc24305bbe1ca2c041e34df589103b66a1fa68 | Installed |
+
+These are digests of this run's artifacts, not promises of reproducible ZIP timestamps. Rebuild from source into new destinations, inspect members and record fresh digests. The current clean package check with the fresh output directory, staging-only plugin check with the staging output directory and `--staging-plugin-only`, historical no-argument release check, staging packaging check, recovery check, homepage selection, source G1 host check, PHP lint and JS syntax were rerun in this continuation and passed. Reproduce the earlier WordPress runtime tests only on a local disposable test copy with the clean Core active, e.g. `SCCA_DISPOSABLE=yes php tests/check-g1-visibility.php /path/to/wp-load.php`; do not run destructive fixture tests on gomadr.com. The hosted approved testing site may show labeled demos without restricting visitors.
+
+### Outstanding G1 evidence, in execution order
+
+Each case needs a redacted record of revision/package pair, Pacific time, host/environment, effective capabilities, fixture status, request/surface, expected/actual status, marker/link counts, before/after durable state where applicable, owner and retest. Raw IDs, URLs with private tokens and database contents stay private. PASS below means only the stated scope. Missing proof is not a defect confirmed or a pass.
+
+| ID | Completed / previous observation | Remaining case and acceptance | Accountable role | Status |
+| --- | --- | --- | --- | --- |
+| A01.1 | Clean Core omits starter JSON, JS and PHP; live signed-out POST 400 / old JS 404; prior authenticated denial and checksum comparison; source rejected mismatched hosts and denied roles before database option sentinel | On the installed pair, administrator, editor and lower-role (subscriber or applicable actual custom role) each exercise direct old starter endpoint and demo/desk/settings action with valid role-appropriate nonce where available; independently check capabilities, allow only intentionally authorized demo actions and verify denied cases change zero records, media, terms, options, locks or jobs. Never activate starter on shared staging. | Core + WP administrator | NOT TESTED complete hosted role matrix |
+| A01.2 | Clean replacement and restored staging posture verified; no new records this run | Read-only review of old starter IDs, explicit marker presence, actual created vs reused ownership, source links, sample media and reference counts. Classify independently; retain ordinary/reused/source-backed records. Do not equate membership in an old ID map with synthetic content; no cleanup absent a reviewed plan. Compare redacted counts and hash of normalized relevant state. | WP administrator + release maintainer | NOT TESTED; database UI 403 |
+| A24.1 | Both actual URLs match gomadr.com; user permits public demos; clean and marked source cases exercised, including split pairs and mismatched marker. Previous matching-theme live switch-off/on transition used the same preview predicate | Record clean/marked fixture matrix for equal allowed, equal disallowed, both split directions, marker mismatch and switch off/on at final pair; ensure zero generated placeholders when off, marked fixtures independent of placeholder setting. Do not change live WordPress hosts just to test; use the controlled host-predicate test for split hosts. If operator requires final-host switch rerun, restore original switch and check independent signed-out home/hub. | Theme + release maintainer | PASS sampled and source; NOT TESTED all combinations on final hosted pair |
+| A25.1 | 70 marked demo rows withdrawn and restored; sampled home/hub/archive/single/search/REST/feeds/sitemaps changed accordingly; local explicit marker query/REST/oEmbed protection, private-field checks and ordinary records retained | Inventory the full surface × eligibility matrix below including restricted private notes, unapproved children, hidden credit, protected post and withdrawn marker, stale action, expired/cancelled meeting-bound ask. Use fictional inert fixtures, no real transactions. Verify marker and actionable URL/form counts independently; retain neutral eligible historical text where permitted. | Core + editorial reviewer | NEEDS FIX / unverified full hosted coverage |
+| A25.2 | Exact same URLs show withdrawal/restoration from independent no-cookie reads; home/hub/direct ordinary single no-store/private; other surfaces Vary only; no Age/cache-hit observed | Operator identifies WordPress, server, reverse proxy/CDN and persistent-object cache layers. Prewarm same route, establish HIT or record operator-confirmed absence, withdraw eligibility, inspect same route immediately and independently, confirm no stale restricted payload or stale actionable destination, then restore approved fixture and repeat. Log actual purge/invalidation and cache headers; no cache-busting substitutes for proof. | Hosting/cache operator + release maintainer | NOT TESTED upstream HIT/invalidation |
+| A25.3 | Candidate strips closed stored URLs/shortcodes in source runtime feeds/REST; demo not connected to provider forms | Inspect closed/paused/expired/cancelled/protected/withdrawn cases on WordPress and provider handoff surfaces using only inert links/forms; verify no submit capability or clickable expired instruction through direct, embed, cached and search/feed entry points; distinguish ordinary unrelated active campaign. Review actual provider/snippet registration without sending traffic or modifying real bindings. | Core + provider owner | NOT TESTED full provider/closure matrix |
+
+#### Proposed evidence rows for A25.1/A25.3
+
+Use test markers for private note, unapproved child, protected/withdrawn item, hidden partner credit, closed ask and explicit synthetic provenance. The following are expectations, not observations from this continuation; exact fixture status and visibility expectations must be recorded per case.
+
+| Surface | Permitted content | Must not appear |
+| --- | --- | --- |
+| Home, legacy panel, full hub, current/past archives, direct single, item anchor | Eligible ordinary records; labeled explicit demos only on approved matched test host; neutral eligible historical facts | Restricted title or note, unauthorized child/credit, active closed link/form |
+| WordPress search and REST search; REST index, collection and direct item including ID/include filters | Public authorized fields only; permitted records and eligible historical text | Restricted raw marker/field, protected record, private type, unsafe URL/shortcode |
+| RSS ordinary and type feed; root/child sitemap; oEmbed and shared direct link | Eligible public payload/permalink where authorized | Restricted title, excerpt, permalink, hidden credit or active closed link/form |
+| Warm cache and independent signed-out session | Same current eligibility for same URL, scope and host | Cross-filter reuse or stale restricted/closed payload following mutation |
+
+Do not plant a live provider destination or change the staging host, account roles, ordinary homepage selections, or hosting security to satisfy a test. The final shared-demo posture remains 10 active demo meetings/60 items, three ordinary homepage selections, Homepage preview on. No extra site mutation was performed in this documentation continuation. Document legacy inventory securely; request only the precise role/access/export or operator proof needed.
+
+### Gate and release decision
+
+**0/7 signed off. G1 remains NEEDS FIX; A01/A24/A25 retain partial scopes above.** G0, G2, G3, G4, G5 and G6 have their independent acceptance requirements in [47](47-phase-2-5-handoff.md), and all finding dispositions remain in [46](46-audit-findings.md) and [HANDOFF](../HANDOFF.md). The companion check requires two fixture JSON inputs, missing from the prior invocation; no PASS claimed (G2). No desktop/mobile full browser suite, restored-host snapshot proof, performance or editorial sign-off is inferred. Keep PR #8 open for review. Preparatory Phase 2.5 rehearsal can proceed on a distinct draft branch per user direction; activation and changes in public readers, persisted state, writers/schema, live fetch or provider traffic remain blocked until the gate review. No production migration or deployment.
