@@ -125,8 +125,13 @@ function scca_campaigns_data() {
             }
         }
 
-        // Recent items linked to this issue can also surface verified outcomes.
+        // Recent items linked to this issue can also surface verified outcomes; matching posts surface as articles.
+        $articles=[];
         foreach ($scope['recent'] as $row) {
+            if ($row['kind']==='post') {
+                if ($tags && array_intersect_key($tags,$row['tags'])) $articles[$row['id']]=$row;
+                continue;
+            }
             if ($row['kind']!=='scca_item') continue;
             $rid=$row['id'];
             $r_issues=array_map('absint',(array)get_post_meta($rid,'_scca_org_issues',true));
@@ -163,6 +168,7 @@ function scca_campaigns_data() {
             'actions'=>array_values($actions),
             'items'=>array_values($items),
             'events'=>array_values($events),
+            'articles'=>array_values($articles),
             'outcomes'=>array_values($outcomes),
             'partners'=>array_values($partners),
             'hub_url'=>$first_topic?scca_activity_url('',$first_topic):scca_activity_url(),
@@ -206,7 +212,7 @@ function scca_campaigns_settings() {
             $checked=isset($order_map[$iid]);
             $pos=$checked?($order_map[$iid]+1):($idx+10);
             $mod=$live[$iid]??null;
-            $counts=$mod?(count($mod['actions']).' alerts · '.count($mod['items']).' agenda/meetings · '.count($mod['events']).' events · '.count($mod['outcomes']).' results'):'Active';
+            $counts=$mod?(count($mod['actions']).' alerts · '.count($mod['items']).' agenda/meetings · '.count($mod['events']).' events · '.count($mod['articles']).' articles · '.count($mod['outcomes']).' results'):'Active';
         ?>
             <tr>
                 <td><input type="checkbox" name="featured[]" value="<?php echo (int)$iid; ?>" <?php checked($checked); ?>></td>

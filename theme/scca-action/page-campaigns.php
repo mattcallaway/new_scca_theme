@@ -63,7 +63,7 @@ $scope=$bundle['scope'];
         </div>
 
         <?php
-        $has_stream=$mod['actions'] || $mod['items'] || $mod['events'] || $mod['outcomes'];
+        $has_stream=$mod['actions'] || $mod['items'] || $mod['events'] || $mod['articles'] || $mod['outcomes'];
         if ($has_stream): ?>
         <div class="campaign-streams">
             <?php if ($mod['actions']): ?>
@@ -108,6 +108,22 @@ $scope=$bundle['scope'];
                 <h3>Upcoming events</h3>
                 <ul>
                 <?php foreach (array_slice($mod['events'],0,4) as $row):
+                    $dt=date_create_immutable($row['date']);
+                ?>
+                    <li>
+                        <?php if ($dt) echo '<span class="campaign-meta">'.esc_html($dt->format('M j, Y')).' · </span>'; ?>
+                        <a href="<?php echo esc_url(scca_public_link($row['id'],$scope)); ?>"><?php echo esc_html($row['title']); ?></a>
+                    </li>
+                <?php endforeach; ?>
+                </ul>
+            </div>
+            <?php endif; ?>
+
+            <?php if ($mod['articles']): ?>
+            <div class="campaign-stream">
+                <h3>Related articles &amp; updates</h3>
+                <ul>
+                <?php foreach (array_slice($mod['articles'],0,4) as $row):
                     $dt=date_create_immutable($row['date']);
                 ?>
                     <li>
