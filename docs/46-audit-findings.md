@@ -77,3 +77,8 @@ The merge at f86c301 preserved all files from 22bb729. A01–A16 remain open. Hi
 - A12–A15 remain candidates. A call probe, a registration, a test mention and a public execution are four distinct kinds of evidence. A16 remains intentionally internal.
 - A04 already logs partial rollback after each successful trash operation. Test the gap between a successful mutation and the next durable log write. Undo does not remove terms created by the batch.
 - A06 concerns staff list sorting and labels. The desk sidebar takes its four IDs from shared scope.
+
+
+## G1 continuation dispositions (PR #8 · 9aa3667)
+
+A01 candidate excludes starter from clean packages and rejects hosts before lock access. A24 matched host and preview toggle behavior passed the staged transition. A25 demo visibility is deliberately permitted on matching approved staging hosts per user clarification; markers on other hosts are suppressed across source query, direct REST and embed paths. Closed-body link/form projections now use readable history rather than active links. See [51](51-g1-publication-containment.md) for exact passes and residual checks. A01, A24 and A25 are **not signed off as a complete G1 gate**; retain all other finding dispositions. No Phase 2.5 work.
