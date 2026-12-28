@@ -69,3 +69,17 @@ function scca_hub_admin() {
     }
     echo '</div>';
 }
+
+// Public summaries and coalition attribution have separate editorial approvals.
+add_action('add_meta_boxes_scca_item',function($post){
+    if (!current_user_can('edit_others_posts')) return;
+    add_meta_box('scca-credit','Public attribution',function($post){
+        wp_nonce_field('scca_credit_'.$post->ID,'scca_credit_nonce');
+        echo '<label><input type="checkbox" name="scca_public_credit" value="1" '.checked(scca_info($post->ID,'public_partners'),'1',false).'> Show coalition partners linked to this approved agenda item</label>';
+    },'scca_item','side');
+});
+add_action('save_post_scca_item',function($id){
+    if (wp_is_post_autosave($id) || !current_user_can('edit_others_posts') || !current_user_can('edit_post',$id)
+        || empty($_POST['scca_credit_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['scca_credit_nonce'])),'scca_credit_'.$id)) return;
+    update_post_meta($id,'_scca_public_partners',empty($_POST['scca_public_credit'])?'':'1');
+});

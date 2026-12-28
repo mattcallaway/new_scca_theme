@@ -2,7 +2,15 @@
 
 **December 27, 2026 · Active branch `codex/restored-site-recovery` · [Draft PR 1](https://github.com/mattcallaway/new_scca_theme/pull/1)**
 
-## Command Center · Site Core 0.3.0-alpha.4 · December 27, 2026
+## Connected public experience · 0.4.0-alpha.1 · December 27, 2026
+
+[Install, test results, open issues and remaining plan](docs/37-connected-public-experience.md) · [Site Core ZIP](dist/scca-site-core-0.4.0-alpha.1.zip) · [gomadr.com theme ZIP](dist/scca-action-gomadr-0.4.0-alpha.1.zip)
+
+Install Site Core first, then the paired staging theme. This supersedes the earlier separate upgrade instructions below. No records need reimporting. Production remains unchanged.
+
+The [Phase 1 selection rules](docs/35-phase-1-connect-what-we-built.md) and [Phase 2 composition A](docs/36-phase-2-redesign-the-public-experience.md) guide this alpha. Keep the shared GET filters, four marked meetings, individual agenda links, visible membership paths and Command Center public preview together. Confirm legacy destinations, calendar coverage, cache behavior, accessibility and editorial approval before release.
+
+## Earlier build · Command Center · Site Core 0.3.0-alpha.4 · December 27, 2026
 
 [Staff walkthrough and verification](docs/34-command-center.md) · [Plugin ZIP](dist/scca-site-core-0.3.0-alpha.4.zip)
 

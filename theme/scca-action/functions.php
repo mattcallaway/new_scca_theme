@@ -10,6 +10,7 @@ add_action('wp_enqueue_scripts',function(){
     wp_enqueue_script('scca-toggle',get_theme_file_uri('menu.js'),[],wp_get_theme()->get('Version'),true);
 });
 function sca_nav(){
+    if (function_exists('scca_scope')) { sca_task_nav(); return; }
     if(has_nav_menu('primary'))wp_nav_menu(['theme_location'=>'primary','container'=>false,'depth'=>0]);
     elseif(function_exists('scca_types')){
         echo '<ul>';
@@ -155,5 +156,8 @@ require_once __DIR__.'/activity.php';
 add_action('wp_enqueue_scripts',function(){
     if (!function_exists('scca_activity_selection') || !is_front_page()) return;
     wp_enqueue_style('scca-local',get_theme_file_uri('activity.css'),['scca-hybrid'],wp_get_theme()->get('Version'));
-    if (!sca_hub_request()) wp_enqueue_script('scca-local',get_theme_file_uri('activity.js'),[],wp_get_theme()->get('Version'),true);
+    wp_enqueue_script('scca-local',get_theme_file_uri('activity.js'),[],wp_get_theme()->get('Version'),true);
 });
+
+require_once __DIR__.'/public.php';
+add_action('wp_enqueue_scripts',function(){wp_enqueue_style('scca-public',get_theme_file_uri('public.css'),['scca-hybrid'],wp_get_theme()->get('Version'));},30);

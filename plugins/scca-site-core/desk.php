@@ -89,7 +89,7 @@ function scca_desk_review($op,$ids) {
 
 function scca_center() {
     if (!current_user_can('edit_others_posts')) wp_die('Editor access required.');
-    $tabs=['meetings'=>'Meetings','homepage'=>'Homepage','content'=>'Add & edit content'];
+    $tabs=['meetings'=>'Meetings','preview'=>'Public preview','homepage'=>'Homepage','content'=>'Add & edit content'];
     if (current_user_can('manage_options')) $tabs['setup']='Staging setup';
     $tab=sanitize_key($_GET['tab']??'meetings');
     if (!isset($tabs[$tab])) $tab='meetings';
@@ -104,7 +104,8 @@ function scca_center() {
         printf('<a href="%s" %s>%s</a>',esc_url(scca_desk_url(['tab'=>$slug])),$tab===$slug?'aria-current="page"':'',esc_html($name)); ?></nav>
     <?php
     if (isset($_GET['changed'])) echo '<p role="status" class="desk-success">'.absint($_GET['changed']).' records updated. '. '<a href="'.esc_url(home_url('/')).'">Check public site ↗</a></p>';
-    if ($tab==='homepage') scca_home_settings();
+    if ($tab==='preview') scca_preview_scope();
+    elseif ($tab==='homepage') scca_home_settings();
     elseif ($tab==='setup') { echo '<p>Starter content for test sites only. Use Import weekly JSON for meetings.</p>';scca_import_panel(); }
     elseif ($tab==='content') {
         echo '<section><h2>Content library</h2>';
@@ -147,7 +148,7 @@ function scca_desk_list() {
     });
     if (!empty($_GET['record'])) $result=array_intersect($result,[absint($_GET['record'])]);
     $page=max(1,absint($_GET['pg']??1));
-    $home=array_slice(array_intersect(array_keys($dates),$sets['home']),0,4);
+    $home=array_slice(scca_scope([])['watched'],0,4);
     $demoActive=count(array_intersect($sets['active'],$sets['demo']));
     ?>
     <div class="desk-grid"><div>
@@ -204,7 +205,7 @@ function scca_desk_list() {
     <?php if (!$home) echo '<p>No meetings selected yet.</p>';
     foreach ($home as $id) {
         echo '<article><div class="desk-date">'.esc_html(scca_desk_date($id)).'</div>';
-        scca_desk_link($meetings[$id]->post_title,get_edit_post_link($id,'raw'));echo '</article>';
+        scca_desk_link(get_the_title($id),current_user_can('edit_post',$id)?get_edit_post_link($id,'raw'):get_permalink($id));echo '</article>';
     } ?>
     <p>The first four active meetings marked for the homepage appear in date order.</p>
     <?php scca_desk_link('Edit homepage →',scca_desk_url(['tab'=>'homepage'])); ?></section>
@@ -225,8 +226,8 @@ function scca_desk_list() {
 add_action('admin_enqueue_scripts',function(){
     $screen=get_current_screen();
     if (!$screen || ($screen->id!=='toplevel_page_scca' && $screen->id!=='edit-scca_meeting')) return;
-    wp_enqueue_style('scca-desk',plugins_url('desk.css',__FILE__),[],'0.3.0-alpha.4');
-    wp_enqueue_script('scca-desk',plugins_url('desk.js',__FILE__),[],'0.3.0-alpha.4',true);
+    wp_enqueue_style('scca-desk',plugins_url('desk.css',__FILE__),[],'0.4.0-alpha.1');
+    wp_enqueue_script('scca-desk',plugins_url('desk.js',__FILE__),[],'0.4.0-alpha.1',true);
 });
 add_action('manage_posts_extra_tablenav',function($which){
     if ($which==='top' && get_current_screen()->id==='edit-scca_meeting' && current_user_can('edit_others_posts'))

@@ -48,7 +48,7 @@ try {
     foreach ([$old,$new,$protected,$draft] as $id) wp_set_object_terms($id,[$city],'scca_location');
     wp_set_object_terms($regional,[$county],'scca_location');
     $area=['_scca_org_areas'=>['city-of-sonoma']];
-    $active=hub_fixture('scca_action','Ends today',$area+['_scca_end'=>$today]);
+    $active=hub_fixture('scca_action','Ends today',$area+['_scca_end'=>$today,'_scca_url'=>'https://example.invalid/act']);
     $expired=hub_fixture('scca_action','Closed',$area+['_scca_end'=>$earlier]);
     $undated=hub_fixture('scca_action','Undated',$area);
     $paused=hub_fixture('scca_action','Paused',$area+['_scca_end'=>$later,'_scca_paused'=>'1']);

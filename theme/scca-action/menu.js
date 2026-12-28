@@ -89,7 +89,7 @@ if (archiveFilter) {
 
 // Restored attachment records may point to files absent on this host.
 (() => {
-  for(const image of document.querySelectorAll('.mast img.custom-logo,.hybrid .story img,.hybrid .visual img,.hybrid .act img,.hybrid .past img')){
+  for(const image of document.querySelectorAll('.mast img.custom-logo,.public-home img,.reading img.wp-post-image,.hybrid .story img,.hybrid .visual img,.hybrid .act img,.hybrid .past img')){
     function unavailable(){
       const source=image.closest('.mast')?.dataset.logoFallback;
       if(source && image.src!==source && !image.dataset.usedFallback){

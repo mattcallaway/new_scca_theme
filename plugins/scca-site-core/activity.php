@@ -32,13 +32,13 @@ function scca_activity_terms($id,$tax) {
 
 function scca_activity_gate($post) {
     return $post && $post->post_status==='publish' && $post->post_password===''
-        && !scca_info($post->ID,'sample') && !scca_info($post->ID,'paused');
+        && !scca_test_only($post->ID) && !scca_info($post->ID,'sample') && !scca_info($post->ID,'paused');
 }
 
 function scca_activity_meeting($m,$today) {
     if (!scca_activity_gate($m) || $m->post_type!=='scca_meeting') return false;
     $date=scca_info($m->ID,'date');
-    if (!scca_valid_date($date)) return false;
+    if (!scca_valid_date($date) || ($date >= $today && !scca_open($m->ID))) return false;
     $state=get_post_meta($m->ID,'_scca_org_status',true);
     return in_array($state,['','scheduled'],true) || ($date<$today && in_array($state,['held','pending'],true));
 }
@@ -62,6 +62,12 @@ function scca_activity_item_ready($p,$m,$today) {
         && get_post_meta($p->ID,'_scca_public_item',true)==='1';
 }
 
+function scca_sort_time($id) {
+    $time=scca_info($id,'time');
+    if ($time==='00:00' && !scca_info($id,'midnight_verified')) return '99';
+    return preg_match('/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/D',$time)?$time:'99';
+}
+
 function scca_activity_topics() {
     return ['water'=>'Water','open-space'=>'Open Space','smart'=>'SMART','transit'=>'Transit',
         'climate'=>'Climate','housing'=>'Housing','land-use'=>'Land Use','trees'=>'Trees','habitat'=>'Habitat'];
@@ -73,7 +79,7 @@ function scca_activity_data() {
     if ($cache!==null) return $cache;
     $today=scca_clock()->format('Y-m-d');
     $topics=scca_activity_topics();
-    $rows=$meetings=$covered=[];
+    $rows=$meetings=$covered=$children=[];
     $published=['post_status'=>'publish','has_password'=>false,'posts_per_page'=>-1,'ignore_sticky_posts'=>true];
     $records=get_posts($published+['post_type'=>['scca_meeting','scca_action','scca_issue','scca_event','scca_item']]);
     foreach ($records as $p) {
@@ -105,28 +111,29 @@ function scca_activity_data() {
             $source=$data['source']??'';
             $body=preg_replace('/\s*·\s*'.preg_quote(scca_info($parent,'date'),'/').'(?=\s|$)/u','',$m->post_title);
             $date=scca_info($parent,'date');
-            $sort=scca_info($parent,'time');
+            $sort=scca_sort_time($parent);
             $places=scca_activity_places($m);
-            $covered[$parent]=true;
+            $children[$parent][$id]=compact('id','kind','title','date','sort','places','tags','text','why','body','number','source','parent');
         } elseif ($kind==='scca_meeting') {
             if (!isset($meetings[$id])) continue;
             $date=scca_info($id,'date');
-            $sort=scca_info($id,'time');
+            $sort=scca_sort_time($id);
         } elseif ($kind==='scca_event') {
             $date=scca_info($id,'date');
-            if (!scca_valid_date($date)) continue;
-            $sort=scca_info($id,'time');
+            if (!scca_valid_date($date) || ($date>=$today && !scca_open($id))) continue;
+            $sort=scca_sort_time($id);
         } elseif (in_array($kind,['scca_action','scca_issue'],true)) {
             $end=scca_info($id,'end');
             if (!scca_open($id) || ($end!=='' && !scca_valid_date($end))) continue;
             if ($kind==='scca_action' && $end==='') continue;
         }
         if (!$places && !$tags) continue;
+        if ($parent) $covered[$parent]=true;
         $topics+=$tags;
         $rows[$id]=compact('id','kind','title','date','sort','places','tags','text','why','body','number','source','parent');
     }
     natcasesort($topics);
-    return $cache=compact('rows','topics','covered','today');
+    return $cache=compact('rows','topics','covered','today','children','meetings');
 }
 
 function scca_activity_selection($input,$data) {
@@ -138,16 +145,25 @@ function scca_activity_selection($input,$data) {
     $label=$valid?implode(' · ',array_filter([$directory[$place]??'',$data['topics'][$topic]??''])):'';
     if (!$valid) $place=$topic='';
     $alerts=$upcoming=$recent=[];
+    $matches=[];
+    if ($valid && $topic) foreach ($data['rows'] as $row) {
+        if ($row['parent'] && isset($row['tags'][$topic]) && (!$place || isset($row['places'][$place]))) $matches[$row['parent']]=true;
+    }
     if ($valid) foreach ($data['rows'] as $row) {
         if ($place!=='' && !isset($row['places'][$place])) continue;
         if ($topic!=='' && !isset($row['tags'][$topic])) continue;
-        if ($row['kind']==='scca_meeting' && isset($data['covered'][$row['id']]) && !$topic) continue;
+        if ($row['kind']==='scca_meeting' && ((isset($data['covered'][$row['id']]) && !$topic) || isset($matches[$row['id']]))) continue;
         if ($row['kind']==='scca_action') $alerts[]=$row;
         elseif ($row['date']>=$data['today'] && in_array($row['kind'],['scca_meeting','scca_item','scca_event'],true)) $upcoming[]=$row;
         else $recent[]=$row;
     }
     $desc=function($a,$b){return [$b['date'],$b['sort'],$b['id']]<=>[$a['date'],$a['sort'],$a['id']];};
-    usort($alerts,$desc);
+    $pin=(int)(scca_config()['slots']['action']??0);
+    usort($alerts,function($a,$b)use($pin,$desc){
+        $left=[$a['id']!==$pin,scca_info($a['id'],'end')];
+        $right=[$b['id']!==$pin,scca_info($b['id'],'end')];
+        return ($left<=>$right)?:$desc($a,$b);
+    });
     usort($recent,$desc);
     usort($upcoming,function($a,$b){
         return [$a['date'],$a['sort']?:'99',$a['id']]<=>[$b['date'],$b['sort']?:'99',$b['id']];

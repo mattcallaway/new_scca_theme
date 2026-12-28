@@ -8,17 +8,19 @@ function sca_hub_request(){
     return function_exists('scca_activity_selection') && is_front_page() && ($_GET['scca_hub']??'')==='1';
 }
 function sca_hub_selection(){
-    $s=scca_activity_selection($_GET,scca_activity_data());
+    static $selection;
+    if (isset($selection)) return $selection;
+    $s=function_exists('scca_scope')?scca_scope(scca_selection_input()):scca_activity_selection($_GET,scca_activity_data());
     if ($s['topic']!=='') {
         $name=sca_topic_label($s['topic'],scca_activity_data()['topics'][$s['topic']]);
         $s['label']=$s['place']!==''?$name.' in '.scca_jurisdictions()[$s['place']]:$name;
     }
-    return $s;
+    return $selection=$s;
 }
 add_filter('pre_get_document_title',function($title){
-    if (!sca_hub_request()) return $title;
+    if (!is_front_page() || !function_exists('scca_scope') || (!sca_hub_request() && !isset($_GET['scca_place']) && !isset($_GET['scca_topic']))) return $title;
     $s=sca_hub_selection();
-    return esc_html(($s['label']?:'Local activity').' | '.get_bloginfo('name'));
+    return esc_html((!$s['valid']?'Selection unavailable':($s['label']?:'Local activity')).' | '.get_bloginfo('name'));
 });
 add_action('wp',function(){
     if (!sca_hub_request()) return;
@@ -36,7 +38,7 @@ function sca_hub_picker($s,$full=false){
     $target=$full?'local-activity':'local-finder';
     echo '<form class="local-picker" method="get" action="'.esc_url(home_url('/').'#'.$target).'">';
     if ($full) echo '<input type="hidden" name="scca_hub" value="1">';
-    foreach (['place'=>['Municipality','All jurisdictions',scca_jurisdictions()],'topic'=>['Issue','All issues',$data['topics']]] as $key=>$field) {
+    foreach (['place'=>['City, town or county','All jurisdictions',scca_jurisdictions()],'topic'=>['Issue','All issues',$data['topics']]] as $key=>$field) {
         echo '<label><span>'.esc_html($field[0]).'</span><select name="scca_'.$key.'"><option value="">'.esc_html($field[1]).'</option>';
         foreach ($field[2] as $slug=>$label) {
             printf('<option value="%s"%s>%s</option>',esc_attr($slug),selected($slug,$s[$key],false),esc_html($key==='topic'?sca_topic_label($slug,$label):$label));
@@ -44,6 +46,7 @@ function sca_hub_picker($s,$full=false){
         echo '</select></label>';
     }
     echo '<button type="submit">Show updates</button></form>';
+    if (!$s['valid'] || $s['place'] || $s['topic']) echo '<a class="clear-scope" href="'.esc_url($full?scca_activity_url():home_url('/#local-finder')).'">Clear both filters</a>';
 }
 function sca_hub_badge($r){
     $type=['post'=>'News','scca_item'=>'Agenda item','scca_action'=>'Action alert','scca_issue'=>'Issue background',
@@ -59,6 +62,7 @@ function sca_hub_badge($r){
 function sca_hub_row($r,$brief=false){
     $item=$r['kind']==='scca_item';
     $link=get_permalink($r['parent']?:$r['id']);
+    if (function_exists('scca_public_link')) $link=scca_public_link($r['parent']?:$r['id'],sca_hub_selection(),$item?$r['id']:0);
     $heading=$brief?'h3':'h2';
     $text=wp_strip_all_tags(strip_shortcodes($r['text']),true);
     echo '<article class="activity-row" id="activity-'.intval($r['id']).'">';
@@ -75,7 +79,10 @@ function sca_hub_row($r,$brief=false){
     if ($brief) {echo '</article>'; return;}
     if ($item) {
         if ($r['why']!=='') echo '<p><strong>Why it matters</strong><br>'.esc_html($r['why']).'</p>';
-        if ($r['source'] && scca_link($r['source'])) echo '<a href="'.esc_url($r['source']).'">Source document ↗</a> · ';
+        if (function_exists('scca_item_alert') && ($alert=scca_item_alert($r,sca_hub_selection()))) {
+            echo '<p><a href="'.esc_url(scca_public_link($alert['id'],sca_hub_selection())).'">'.esc_html($alert['title']).' →</a></p>';
+        }
+        if ($r['source'] && strpos(scca_info($r['parent'],'org_source_key'),'scca-demo:')!==0 && scca_link($r['source'])) echo '<a href="'.esc_url($r['source']).'">Source document ↗</a> · ';
         echo '<a href="'.esc_url($link).'">Meeting details →</a>';
     } else {
         $cta=$r['kind']==='scca_action'?scca_destination($r['id']):[];
@@ -93,7 +100,7 @@ function sca_hub_empty($s){
     if ($s['place'] && $s['topic']) {
         echo '<p><a href="'.esc_url(scca_activity_url($s['place'])).'">All issues here</a> · <a href="'.esc_url(scca_activity_url('',$s['topic'])).'">This issue countywide</a></p>';
     }
-    if ($url=sca_local_page_url('city-county-board-calendar')) echo '<a href="'.esc_url($url).'">Meetings calendar →</a>';
+    if ($url=sca_local_page_url('city-county-board-calendar')) echo '<a href="'.esc_url($url).'">Full calendar · all issues →</a>';
 }
 function sca_hub_result($s){
     echo '<div id="local-result" aria-live="polite" aria-atomic="true" data-place="'.esc_attr($s['place']).'" data-topic="'.esc_attr($s['topic']).'">';
@@ -133,12 +140,13 @@ function sca_hub_full(){
     $s=sca_hub_selection();
     $page=sca_hub_page();
     $url=scca_activity_url($s['place'],$s['topic']);
-    echo '<div class="wrap local-hub" id="local-activity"><header><a href="'.esc_url(home_url('/#local-finder')).'">← Home</a><div class="ey">Local activity</div>';
-    echo '<h1>'.esc_html($s['label']?:'Across Sonoma County').'</h1></header>';
+    echo '<div class="wrap local-hub" id="local-activity"><header><a href="'.esc_url(function_exists('scca_return_args')?add_query_arg(scca_return_args($s),home_url('/#local-finder')):home_url('/#local-finder')).'">← Home</a><div class="ey">Local activity</div>';
+    echo '<h1>'.esc_html(!$s['valid']?'Selection unavailable':($s['label']?:'Across Sonoma County')).'</h1></header>';
     sca_hub_picker($s,true);
     echo '<div class="hub-layout"><div>';
     $all=array_merge($s['alerts'],$s['upcoming'],$s['recent']);
     $total=count($all);
+    if ($total) echo '<p>'.intval($total).' published updates · '.count($s['groups']??[]).' upcoming meetings</p>';
     $slice=array_slice($all,($page-1)*10,10);
     if (!$total) sca_hub_empty($s);
     elseif (!$slice) echo '<p><a href="'.esc_url($url).'">Return to the first page</a></p>';
@@ -162,7 +170,7 @@ function sca_hub_full(){
     if ($s['place']) echo '<a href="'.esc_url(scca_activity_url($s['place'])).'">All '.esc_html(scca_jurisdictions()[$s['place']]).' activity</a>';
     if ($s['topic']) echo '<a href="'.esc_url(scca_activity_url('',$s['topic'])).'">'.esc_html(sca_topic_label($s['topic'],scca_activity_data()['topics'][$s['topic']])).' across the county</a>';
     echo '<a href="'.esc_url(scca_activity_url()).'">All places and issues</a>';
-    if ($cal=sca_local_page_url('city-county-board-calendar')) echo '<a href="'.esc_url($cal).'">Meetings calendar →</a>';
+    if ($cal=sca_local_page_url('city-county-board-calendar')) echo '<a href="'.esc_url($cal).'">Full calendar · all issues →</a>';
     if ($join=sca_local_page_url('get-involved')) echo '<a href="'.esc_url($join).'">Volunteer with SCCA →</a>';
     echo '</aside></div></div>';
 }

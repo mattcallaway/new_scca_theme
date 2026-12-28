@@ -21,13 +21,18 @@ if(!have_posts()){
     sca_recovery_links();
     get_search_form();
 }
-while(have_posts()){the_post();if(is_singular()){ ?>
+while(have_posts()){the_post();
+if (function_exists('scca_test_only') && scca_test_only(get_the_ID())) continue;
+if(is_singular()){ ?>
 <article><h1><?php the_title(); ?></h1>
 <?php if(is_singular('post'))echo '<time>'.esc_html(get_the_date()).'</time>';
-the_post_thumbnail('large'); the_content();wp_link_pages(); ?></article>
+if (!is_singular(['scca_meeting','scca_action','scca_event']) && !post_password_required()) the_post_thumbnail('large');
+the_content();wp_link_pages(); ?></article>
 <?php }elseif(function_exists('scca_types') && isset(scca_types()[get_post_type()]) && !post_password_required()){
-    if(!scca_open(get_the_ID()))echo '<strong>Inactive or past</strong>';
-    sca_row(get_post());
+    if(!scca_open(get_the_ID())) {
+        echo '<article class="entry"><strong>'.esc_html(scca_info(get_the_ID(),'org_status')==='cancelled'?'Meeting cancelled':'Inactive or past').'</strong>';
+        echo '<h2><a href="'.esc_url(get_permalink()).'">'.esc_html(get_the_title()).'</a></h2>'.esc_html(scca_when(get_the_ID())).'</article>';
+    } else sca_row(get_post());
 }else{ ?><article class="entry"><h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2><?php the_excerpt(); ?></article><?php }}
 if(!is_singular())the_posts_pagination(); ?>
 </div><?php get_footer(); ?>
