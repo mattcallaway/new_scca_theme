@@ -88,3 +88,8 @@ Use a disposable WordPress installation for mutation checks. Read setup requirem
 ## G1 follow-up boundary
 
 [publication.php](../plugins/scca-site-core/publication.php) is loaded by Core before selection.php. Its public fixture inventory and early closed-body filters cover WordPress query, direct REST, embed and feed paths not owned by the theme. The existing desk allowlist requires matching hosts; approved staging fixtures remain visible intentionally. The [G1 verification](51-g1-publication-containment.md) and [WordPress runtime test](../tests/check-g1-visibility.php) supplement the earlier code map. Do not publish an unapproved fixture or infer provenance from a reused starter ID.
+
+
+## Phase 2.5 preparatory kickoff · December 28, 2026
+
+See [52 · source-to-editor rehearsal](52-phase-2-5-kickoff.md). User directed beginning Phase 2.5 alongside open stabilization work. Separate draft branch, no runtime activation. Offline fictional observation comparison is tested (10 cases); manual source and editorial rehearsal, gate review and all original runtime acceptance cases remain NOT TESTED. Current source revision deployed 9aa3667, release pair 0.4.0-alpha.1, Weekly JSON 0.1.0-draft, 0/7 sign-offs.

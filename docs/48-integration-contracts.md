@@ -48,3 +48,8 @@ Before adding a reader, write down the source collection, ID type, eligibility r
 ## G1 public query and closure contract (PR #8)
 
 The public fixture predicate uses the existing matched-host allowlist. Core publication.php excludes explicitly marked fixture IDs from public WP_Query paths (including explicit includes and numeric lookups), rejects restricted direct REST reads, guards the direct singular and oEmbed projections, and invalidates its request-local marker inventory on provenance metadata changes. Staff admin and authorized REST edit contexts retain record access. This is a public read policy, not a data deletion or inference about reused starter records. The desk authorizes host and role before the shared lock and blocks ordinary activation paths for restricted fixtures. Closed organizing post content and excerpts are rendered as text with no actionable embedded participation links or shortcodes. Public REST/feed reads must honor closure even outside theme templates. See [51](51-g1-publication-containment.md) for the staging policy and regression evidence.
+
+
+## Phase 2.5 preparatory boundary (no runtime integration)
+
+[52](52-phase-2-5-kickoff.md) offline experiment compares already-collected fictional observations; deterministic suggestions only, no WP readers/writers, files, network, cron or provider. Provider-scoped observation key differs from existing row keys and future approved permanent meeting/appearance ID. Failed or missing observation never implies cancellation; an explicit observed status change still needs staff review. Replay comparison is not durable task deduplication. New source collection, identity, writer/schema, approved public projection and activation remain subject to G0–G6 and the extension rule.

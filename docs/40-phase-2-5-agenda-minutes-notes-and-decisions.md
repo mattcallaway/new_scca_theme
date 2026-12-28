@@ -432,3 +432,8 @@ Track the number of appearances processed, exact and alias candidates, manual de
 | When is a record complete? | A verified disposition or explicit unresolved status, evidence trail, next-step review and safe public state. A continuing matter may remain open across many completed appearances. |
 
 **First demonstration to request from the implementation team:** enter one agenda item, amend its number, submit a note using the old code, attach minutes using the new number, verify that the motion was a continuation, link the next hearing and open the original newsletter link. Repeat the import and show that no duplicate decision was created. That journey exercises the entire design.
+
+
+## Phase 2.5 preparatory kickoff · December 28, 2026
+
+See [52 · source-to-editor rehearsal](52-phase-2-5-kickoff.md). User directed beginning Phase 2.5 alongside open stabilization work. Separate draft branch, no runtime activation. Offline fictional observation comparison is tested (10 cases); manual source and editorial rehearsal, gate review and all original runtime acceptance cases remain NOT TESTED. Current source revision deployed 9aa3667, release pair 0.4.0-alpha.1, Weekly JSON 0.1.0-draft, 0/7 sign-offs.

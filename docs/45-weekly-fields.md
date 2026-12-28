@@ -203,3 +203,6 @@
 - The import form edits title, description, summary, why, points, tags, related issue and action IDs, explicit tag assignment and homepage review where applicable. Suggested tag edits allow up to 25 lowercase hyphenated slugs of at most 64 characters each. These staff choices are separate from the upload.
 - Reconcile selected, reused, held, omitted and created rows by group. Selecting a child without selecting its new parent can omit that child from the work list. Existing matches do not receive refreshed text from this path. Reordering source object properties can change comparison even if the identity key is stable. See A20 and A28.
 - The current format has no numeric priority, minutes, staff task or verified participation deadline contract. [G2](47-phase-2-5-handoff.md) must pass on current fixtures. Only after all gates may a new version be implemented and tested alongside this format.
+
+
+[Phase 2.5 observation rehearsal](52-phase-2-5-kickoff.md) fixture fields are **not** accepted by this strict 0.1.0-draft parser. No schema or writer version change; do not upload observation arrays or proposed triage/follow-up content.

@@ -6,6 +6,10 @@
 
 [PR #1](https://github.com/mattcallaway/new_scca_theme/pull/1) merged into main at [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38). The release pair remains 0.4.0-alpha.1 with Weekly JSON 0.1.0-draft. Merge and documentation updates do not deploy WordPress.
 
+## User-directed preparatory Phase 2.5 track · December 28
+
+[52 · kickoff](docs/52-phase-2-5-kickoff.md). The user directed beginning Phase 2.5 and recording all G1 gaps. Separate draft branch allows planning, fictional editorial rehearsal and offline tests only while runtime activation remains held; no gate sign-off inferred. Do not add public or durable readers/writers, change the installed pair, fetch live sources automatically, send provider traffic or merge/deploy based on a fixture pass. Continue G0–G6 independently; all 28 dispositions, current revision and wire version carry forward.
+
 ## Required reading for every change and handoff
 
 Read the [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md), [audit findings](docs/46-audit-findings.md), [gate record](docs/47-phase-2-5-handoff.md) and [reader and writer contracts](docs/48-integration-contracts.md) before planning, coding or handing off work.
