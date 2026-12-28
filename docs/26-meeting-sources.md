@@ -53,3 +53,7 @@ Keep scheduled retrieval outside page rendering. Restrict fetching to reviewed p
 Run privately beside the old calendar. Start with Santa Rosa, the county and one Granicus source to expose two different failure modes. Have staff independently list expected meetings from official pages before looking at the import. Compare actual meetings found, missed specials, false duplicates, wrong bodies or times, detection delay, changes missed and minutes spent reviewing. Include a holiday, a year boundary and an outage by replaying examples if necessary.
 
 Keep the old calendar intact and a private disposition for each of its 480 historical rows. Avoid two jobs writing to the same records. Require a reversible switch, tested old links and an explicit coverage statement before replacing the public listing. If a source is unreliable, keep it manual while the others advance.
+
+## December 28, 2026 · Phase 2.5 pilot checkpoint
+
+[53](53-phase-2-5-live-source-review.md) supersedes the historical 2025-only discovery assumptions for the Santa Rosa/County pilot with dated Dec 2026/Jan 2027 observations. Three sampled RSS windows, seven matches, County Dec RSS unchecked, independent coverage incomplete; no permanent feed certification.

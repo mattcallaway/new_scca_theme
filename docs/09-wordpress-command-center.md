@@ -81,3 +81,7 @@ Include homepage quick edits, record selection and creation, scheduling, weekly 
 During usability review, record time, errors and requests for help for each task. Ask staff to explain which changes are public, which apply everywhere and what the next import will do. These checks remain untested.
 
 Related plans include [organizing modules](07-organizing-hub-and-action-modules.md), [weekly meeting renewal](08-backup-audit-and-meeting-renewal.md) and [technical architecture](04-technical-architecture.md).
+
+## December 28, 2026 · Phase 2.5 pilot checkpoint
+
+[53](53-phase-2-5-live-source-review.md) begins a separate review-lane prototype: source coverage, evidence changes, pending agenda/minutes, revision-bound notes/defer dates. Existing WP Command Center remains unchanged; use existing preview and apply boundaries after gate review.

@@ -8,7 +8,7 @@
 
 ## User-directed preparatory Phase 2.5 track · December 28
 
-[52 · kickoff](docs/52-phase-2-5-kickoff.md). The user directed beginning Phase 2.5 and recording all G1 gaps. Separate draft branch allows planning, fictional editorial rehearsal and offline tests only while runtime activation remains held; no gate sign-off inferred. Do not add public or durable readers/writers, change the installed pair, fetch live sources automatically, send provider traffic or merge/deploy based on a fixture pass. Continue G0–G6 independently; all 28 dispositions, current revision and wire version carry forward.
+[52 · kickoff](docs/52-phase-2-5-kickoff.md). The user directed beginning Phase 2.5 and recording all G1 gaps. Separate draft branch allows planning, fictional editorial rehearsal, user-directed manual read-only official-source observations and offline tests only while runtime activation remains held; no gate sign-off inferred. Do not add public or durable readers/writers, change the installed pair, fetch live sources automatically, send provider traffic or merge/deploy based on a fixture pass. See [53 · pilot checkpoint](docs/53-phase-2-5-live-source-review.md) for the evidence and resume steps. Continue G0–G6 independently; all 28 dispositions, current revision and wire version carry forward.
 
 ## Required reading for every change and handoff
 

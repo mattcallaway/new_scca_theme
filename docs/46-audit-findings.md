@@ -87,3 +87,7 @@ A01 candidate excludes starter from clean packages and rejects hosts before lock
 ### G1 residual ledger · December 28 continuation
 
 [51](51-g1-publication-containment.md#outstanding-g1-evidence-in-execution-order) breaks A01, A24 and A25 into reproducible hosted role, ownership, final preview/host, protected/closure, cache and provider cases. No additional finding is closed. Phase 2.5 preparatory work starts separately at the user's direction; runtime activation and release remain gated. All A02–A23, A26–A28 dispositions carry forward unchanged.
+
+## December 28, 2026 · Phase 2.5 pilot checkpoint
+
+[53](53-phase-2-5-live-source-review.md) is source discovery and offline rehearsal, not audit remediation or hosted proof. No finding disposition, G1 residual, or sign-off changed.

@@ -370,3 +370,7 @@ Baseline declarations above are historical. New Core [publication.php](../plugin
 ## Phase 2.5 offline experiment (not loaded by WP)
 
 [52](52-phase-2-5-kickoff.md) · [rehearse.py](../experiments/phase-2-5/rehearse.py): `index(rows)` groups synthetic observations by (source, native ID), ignores equal duplicates and preserves conflicting duplicates for review; `review(previous,current,checks)` compares successful per-source observations and returns ordered task suggestions without mutation; `summary(tasks)` counts task types. [test_rehearse.py](../experiments/phase-2-5/test_rehearse.py) has 10 unittest fixture checks. Nothing included in runtime packaging, no WP hook, option, metadata, endpoint, permission check or durable queue. `python3 -m unittest discover -s experiments/phase-2-5 -v`. All ten PASS offline; no gate pass claimed.
+
+## December 28, 2026 · Phase 2.5 pilot checkpoint
+
+**Offline experiment only:** `legistar_rss.identity` (tenant-scoped gateway ID/GUID), `parse_calendar_rss` (bounded RSS observation), `compare_calendar` (same-window identity comparison); `review_workbench.fingerprint` (stable hash), `build_workbench` (deterministic queue/coverage), `review_receipt` (revision-bound nonpublishing acknowledgement/deferral), `render` (standalone escaped HTML). Not PHP or WP APIs. [53](53-phase-2-5-live-source-review.md).

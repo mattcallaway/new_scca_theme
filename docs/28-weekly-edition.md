@@ -93,3 +93,7 @@ Propose an email preview, five individually pasteable sections and a combined ex
 - **Decision point.** Expand only when staff can explain coverage gaps, reproduce the sent version, suppress bad instructions quickly and follow an issue into its next meeting. Retain a written manual procedure if the scheduler or WordPress is unavailable.
 
 Open decisions for staff review include who owns the final check, which bodies require weekly review, how much of the schedule belongs inline, who can approve emergency corrections, and how long to retain private evidence. Keep these choices visible as pilot questions.
+
+## December 28, 2026 · Phase 2.5 pilot checkpoint
+
+[53](53-phase-2-5-live-source-review.md) connects dated source-review tasks to prospective editor-approved weekly draft: no automatic priority, action or send; same vetted appearances should feed public site and weekly email. No wire version change.

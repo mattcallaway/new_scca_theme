@@ -170,4 +170,8 @@ Treat the controlled lists in those plans as proposed extensions. Register the f
 
 ## Phase 2.5 observation rehearsal · future, non-runtime
 
-[52](52-phase-2-5-kickoff.md) uses a **source namespace + native ID** to identify a fictional observation, not a permanent meeting or appearance. `read`, `failed`, `unchecked` are experiment-only collection results, not editorial coverage statuses. `verify_source` and `correct_record` are suggested task names from 41. Observation reason labels (new_observation, missing_from_listing, conflicting_native_id, failed, unchecked or changed field names) are private ephemeral test output, not new stored flags. No new WordPress field, enum, public state or alias is introduced. 
+[52](52-phase-2-5-kickoff.md) uses a **source namespace + native ID** to identify a fictional observation, not a permanent meeting or appearance. `read`, `failed`, `unchecked` are experiment-only collection results, not editorial coverage statuses. `verify_source` and `correct_record` are suggested task names from 41. Observation reason labels (new_observation, missing_from_listing, conflicting_native_id, failed, unchecked or changed field names) are private ephemeral test output, not new stored flags. No new WordPress field, enum, public state or alias is introduced.
+
+## December 28, 2026 · Phase 2.5 pilot checkpoint
+
+**Pilot experiment vocabulary, not production enum changes:** source observation, feed revision, coverage window, “Matched sampled IDs” (not coverage complete), “Partial / unverified”; review tasks `verify_source`, `check_minutes`, `correct_record`, `verify_outcome`; receipt dispositions `evidence reviewed`, `defer`, `publication_authorized=false`. Keep due date separate from public deadline. See [53](53-phase-2-5-live-source-review.md).

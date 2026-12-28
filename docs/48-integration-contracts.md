@@ -53,3 +53,7 @@ The public fixture predicate uses the existing matched-host allowlist. Core publ
 ## Phase 2.5 preparatory boundary (no runtime integration)
 
 [52](52-phase-2-5-kickoff.md) offline experiment compares already-collected fictional observations; deterministic suggestions only, no WP readers/writers, files, network, cron or provider. Provider-scoped observation key differs from existing row keys and future approved permanent meeting/appearance ID. Failed or missing observation never implies cancellation; an explicit observed status change still needs staff review. Replay comparison is not durable task deduplication. New source collection, identity, writer/schema, approved public projection and activation remain subject to G0–G6 and the extension rule.
+
+## December 28, 2026 · Phase 2.5 pilot checkpoint
+
+[53](53-phase-2-5-live-source-review.md) is a standalone source evidence prototype. Future integration must use existing Command Center authorization, revision/signature and lock boundaries; review receipt does not authorize publishing, no new durable reader/writer added; no contract change.

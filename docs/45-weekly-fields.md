@@ -206,3 +206,7 @@
 
 
 [Phase 2.5 observation rehearsal](52-phase-2-5-kickoff.md) fixture fields are **not** accepted by this strict 0.1.0-draft parser. No schema or writer version change; do not upload observation arrays or proposed triage/follow-up content.
+
+## December 28, 2026 · Phase 2.5 pilot checkpoint
+
+[53](53-phase-2-5-live-source-review.md) introduces only a local dated worksheet and review receipts; these are **not** strict Weekly JSON fields. Wire contract remains 0.1.0-draft; no new production field, data migration or import authorization.

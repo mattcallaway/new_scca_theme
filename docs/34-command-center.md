@@ -58,3 +58,7 @@ Local verification used WordPress 7.2 with SQLite and the packaged plugin on PHP
 A local Chromium editor session on PHP 7.4.33 reviewed, activated and reset 70 records, reached review via the standard bulk menu and saved homepage settings. Checked 390px phone and 1400–1440px desktop layouts for horizontal overflow. Site-specific plugin prompts, caching, actual mail hooks, production PHP and physical devices remain unverified. No remote installation or live publishing was performed.
 
 ZIP SHA-256 · 6dc3d0f2d976deffdc4a447f2fbba906941c62eb383c717dffc3384440c3ed60
+
+## December 28, 2026 · Phase 2.5 pilot checkpoint
+
+[53](53-phase-2-5-live-source-review.md) contains the offline source-review queue, proposed unified staff lane, and next verification work. Distinguish evidence review from editorial/public approval; no production UI/RBAC changes.

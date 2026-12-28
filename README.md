@@ -1,5 +1,10 @@
 # Sonoma County Conservation Action | WordPress redevelopment
 
+
+### December 28, 2026 · Live source pilot and Command Center review checkpoint
+
+[PR #9](https://github.com/mattcallaway/new_scca_theme/pull/9) · [Pilot evidence and restart instructions](docs/53-phase-2-5-live-source-review.md). Manually observed 10 official calendar records across Dec 2026/Jan 2027; sampled seven matching RSS IDs across three windows (County December RSS and independent complete coverage still unchecked). Dated worksheet, offline RSS reader and interactive standalone review workbench generate 16 staff review tasks; 27 unit tests and JavaScript syntax check pass; browser interaction/mobile/desktop/accessibility testing blocked by missing Chromium executable. No new WordPress integration, scheduler, deployment, public data write, mail or gate sign-off. Current gomadr.com revision 9aa3667, release pair 0.4.0-alpha.1, Weekly JSON 0.1.0-draft, G1 NEEDS FIX, 0/7 gates signed off and 28 audit dispositions unchanged. Next: finish County RSS and independent coverage, confirm reviewer/source owner, read documents and reconcile revisions, repeat in second cycle; get gate review before runtime activation. Paused at user's request to conserve credits.
+
 ## First task · Stabilize merged main before Phase 2.5
 
 **HOLD · 0 of 7 gates signed off.** Start with a verified private restore, then prevent unintended writes and public exposure. Follow the [Phase 2.5 handoff and benchmarks](docs/47-phase-2-5-handoff.md) and [integration contracts](docs/48-integration-contracts.md). The [full audit record](HANDOFF.md#full-audit-record-for-the-next-maintainer) covers A01–A28. Original Phase 2.5 goals in documents 39–41 are **future work**. This order supersedes earlier instructions below.
