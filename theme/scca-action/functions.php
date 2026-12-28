@@ -7,10 +7,11 @@ add_action('after_setup_theme',function(){
 add_action('wp_enqueue_scripts',function(){
     wp_enqueue_style('scca-action',get_stylesheet_uri(),[],wp_get_theme()->get('Version'));
     wp_enqueue_style("scca-hybrid",get_theme_file_uri("hybrid.css"),["scca-action"],wp_get_theme()->get("Version"));
-    wp_enqueue_script('scca-toggle',get_theme_file_uri('menu.js'),[],'0.2.1',true);
+    wp_enqueue_script('scca-toggle',get_theme_file_uri('menu.js'),[],wp_get_theme()->get('Version'),true);
 });
 function sca_nav(){
-    if(has_nav_menu('primary'))wp_nav_menu(['theme_location'=>'primary','container'=>false,'depth'=>1]);
+    if (function_exists('scca_scope')) { sca_task_nav(); return; }
+    if(has_nav_menu('primary'))wp_nav_menu(['theme_location'=>'primary','container'=>false,'depth'=>0]);
     elseif(function_exists('scca_types')){
         echo '<ul>';
         foreach(scca_types() as $type=>$label)printf('<li><a href="%s">%s</a></li>',esc_url(get_post_type_archive_link($type)),esc_html($label));
@@ -19,6 +20,7 @@ function sca_nav(){
 }
 function sca_support($name){
     $cfg=function_exists('scca_config')?scca_config():[];
+    if($name==='donate' && empty($cfg[$name]))$cfg[$name]=sca_local_page_url('donate');
     if(!empty($cfg[$name]))printf('<a class="%s" href="%s">%s</a>',$name==='donate'?'scca-button':'renew',esc_url($cfg[$name]),$name==='donate'?'Donate':'Join or renew');
 }
 function sca_summary($r){
@@ -49,13 +51,26 @@ function sca_label($key){
     return scca_config()['labels'][$key]??scca_labels()[$key];
 }
 function sca_directory(){
+    $pages=['board'=>['scca-board-staff','Board & Staff'],'history'=>['about-us/scca-history','History'],'land'=>['land-acknowledgement','Land Acknowledgment'],'contact'=>['contact-us','Contact']];
     foreach(['news','board','history','land','contact'] as $k){
         $id=scca_config()['slots'][$k]??0;
         if(scca_eligible($id)) printf('<a href="%s">%s</a>',esc_url(get_permalink($id)),esc_html(get_the_title($id)));
+        elseif(!$id && isset($pages[$k]) && ($href=sca_local_page_url($pages[$k][0])))
+            printf('<a href="%s">%s</a>',esc_url($href),esc_html($pages[$k][1]));
     }
 }
+function sca_preview_content(){
+    $marker=__DIR__.'/staging-preview.php';
+    if(is_file($marker)){
+        $host=require $marker;
+        return $host && $host===wp_parse_url(home_url('/'),PHP_URL_HOST);
+    }
+    return function_exists('wp_get_environment_type') &&
+        in_array(wp_get_environment_type(),['local','development','staging'],true) &&
+        function_exists('scca_placeholder') && scca_placeholder();
+}
 function sca_lorem(){
-    if(function_exists('scca_placeholder') && scca_placeholder()) echo '<p class="placeholder">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>';
+    if(sca_preview_content()) echo '<p class="placeholder"><small>Placeholder</small> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>';
 }
 function sca_slot($key,$fallback=''){
     $id=scca_config()['slots'][$key]??0;
@@ -89,3 +104,60 @@ add_filter('the_content',function($content){
     }
     return ($links?'<h2>Recent posts</h2><ul>'.$links.'</ul>':'').'<label>Filter this archive <input type="search" id="scca-filter"></label><div id="scca-stories">'.$content.'</div>';
 },20);
+
+function sca_recovery_links(){
+    $news=function_exists('scca_eligible') ? sca_slot('news') : null;
+    $category=get_category_by_slug('news');
+    $url=$news ? get_permalink($news) : ($category ? get_category_link($category) : '');
+    if(!$url || is_wp_error($url))$url=get_post_type_archive_link('post');
+    echo '<p><a href="'.esc_url(home_url('/')).'">Home</a>';
+    if($url && $url!==home_url('/'))echo ' · <a href="'.esc_url($url).'">News</a>';
+    echo '</p>';
+}
+
+// Some builder templates call wp_footer() without loading theme footer.php.
+function sca_render_footer_once(){
+    static $rendered=false;
+    if($rendered || is_admin())return;
+    $rendered=true;
+    get_template_part('footer','content');
+}
+add_action('wp_footer','sca_render_footer_once',1);
+
+// Register the historic location before Nimble schedules its rendering hooks.
+add_action('wp',function(){
+    if(is_page(4663) && current_user_can('manage_options') && sca_preview_content()
+        && !post_password_required() && function_exists('Nimble\\register_location')){
+        \Nimble\register_location('__before_main_wrapper',array('priority'=>10));
+    }
+});
+
+function sca_local_page_url($path){
+    $page=get_page_by_path($path);
+    return $page && $page->post_status==='publish' && !$page->post_password ? get_permalink($page) : '';
+}
+
+// The legacy widget lists an entire calendar week, including elapsed days.
+function sca_week_context($markup,$today){
+    preg_match_all('~\b(\d{1,2})/(\d{1,2})/(\d{4})\b~',wp_strip_all_tags($markup),$dates,PREG_SET_ORDER);
+    if(!$dates)return 'Weekly calendar';
+    foreach($dates as $parts){
+        if(!checkdate((int)$parts[1],(int)$parts[2],(int)$parts[3]) ||
+            sprintf('%04d-%02d-%02d',$parts[3],$parts[1],$parts[2]) >= $today)return 'This week';
+    }
+    return 'Earlier this week';
+}
+
+if(is_admin() && sca_preview_content() && is_file(__DIR__.'/visitor-preview.php')){
+    require_once __DIR__.'/visitor-preview.php';
+}
+
+require_once __DIR__.'/activity.php';
+add_action('wp_enqueue_scripts',function(){
+    if (!function_exists('scca_activity_selection') || !is_front_page()) return;
+    wp_enqueue_style('scca-local',get_theme_file_uri('activity.css'),['scca-hybrid'],wp_get_theme()->get('Version'));
+    wp_enqueue_script('scca-local',get_theme_file_uri('activity.js'),[],wp_get_theme()->get('Version'),true);
+});
+
+require_once __DIR__.'/public.php';
+add_action('wp_enqueue_scripts',function(){wp_enqueue_style('scca-public',get_theme_file_uri('public.css'),['scca-hybrid'],wp_get_theme()->get('Version'));},30);

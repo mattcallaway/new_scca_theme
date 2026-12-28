@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SCCA Site Core
  * Description: Organizing records, manual Meetings to Watch and homepage controls.
- * Version: 0.2.1
+ * Version: 0.4.0-alpha.1
  * Requires PHP: 7.2.24
  * Requires at least: 6.6
  * Text Domain: scca-site-core
@@ -45,13 +45,21 @@ function scca_valid_date($str) {
     return $d && $d->format('Y-m-d')===$str;
 }
 function scca_open($id) {
-    if (!isset(scca_types()[get_post_type($id)]) || get_post_status($id)!=='publish' ||
+    if (!$id || !isset(scca_types()[get_post_type($id)]) || get_post_status($id)!=='publish' ||
         get_post_field('post_password',$id) || scca_info($id,'paused')) return false;
+    if (scca_test_only($id)) return false;
+    if (get_post_type($id)==='scca_meeting' && !in_array(get_post_meta($id,'_scca_org_status',true),['','scheduled'],true)) return false;
     $today=scca_clock()->format('Y-m-d');
     $date=scca_info($id,'date');
-    if (in_array(get_post_type($id),['scca_meeting','scca_event'],true) && (!$date || $date<$today)) return false;
+    if (in_array(get_post_type($id),['scca_meeting','scca_event'],true) && (!scca_valid_date($date) || $date<$today)) return false;
     $end=scca_info($id,'end');
-    return !$end || $end >= $today;
+    if (get_post_type($id)==='scca_action') {
+        if (!scca_valid_date($end) || !scca_link(scca_info($id,'url'))) return false;
+        $bound=(int)scca_info($id,'requires_meeting');
+        if ($bound && (get_post_type($bound)!=='scca_meeting' || !scca_open($bound)
+            || scca_info($bound,'sample') || strpos(scca_info($bound,'org_source_key'),'scca-demo:')===0)) return false;
+    }
+    return $end==='' || (scca_valid_date($end) && $end >= $today);
 }
 function scca_records($type,$limit=0) {
     $q=['post_type'=>$type,'post_status'=>'publish','has_password'=>false,'posts_per_page'=>-1,'no_found_rows'=>true];
@@ -60,8 +68,8 @@ function scca_records($type,$limit=0) {
     }
     $rows=array_values(array_filter(get_posts($q),function($r){return scca_open($r->ID);}));
     if(isset($q['meta_key'])) usort($rows,function($a,$b){
-        $first=scca_info($a->ID,'date').(scca_info($a->ID,'time')?:'99');
-        $second=scca_info($b->ID,'date').(scca_info($b->ID,'time')?:'99');
+        $first=scca_info($a->ID,'date').scca_sort_time($a->ID);
+        $second=scca_info($b->ID,'date').scca_sort_time($b->ID);
         return strcmp($first,$second);
     });
     return $limit?array_slice($rows,0,$limit):$rows;
@@ -73,13 +81,15 @@ function scca_week(){
 function scca_fields($type) {
     $f=[];
     if(in_array($type,['scca_event','scca_meeting'],true)){
-        $f=['date'=>['date','Date (Pacific)'],'time'=>['time','Start time · leave blank if unknown'],'place'=>['text','Location or online instructions']];
+        $f=['date'=>['date','Date (Pacific)'],'time'=>['time','Start time · leave blank if unknown'],'place'=>['text','Location or online instructions'],'midnight_verified'=>['checkbox','The agency or host confirms a midnight start']];
     }
     if($type==='scca_meeting') $f+=[
         'watch'=>['checkbox','Show in upcoming decisions until the meeting date'],
         'item'=>['text','Agenda item number and official title'],'source'=>['url','Official agenda URL'],
         'why'=>['textarea','Why it matters · public annotation']
     ];
+    if($type==='scca_action') $f['requires_meeting']=['scca_meeting','Only valid for this meeting · optional, closes if the meeting becomes unavailable'];
+    if(in_array($type,['scca_action','scca_issue'],true)) $f['public_partners']=['checkbox','Show the linked coalition partners publicly with this work'];
     if($type!=='scca_issue') $f['issue']=['scca_issue','Related issue'];
     if($type!=='scca_action') $f['action']=['scca_action','Related action'];
     if($type!=='scca_partner') $f['partner']=['scca_partner','Partner or cohost'];
@@ -93,6 +103,8 @@ function scca_link($v) {
 }
 function scca_picker($name,$value,$types) {
     echo '<select style="max-width:100%" name="'.esc_attr($name).'"><option value="">—</option>';
+    if ($name==='scca_values[requires_meeting]' && $value && (get_post_type($value)!=='scca_meeting' || get_post_status($value)!=='publish' || get_post_field('post_password',$value)))
+        printf('<option selected value="%d">Unavailable meeting · action closed</option>',absint($value));
     foreach(get_posts(['post_type'=>$types,'post_status'=>'publish','has_password'=>false,'posts_per_page'=>-1,'orderby'=>'title','order'=>'ASC']) as $r)
         printf('<option value="%d" %s>%s</option>',$r->ID,selected($r->ID,$value,false),esc_html(get_the_title($r).' · '.(scca_types()[$r->post_type]??get_post_type_object($r->post_type)->labels->singular_name).' '.scca_info($r->ID,'date')));
     echo '</select>';
@@ -126,11 +138,21 @@ add_action('save_post',function($id,$post){
             case 'checkbox': $v=$v?'1':''; break;
             case 'textarea': $v=sanitize_textarea_field($v); break;
             case 'text': $v=sanitize_text_field($v); break;
-            default: $v=absint($v) && get_post_type(absint($v))===$kind?absint($v):'';
+            default:
+                if ($key==='requires_meeting' && $v && get_post_type(absint($v))!==$kind) continue 2;
+                $v=absint($v) && get_post_type(absint($v))===$kind?absint($v):'';
         }
         update_post_meta($id,'_scca_'.$key,wp_slash((string)$v));
     }
 },10,2);
+require_once __DIR__.'/organizing.php';
+require_once __DIR__.'/organizing-admin.php';
 require_once __DIR__.'/admin.php';
 require_once __DIR__.'/display.php';
 require_once __DIR__.'/hybrid.php';
+require_once __DIR__.'/companion.php';
+require_once __DIR__.'/activity.php';
+require_once __DIR__.'/desk-actions.php';
+require_once __DIR__.'/desk.php';
+
+require_once __DIR__.'/selection.php';

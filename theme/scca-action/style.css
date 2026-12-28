@@ -1,6 +1,6 @@
 /*
 Theme Name: SCCA Action
-Version: 0.2.1
+Version: 0.4.0-alpha.1
 Requires at least: 6.6
 Requires PHP: 7.2.24
 Text Domain: scca-action
@@ -21,11 +21,11 @@ img{max-width:100%;height:auto}
 .brand,.custom-logo-link{width:clamp(122px,35vw,218px);margin-right:auto}
 .brand img,.custom-logo{display:block;height:auto;width:100%}
 button,input{font:inherit}
-#toggle,summary{background:white;border:0;color:var(--ink);font-weight:700;font-size:1rem;cursor:pointer;padding:4px;min-height:44px}
-summary{display:grid;place-items:center;width:44px}
-summary::-webkit-details-marker{display:none}
-summary span{position:relative;border:2px solid;border-radius:50%;width:17px;height:17px}
-summary span:after{content:"";position:absolute;width:9px;height:2px;right:-7px;bottom:-4px;transform:rotate(45deg);background:currentColor}
+#toggle,.find summary{background:white;border:0;color:var(--ink);font-weight:700;font-size:1rem;cursor:pointer;padding:4px;min-height:44px}
+.find summary{display:grid;place-items:center;width:44px}
+.find summary::-webkit-details-marker{display:none}
+.find summary span{position:relative;border:2px solid;border-radius:50%;width:17px;height:17px}
+.find summary span:after{content:"";position:absolute;width:9px;height:2px;right:-7px;bottom:-4px;transform:rotate(45deg);background:currentColor}
 .find form{position:absolute;top:100%;right:0;background:white;z-index:4;padding:18px;max-width:100%;box-shadow:0 5px 12px #103f3222}
 .find input{max-width:100%;padding:7px}
 #primary{order:5;width:100%}
@@ -75,7 +75,7 @@ h2{font-size:clamp(1.64rem,2.4vw,2.12rem)}
 .board{grid-template-columns:1.2fr 1fr;gap:56px 6%;padding-top:50px}
 
 }
-@media(min-width:1050px){
+@media(min-width:1280px){
 .bar{padding:16px 0;gap:16px}
 #primary,#primary.ready:not(.open){display:block;width:auto;order:0}
 #primary ul{display:flex;gap:clamp(16px,2vw,34px);flex-wrap:wrap}

@@ -1,6 +1,12 @@
 # Project instructions for design and development agents
 
-Development of the staging prototype is authorized. See [current scope](docs/13-staging-0.1.0.md). Keep production deployment, real transactions, server changes and migration separate. Exclude private uploads, backups and credentials from Git.\n
+## Required reading for every change and handoff
+
+Read the [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md) and [audit findings](docs/46-audit-findings.md) before planning, coding or handing off work.
+
+Use the established terms and keys. Search for an existing owner before adding a helper, flag or synonym. Document new terms, aliases, functions, tests and behavior in the affected references in the same change. Mark proposals as future work until verified. **Repeat this requirement and the links in every successor handoff**, including replacements and summaries. Carry forward the revision, release pair, schema version, open finding IDs, verification gaps and next check.
+
+Development of the staging prototype is authorized. See [current scope](docs/13-staging-0.1.0.md). Keep production deployment, real transactions, server changes and migration separate. Exclude private uploads, backups and credentials from Git.
 Read in order:
 1. [README.md](README.md) for project goals and status.
 2. [DESIGN.md](DESIGN.md) for the SCCA design contract, deliberate visual vocabulary and prohibited generic defaults.
@@ -28,3 +34,6 @@ Read in order:
 ## Review output
 
 Each later visual proposal must state: task, content hierarchy, design contract conformance, real assets, mobile order, edge cases, contrast/keyboard considerations, rejected defaults, any deliberate exception and next decision. A later build must also include rendered evidence, source-integrity and functional tests, integration safety and QA results. No “looks premium” acceptance criterion.
+
+## Staging content policy
+On the testing server, fill empty editorial areas with visibly identified Lorem ipsum placeholders so reviewers can judge layout and density. This includes Meetings to Watch when no upcoming staff selections exist, lead stories, participation, history and empty content areas. Prefer real content immediately when available. Keep the weekly calendar accessible. Never invent dates, agencies, positions, events, donation targets or calls to action. Never save sample records to WordPress. Use tools/staging-theme.py with the test hostname and a separate ZIP destination. Never deploy a preview ZIP to production. Check the public release contains no staging-preview.php and disable preview settings before cutover.

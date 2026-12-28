@@ -1,12 +1,21 @@
 """Build only the two release folders, with WordPress-compatible ZIP roots."""
 from pathlib import Path
-import zipfile, sys, hashlib, subprocess, os
+import re, zipfile, sys, hashlib, subprocess, os
 base = Path(__file__).resolve().parents[1]
 out = Path(sys.argv[1] if len(sys.argv)>1 else base / 'dist')
 out.mkdir(parents=True, exist_ok=True)
-for folder, name in [('plugins/scca-site-core','scca-site-core'),('theme/scca-action','scca-action-theme')]:
+components = [('plugins/scca-site-core','scca-site-core'),('theme/scca-action','scca-action-theme')]
+if sys.argv[2:] == ['--plugin-only']:
+    components = components[:1]
+for folder, name in components:
     root = base / folder
-    dest = out / (name + '-0.2.1.zip')
+    header = root/('style.css' if name=='scca-action-theme' else 'scca-site-core.php')
+    version = re.search(r'(?m)^ *\*? *Version: *([0-9a-zA-Z.-]+)',header.read_text()).group(1)
+    dest = out / (name + '-' + version + '.zip')
+    if dest.exists():
+        raise FileExistsError(f'Preserve {dest}. Supply a fresh output directory.')
+    if (root/'visitor-preview.php').exists() or (root/'staging-preview.php').exists() or list(root.glob('study-*.webp')):
+        raise ValueError('Preview assets must stay out of release packages')
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(root.rglob('*')):
             if not path.is_file() or path.suffix not in {'.css','.js','.php','.json','.webp'}:

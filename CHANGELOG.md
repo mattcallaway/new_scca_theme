@@ -1,5 +1,37 @@
 # Changelog
 
+## Connected public experience · 0.4.0-alpha.1 · December 27, 2026
+
+[Install, test results, open issues and remaining plan](docs/37-connected-public-experience.md) · [Site Core ZIP](dist/scca-site-core-0.4.0-alpha.1.zip) · [gomadr.com theme ZIP](dist/scca-action-gomadr-0.4.0-alpha.1.zip)
+
+Install Site Core first, then the paired staging theme. This supersedes the earlier separate upgrade instructions below. No records need reimporting. Production remains unchanged.
+
+The [Phase 1 selection rules](docs/35-phase-1-connect-what-we-built.md) and [Phase 2 composition A](docs/36-phase-2-redesign-the-public-experience.md) guide this alpha. Keep the shared GET filters, four marked meetings, individual agenda links, visible membership paths and Command Center public preview together. Confirm legacy destinations, calendar coverage, cache behavior, accessibility and editorial approval before release.
+
+## Earlier build · Command Center · Site Core 0.3.0-alpha.4 · December 27, 2026
+
+[Staff walkthrough and verification](docs/34-command-center.md) · [Plugin ZIP](dist/scca-site-core-0.3.0-alpha.4.zip)
+
+Meeting controls now open first. Review publication, homepage placement, agenda approvals and issue tags separately. On gomadr.com use Activate demo for the existing fictional import and Return to drafts after testing. Keep the alpha.1.13 theme. Local testing only.
+
+## Activity hubs · December 27, 2026
+
+Site Core 0.3.0-alpha.3 and SCCA Action 0.3.0-alpha.1.13 add [municipality and issue selection](docs/33-activity-hubs.md), explicit agenda review and shareable paginated activity pages. Local candidate only.
+
+## Site Core 0.3.0-alpha.2 · December 27, 2026
+
+[Weekly JSON](docs/32-weekly-uploader.md) adds companion validation, temporary editor previews, date rehearsal, draft import, duplicate checks, protected source evidence, history and guarded rollback. No deployment.
+
+## Site Core 0.3.0-alpha.1 · December 27, 2026
+
+[Stage 1](docs/31-organizing-foundation.md) adds governing bodies, agenda items, weekly editions, placements, outcomes, jurisdiction keys, shared issue tags, staff editing and relationship validation. Unscheduled legacy records retain existing eligibility rules. Added plugin-only packaging and local integration coverage. No theme or server changes.
+
+## Staging · 0.3.0-alpha.1.10 · December 27, 2026
+
+[What works, dead ends and next steps](docs/23-alpha-hybrid.md) · [Deferred production cutover](docs/24-cutover.md)
+
+Theme alpha.1.10 is on staging with Site Core 0.2.1. The hybrid uses host-bound preview content, the approved logo and an expandable weekly list. No production deployment. Earlier entries below describe historical baselines.
+
 ## Post-restore review · December 27, 2026
 
 Updated [handoff](HANDOFF.md), [audit](docs/16-restored-site-audit.md), ID-level evidence and [proposed recovery queue](docs/17-recovery-plan.md). The owner restored Updraft backups on staging. Public records matched by ID and slug. Layout compatibility, forms, links and editorial assignments remain open. Documentation only. No 0.3.0 release.
@@ -19,3 +51,15 @@ Use both updated packages together. Minimum declared PHP is 7.2.24, subject to W
 ## 0.1.0 · December 27, 2026 · Staging prototype
 
 Initial SCCA Action hybrid theme and Site Core plugin. Includes five record types, scheduled lead, section ordering, manual weekly selection, shared actions, HTTPS destinations, staff annotations, optional sample records and a custom river illustration. See [setup, testing and known limits](docs/13-staging-0.1.0.md).
+
+## Unreleased local recovery candidate · December 27, 2026
+
+See docs/18-recovery-candidate.md. Ordinary posts require editorial selection to lead. No deployment or release.
+
+## 0.3.0-alpha.1.6 (staging)
+Published native layout on staging and added a scoped historical location preview. See docs/22-alpha-layout.md.
+
+## 0.3.0-alpha.1.11 and .12 · December 27, 2026
+- Added a staging-only credentialless visitor preview. Exclude the tool from release packages.
+- Restored the hybrid's utility links, explicit Donate and news archive access from published local destinations. Staff settings take precedence.
+- Kept the menu compact through script initialization and delayed the wide navigation breakpoint. See [signed-out tests](docs/25-visitors.md).

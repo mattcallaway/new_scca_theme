@@ -1,5 +1,38 @@
 # 05 | Planning roadmap, decision register and acceptance gates
 
+## December 28, 2026 · Code ownership and language
+
+Adopt the [maintenance contract](42-codebase-map.md) and [canonical vocabulary](44-vocabulary.md) for each change and every downstream handoff. Check [A01–A16](46-audit-findings.md) before expanding the relevant workflows. Resolve starter publication risk before production. Preserve weekly import keys and distinguish import review from proposed numeric triage. These are documentation decisions. No runtime change or release.
+
+**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** Proposed decision for rehearsal — 1 is highest. Separate issue strategy from individual appearance priority. Use two desk views for imminent work and important unresolved matters. Keep the first four marked meetings chronological. Validate 4/24/72-hour staff review defaults over two weekly cycles. No release or scope change to Phase 3.
+
+## December 28, 2026 · Phase 2.5 planning decisions
+
+[Detailed pilot, sequence and acceptance matrix](39-phase-2-5-organizing-and-civic-participation.md) · [Technical map](11-technical-map.md)
+
+| Decision | Status | Evidence to revisit |
+| --- | --- | --- |
+| Civic participation before Phase 3 | Plan requested. Phase 3 uncommitted. | Two weekly cycles and explicit scope review |
+| Preserve homepage and Command Center | Design constraint. Retain PHP templates, existing tabs and four marked meetings. | Compare inline follow-up and compact homepage placements with actual staff and residents |
+| Public accountability | Proposed opt-in projection from existing internal outcomes, bodies and approved items | Source review, old-anchor tests and immediate withdrawal checks |
+| Coalition discovery | Proposed separate directory, project credit and opportunity eligibility rules | Partner consent and expired-role rehearsal |
+| Representation | Official handoffs first. No street address collection in pilot. | Coverage, privacy, named owner and boundary tests before any GIS decision |
+| Release | No code or package change. Existing 0.4 alpha and gates #2–#6 remain. | New acceptance results, restored-host regression evidence and rollback rehearsal |
+
+## Connected public experience · 0.4.0-alpha.1 · December 27, 2026
+
+[Install, test results, open issues and remaining plan](37-connected-public-experience.md) · [Site Core ZIP](../dist/scca-site-core-0.4.0-alpha.1.zip) · [gomadr.com theme ZIP](../dist/scca-action-gomadr-0.4.0-alpha.1.zip)
+
+Install Site Core first, then the paired staging theme. This supersedes the earlier separate upgrade instructions below. No records need reimporting. Production remains unchanged.
+
+The [Phase 1 selection rules](35-phase-1-connect-what-we-built.md) and [Phase 2 composition A](36-phase-2-redesign-the-public-experience.md) guide this alpha. Keep the shared GET filters, four marked meetings, individual agenda links, visible membership paths and Command Center public preview together. Confirm legacy destinations, calendar coverage, cache behavior, accessibility and editorial approval before release.
+
+## Earlier build · Command Center · Site Core 0.3.0-alpha.4 · December 27, 2026
+
+[Staff walkthrough and verification](34-command-center.md) · [Plugin ZIP](../dist/scca-site-core-0.3.0-alpha.4.zip)
+
+Meeting controls now open first. Review publication, homepage placement, agenda approvals and issue tags separately. On gomadr.com use Activate demo for the existing fictional import and Return to drafts after testing. Keep the alpha.1.13 theme. Local testing only.
+
 **Mobile-first requirement.** Design every public page, external form journey and WordPress staff workflow for phones first. Preserve full functionality on larger screens. See [mobile acceptance tests](10-mobile-first.md).
 
 **December 27 snapshot update.** See [backup audit and weekly meetings plan](08-backup-audit-and-meeting-renewal.md) for observed builder dependencies, calendar coverage, date handling and migration checks. This offline review advances P1. Live source health, actual form behavior and media parity still need verification.
@@ -218,3 +251,22 @@ Follow the [recovery work queue](17-recovery-plan.md) from the [updated handoff]
 ### Superseded pre-build recommendation
 
 Continue P1 from the backup audit. Verify official source coverage, resolve county and city labels, and privately compare builder layouts and support destinations with rendered pages. Then model real approved public issues, a weekly edition, selected agenda items, actions and a coalition initiative. Design two low-fidelity desktop/mobile organizing-home variants and one issue/meeting/action flow; verify current form workflows privately. Do not build the theme yet. This keeps planning grounded in both the public experience and the actual existing WordPress workflow.
+
+## Unreleased local recovery candidate · December 27, 2026
+
+See docs/18-recovery-candidate.md. Ordinary posts require editorial selection to lead. No deployment or release.
+
+## December 27, 2026 · Signed-out navigation
+Adopt a compact menu below 1280 px so the approved logo, Donate, search and nested navigation can coexist without wrapping. Keep a separate utility row on wider screens. The earlier 1050 px breakpoint wrapped, and the uninitialized expanded tree displaced the lead by 493 px on desktop. Use a scoped visitor preview for repeatable checks and keep it out of public packages. See [observations](25-visitors.md). This is a staging implementation decision, not a new production content assignment.
+
+## December 27, 2026 · Stage 1 data architecture
+
+Use [Site Core internal records](31-organizing-foundation.md) and revisioned protected metadata alongside existing public posts. Keep jurisdictions as stable directory keys and issue tags as a shared taxonomy. Preserve the manual meeting workflow and separate new internal records from the public theme until editorial review and import reconciliation exist. Stage 1 is locally tested only.
+
+## December 27, 2026 · Stage 2 weekly companions
+
+[Stage 2](32-weekly-uploader.md) imports drafts only. Simulate dates in the private preview, preserve historical evidence, route conflicting updates to staff and guard rollback against edited or reused drafts. Public placements remain separate.
+
+## December 27, 2026 · Place and issue hubs
+
+Use the existing issue vocabulary and ten jurisdiction keys. Give ordinary posts dedicated location terms. Show unexpired alerts separately from dated activity. Require explicit editorial approval before sharing an internal agenda summary. [Implementation and QA](33-activity-hubs.md).

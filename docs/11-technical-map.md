@@ -1,8 +1,58 @@
 # 11 | Technical map for the SCCA organizing hub
 
+## Implementation inventory · December 28, 2026
+
+[Code paths](42-codebase-map.md) · [Function owners](43-function-index.md) · [Terms and flags](44-vocabulary.md) · [Wire fields](45-weekly-fields.md) · [Risk register](46-audit-findings.md)
+
+Baseline **8989369 · Site Core and SCCA Action 0.4.0-alpha.1**. Current means present in the reviewed source. Internal means stored or used by staff without a corresponding public feature. Future means proposed. Installation, production configuration and vendor accounts need independent verification.
+
+| Status | Owner | Verified scope and dependencies |
+| --- | --- | --- |
+| Current | WordPress | Post and page storage, metadata, taxonomy assignments, media, publishing, roles, editor, options and templates. Core adds application-specific checks. |
+| Current | Site Core | Five public types, five internal organizing types, private batch journal, issue tags and location directory. Owns relationships, date rules and eligibility. |
+| Current | Site Core weekly importer | Staff-uploaded 0.1.0-draft, preview and matching, selected drafts, optional tag assignment, batch log and guarded undo. No scheduled meeting collection. |
+| Current | Site Core Command Center | Meeting operations, item approval, homepage settings, visitor preview, content shortcuts and setup. Older Activity hubs review still exists. |
+| Current | Site Core discovery | Place and issue filters, public item criteria, alert, upcoming and recent results, grouped meetings and approved partner work. |
+| Current | SCCA Action PHP theme | Responsive navigation, connected homepage, full hub, archives, details and fallback pages. Uses theme.json. Site Core supplies durable data. |
+| Current | Staff and external destinations | Staff supply official links, action URLs and donation or membership destinations. The theme can link out. Submission, payment and receipt handling belong to the destination. |
+| Internal | Site Core | Weekly editions, proposed placements and outcome records. Storage does not imply automated scheduling or a public decision feed. |
+| Staging only | Release tooling and setup | Domain-bound preview theme, diagnostics and restoration checks. The separate starter writer is bundled in Core and needs the [A01 production guard](46-audit-findings.md). |
+
+### Future work and dependencies
+
+| Proposal | Owner and first gate |
+| --- | --- |
+| [39 · Civic participation](39-phase-2-5-organizing-and-civic-participation.md) | Extend Core and the existing desk with reviewed contacts, action routes and partner discovery. Verify source, consent, freshness and jurisdiction before theme exposure. Exact address matching needs provider, coverage and privacy review. |
+| [40 · What decision was made](40-phase-2-5-agenda-minutes-notes-and-decisions.md) | Resolve appearances and matters, preserve aliases and evidence, review minutes and notes separately, then expose approved results and corrections. |
+| [41 · Priority and follow-up](41-phase-2-5-priority-deadlines-and-discovery.md) | Version the writer and reader together. Pilot staff queues, deadlines and overrides. Pass only verified public data to the theme. |
+| Automated feeds and EveryAction integrations | Validate each agency source, retry and duplicate rules before scheduling. Test provider embed, consent, accessibility, failure and fallback before enabling forms. |
+| Off-the-shelf services | Inventory hosting, caching, SEO, redirects, mail, security, backups and forms on the actual installation before selecting or replacing plugins. Earlier recommendations are conditional. |
+| Spanish-language delivery and production readiness | Preserve translatable labels and stable keys. Translation workflows remain future work. Verify production PHP and WordPress versions, redirects, real imagery, accessibility and clean package behavior before launch. Phase 3 remains undecided. |
+
+The detailed Phase 2.5 tables below describe proposed additions. Everything from **Original recommended stack** onward is a historical planning baseline. Resolve discrepancies using the implementation inventory, source and audit findings above.
+
+**December 28, 2026 · [Phase 2.5 priority and timing plan](41-phase-2-5-priority-deadlines-and-discovery.md).** The proposed versioned weekly reader belongs in Site Core alongside separate imported suggestions, staff overrides, task history, evidence and method-specific cutoff checks. The desk owns private queues and sorting. The PHP theme receives a narrow, already eligible public result. Never calculate public urgency from an internal due date. Benchmark batched queries before introducing a secondary lookup index. No additional service or scheduler required.
+
+## Current implementation and Phase 2.5 · December 28, 2026
+
+[Alpha release evidence](37-connected-public-experience.md) · [Phase 2.5 plan and examples](39-phase-2-5-organizing-and-civic-participation.md) · [Earlier discussion](38-organizing-and-elections-ideas.md)
+
+**Installed architecture to verify against staging.** The paired 0.4.0-alpha.1 source uses a PHP-template theme with theme.json and a portable Site Core plugin. The original block-theme direction below is historical. Preserve this actual boundary during the pilot. The active workflow uses staff-reviewed Weekly JSON. Automated collection and new provider integrations remain proposals.
+
+| Capability | SCCA Action theme | Site Core additions proposed | Existing WordPress or external service |
+| --- | --- | --- | --- |
+| Authority and contacts | One meeting link, detail instructions, copyable links | Reviewed projection of internal body, purpose-specific overrides, expiry and verification | Public agency sources and official comment channels |
+| Outcomes | Two compact results below meetings, old anchor and scoped hub status | Existing internal outcome plus decision date, motion, review, supersession, recap and closure | Editorial verification of minutes, recording or official action summary |
+| Staff follow-up | No admin ownership | Extend desk.php and selection.php with inline tasks, same-scope preview and safe review handlers | Existing roles, edit screens and nonces |
+| Partner discovery | Accessible results, filters, opportunities and scoped returns | Approved service area, project attribution and eligible action or event relationships | Original profiles and reviewed external signups |
+| Representation and elections | Manual directory and dated guide links | Future seat, term and cycle relationships after pilot | Official lookups first. GIS, geocoding and address processing deferred |
+| Delivery and assurance | Guard new render calls and preserve links without scripts | Additive opt-in metadata, request-level batching and separate feature switches | Existing caches, test harness and staging rollback |
+
+**Dependency order.** Snapshot the paired build, test review rules and one complete decision, then extend the current public and staff surfaces. Add coalition discovery and official lookups once that journey is reliable. No new required plugin, account system, address database, supporter synchronization or cron dependency. Validate existing runtime and provider gates in [the release log](37-connected-public-experience.md#remaining-plan-and-release-gates).
+
 December 27, 2026. Planning recommendation for review. No purchases, plugin changes or implementation are implied. This map refines [architecture](04-technical-architecture.md) using [migration findings](08-backup-audit-and-meeting-renewal.md), the [Command Center](09-wordpress-command-center.md) and [mobile requirements](10-mobile-first.md).
 
-## Recommended stack
+## Original recommended stack · December 27 planning baseline
 
 Build a custom WordPress block theme and a single portable plugin called **SCCA Site Core**. Give the plugin separate modules with independent tests and an import pause switch. Keep one staff workspace. Use WordPress for ordinary publishing and EveryAction for supporter transactions. Start with no required new paid plugin. Existing subscriptions, development, hosting and support still carry costs.
 
@@ -84,7 +134,7 @@ Provide copyable public links and approved text for staff initially. Keep email 
 
 Let staff select a verified destination by meaningful name, owner and purpose. Support hosted links first, then approved embed patterns. A binding holds no submissions. Keep action availability independent of the broader issue. Validate destination, deadline and recipient, provide a pause control, and close stale calls to action wherever they appear. Distinguish SCCA attendance pledges from official public comment and registration.
 
-## One workflow across the stack
+## Earlier proposed automation workflow across the stack
 
 A council agenda arrives. A scheduled worker fetches it and Site Core matches the meeting. An organizer uses WordPress admin on a phone to correct a time, select an agenda item and attach an approved action. Site Core keeps the correction and publishes linked references after review. The block theme displays the item near the top of the homepage. EveryAction handles the advocacy form. When the deadline passes, Site Core removes the action while the issue and meeting remain available.
 

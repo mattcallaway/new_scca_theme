@@ -26,3 +26,70 @@ body{--r:#993e21;--g:#00543b;--s:Georgia,serif;font:17px/1.5 Arial,sans-serif;co
 .foot nav{display:flex;flex-wrap:wrap;gap:12px 22px;width:100%;border-block:1px solid #ffffff66;padding:15px 0}
 .foot a{padding-block:6px}.setup-note{background:#f3f5ea;padding:16px}
 @media(max-width:680px){.subline div{justify-content:flex-start;gap:4px 16px}.subline a{padding:6px 0}.foot .wrap{gap:10px 18px}.foot strong{width:100%}}
+
+/* Keep each parent link usable independently of its disclosure. */
+#primary li{position:relative;min-width:0}
+#primary a{overflow-wrap:anywhere}
+#primary .sub-menu{display:block;padding-inline-start:1rem;border-inline-start:2px solid var(--rule)}
+#primary .sub-menu[hidden]{display:none}
+#primary .has-panel>a{padding-right:46px}
+#primary .disclose{position:absolute;top:0;right:0;width:44px;height:44px;background:transparent;border:0;color:var(--ink);cursor:pointer}
+#primary .disclose:after{content:"";display:inline-block;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#primary .disclose[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+#primary :focus-visible{outline:3px solid var(--leaf);outline-offset:-3px}
+@media(min-width:1280px){
+ #primary{flex:1 1 600px;min-width:0}
+ #primary>ul{gap:0 16px}
+ #primary.ready>ul>li>.sub-menu{position:absolute;top:100%;left:var(--shift,0px);width:310px;max-height:60vh;overflow:auto;z-index:1001;background:white;padding:8px 16px;box-shadow:0 6px 18px #103f3230;border:1px solid var(--rule);border-top:3px solid var(--leaf)}
+}
+.weekly-list{overflow-wrap:anywhere}.weekly-list ul{padding-inline-start:1.15em}.weekly-list li{margin-block:.65rem}.weekly-list a{text-decoration:underline}
+.sample-note,.placeholder small{font:700 12px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.055em}.placeholder small{display:block;margin-bottom:5px}
+.visual figure{margin:0}.visual figcaption{font:13px/1.4 Arial,sans-serif;color:#486355;margin-top:6px}
+.hybrid .people img{width:calc((100% - 8px)/3);margin:10px 0 0;object-position:center 30%}
+.dec .weekly-list{border-top:1px solid #b6c6b9;margin-top:14px}
+.dec .weekly-list summary{background:transparent;padding:12px 0;cursor:pointer}
+.dec .weekly-list :is(h2,h3){font-size:19px}
+.dec .weekly-list a{font-size:15px;line-height:1.4}
+.hybrid .deck .date b{font:600 16px/1.25 Arial,sans-serif}
+.hybrid .lead h1,.hybrid .act h2,.hybrid .dec h2{margin:0 0 10px}
+.hybrid .act .btn,.hybrid .shortcut .btn{color:#fff}
+.dec .weekly-list summary{display:list-item;width:auto;font-weight:bold;color:var(--ink)}
+.hybrid img[hidden]{display:none}
+.dec .sample-note{font:700 11px/1.45 Arial,sans-serif;letter-spacing:.045em}
+@media(max-width:680px){
+ .shortcut a{display:inline-flex;align-items:center;min-height:44px}
+ .shortcut .more{border:none;text-decoration:underline;text-underline-offset:4px}
+ .visual figure{margin-top:18px}
+}
+/* An empty native body can still be a populated Nimble page. */
+.reading:has(.sektion-wrapper) article .placeholder,
+.reading:has(article form) article .placeholder,
+.reading:has(.ngp-form) article .placeholder,
+main:has(aside[aria-label="Legacy content review"] .sektion-wrapper) .reading article .placeholder{display:none}
+
+/* Keep the first paint compact even before the deferred menu script runs. */
+.subline strong{text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.mast .scca-button{background:var(--r);border-radius:0;min-height:44px}
+.mast .scca-button:hover{background:#732d16}
+.menu-fallback{display:none}
+@media(max-width:1279.98px){
+ #primary:not(.ready):not(:target){display:none}
+ #primary:not(.ready)~.menu-fallback{display:inline-flex;align-items:center;min-height:44px;padding:4px;color:var(--ink)}
+ .mast .bar{gap:6px}
+}
+@media(max-width:680px){
+ .subline{display:none}
+ .mast .bar{gap:3px;width:96%}
+ .mast .scca-button{padding:9px 8px;font-size:14px}
+ .mast .brand{width:clamp(90px,33vw,146px)}
+}
+@media(min-width:1280px){
+ #primary>ul{justify-content:space-between;gap:0 5px}
+ #primary>ul>li>a{font-size:15px}
+ #primary .menu-item-has-children>a{padding-right:44px}
+ #primary:not(.ready) .sub-menu{display:none}
+ #primary:not(.ready) li:is(:hover,:focus-within)>.sub-menu{display:block;position:absolute;z-index:100;background:white;width:270px;padding:10px;max-height:65vh;overflow:auto}
+ #primary:not(.ready)>ul>li:nth-last-child(-n+3)>.sub-menu{right:0}
+ .mast .bar{gap:13px}
+ .mast .scca-button{padding:11px 16px}
+}
