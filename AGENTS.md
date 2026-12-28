@@ -5,15 +5,25 @@
 **Read [00-canonical-baseline.md](docs/00-canonical-baseline.md) first.** It is the owner-approved single source of truth reconciling `docs/01`–`docs/49`. Where any older document or lower section conflicts with `docs/00-canonical-baseline.md`, **`docs/00-canonical-baseline.md` wins**.
 
 Key locked decisions (see [00-canonical-baseline.md](docs/00-canonical-baseline.md) for full details):
-- **Homepage & product:** 3-column reporting-first hybrid ([design/hybrid/README.md](design/hybrid/README.md)) — revert `0.4.0-alpha.1`'s two-area Composition A drift before launch.
+- **Homepage & product:** **Preserve `main` / `0.4.0-alpha.1`'s live front-page layout** (reporting-first 3-column desktop opening band: Feature copy | Photo | `#local-finder`, followed by full-width `Meetings to Watch` and editorial bands). Do **NOT** revert it.
 - **Meetings & workflow:** Keep the 4-meeting chronological homepage cap + full calendar/hub link; start with LLM companion JSON upload (`0.1.0-draft`), deferring automated scrapers until post-launch.
 - **Architecture, type & imagery:** Permanent hybrid PHP theme (D05 block-theme retired); Source Serif 4 headlines + Source Sans 3 UI/body; strict ban on AI-generated imagery **and no illustrations at all** (genuine SCCA/local photography only).
 - **Command Center & hubs:** Keep the 4-tab Command Center + `Weekly JSON` uploader and Municipality + Issue Activity Hubs.
-- **Phase 2.5 & branches:** **Defer ALL of Phase 2.5 (`docs/38`–`41`, `codex/phase-2-5-pilot`) until after production cutover.** Review/merge `codex/g0-restore-evidence` and `codex/g1-contain-publication`; follow G0–G6 → restore 3-column hybrid → close P0 recovery → production cutover.
+- **Phase 2.5 & branches:** **Defer ALL of Phase 2.5 (`docs/38`–`41`, `codex/phase-2-5-pilot`) until after production cutover.** Review/merge `codex/g0-restore-evidence` and `codex/g1-contain-publication`; follow G0–G6 → close P0 recovery → production cutover.
+
+## Anti-Drift Check Valves (Mandatory for Every LLM Session)
+
+1. **No Prepend-Stacking:** Never prepend new status banners onto older docs (`docs/01`–`49`). Update only `docs/00-canonical-baseline.md` (decisions/scope) and `HANDOFF.md` (live state).
+2. **No Silent Pivots:** Never change a locked decision in `docs/00-canonical-baseline.md` §1 (layout, scope, schema, policy) without stopping to get explicit owner approval.
+3. **One Active Track / Gate-Before-Next-Phase:** Do not start a new phase, schema version (`0.2.0-draft`), or speculative doc (`docs/54+`) while open P0s or current gates remain unsigned.
+4. **Verify-Reality-First:** Never copy deployment/version claims from older docs as fact. Tag every claim `VERIFIED LIVE`, `VERIFIED LOCAL`, or `UNVERIFIED` with commit hash and installed versions.
+5. **Exact Vocabulary:** Use `Homepage Lead`, `Review Flag`, `Publish` / `Show in Hubs` / `Create Tag`, `Working Edition`, and `Command Center` (see `docs/00-canonical-baseline.md` §2). Never overload an existing term.
+6. **Branch Hygiene:** One branch per active gate/task from `main`; never stack future-phase experiments on unmerged stabilization branches.
+7. **5-Line Handoff:** Every handoff must state: (1) Goal served, (2) Any locked decision changed (`NO` unless owner-approved), (3) Verified vs. unverified checks, (4) Exact commit + `gomadr.com` installed versions, (5) Single next step.
 
 ## First task · Stabilize merged main before production cutover
 
-**HOLD · 0 of 7 gates signed off on `main`.** Start with a verified private restore (G0), then prevent unintended writes and public exposure (G1), then complete G2–G6, restore the 3-column hybrid layout, and close P0 recovery items. Follow [00-canonical-baseline.md](docs/00-canonical-baseline.md), [47-phase-2-5-handoff.md](docs/47-phase-2-5-handoff.md), [48-integration-contracts.md](docs/48-integration-contracts.md), and [49-independent-assessment.md](docs/49-independent-assessment.md). The [full audit record](HANDOFF.md#full-audit-record-for-the-next-maintainer) covers A01–A28. All Phase 2.5 goals in documents 38–41 are **deferred until after production cutover**. This order supersedes earlier instructions below.
+**HOLD · 0 of 7 gates signed off on `main`.** Start with a verified private restore (G0), then prevent unintended writes and public exposure (G1), then complete G2–G6 and close P0 recovery items (preserving `main`'s approved front-page layout). Follow [00-canonical-baseline.md](docs/00-canonical-baseline.md), [47-phase-2-5-handoff.md](docs/47-phase-2-5-handoff.md), [48-integration-contracts.md](docs/48-integration-contracts.md), and [49-independent-assessment.md](docs/49-independent-assessment.md). The [full audit record](HANDOFF.md#full-audit-record-for-the-next-maintainer) covers A01–A28. All Phase 2.5 goals in documents 38–41 are **deferred until after production cutover**. This order supersedes earlier instructions below.
 
 [PR #1](https://github.com/mattcallaway/new_scca_theme/pull/1) merged into main at [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) (`main` is at `2ed0051`). The release pair remains 0.4.0-alpha.1 with Weekly JSON 0.1.0-draft. Merge and documentation updates do not deploy WordPress.
 
