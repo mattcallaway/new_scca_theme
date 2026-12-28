@@ -64,7 +64,7 @@ Every key below is shown in full. `scca_info($id,$key)` prepends `_scca_` and ca
 
 ### Structured post metadata
 
-Each suffix below expands to `_scca_org_<suffix>`. References are local post IDs. Plural references and areas are arrays. Other fields are strings. The schema registers single metadata values with revision support and no REST exposure. Existing save behavior deletes missing keys after a complete authorized submission. A partial new control needs a distinct save contract.
+Each suffix below expands to `_scca_org_<suffix>`. References are local post IDs. Core [registers](../plugins/scca-site-core/organizing.php#L90) and [validates](../plugins/scca-site-core/organizing.php#L143) single references as integers. Plural references are arrays of IDs and areas are arrays of slugs. Remaining structured fields are strings. The scalar accessor `scca_info` casts its result to a string, including when reading an ID. Normalize IDs before strict comparisons. The schema registers single metadata values with revision support and no REST exposure. Existing save behavior deletes missing keys after a complete authorized submission. A partial new control needs a distinct save contract.
 
 | Type | All suffixes | Meaning |
 | --- | --- | --- |

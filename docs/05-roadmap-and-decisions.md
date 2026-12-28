@@ -1,5 +1,9 @@
 # 05 | Planning roadmap, decision register and acceptance gates
 
+## December 28, 2026 · Independent review pending
+
+[Assessment of d5d6a14](49-independent-assessment.md) qualifies A20 and clarifies the structured reference dictionary. Decisions pending include isolation of synthetic writes, production packaging of the starter publisher, effective selection reporting and partner emphasis. No change to gate status or feature scope.
+
 ## December 28, 2026 · Merged baseline and prerequisites
 
 **Phase 2.5 feature work is on hold.** [Stabilization handoff and seven required gates](47-phase-2-5-handoff.md) · [Complete 28-finding record](../HANDOFF.md#full-audit-record-for-the-next-maintainer) · [Integration contracts](48-integration-contracts.md). Resolve the audit before starting the original pilot. All new capabilities in 39–41 remain future work.

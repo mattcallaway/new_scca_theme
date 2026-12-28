@@ -6,6 +6,8 @@ Read [the full 28-finding handoff](../HANDOFF.md#full-audit-record-for-the-next-
 
 Baseline [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) · 0.4.0-alpha.1 pair · 0.1.0-draft input · December 28, 2026. This is a remediation plan. The thresholds below are proposed engineering acceptance criteria adopted for this handoff. They are not measured performance claims.
 
+[Independent assessment for joint review](49-independent-assessment.md) · Read before G0. Resolve the staging fixture policy before mutation rehearsals. The assessment changes no acceptance thresholds or sign-offs.
+
 ## Work order and scorecard
 
 | Gate | Accountable role | Required evidence | Current status |

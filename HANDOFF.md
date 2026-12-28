@@ -6,6 +6,8 @@
 
 [PR #1](https://github.com/mattcallaway/new_scca_theme/pull/1) merged into main at [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38). The release pair remains 0.4.0-alpha.1 with Weekly JSON 0.1.0-draft. Merge and documentation updates do not deploy WordPress.
 
+**For joint review** · [Independent assessment of the merged source](docs/49-independent-assessment.md) covers the A20 clarification, unresolved staging policy, partner selection and recommended G0–G6 sequence. All findings remain open.
+
 ## Required reading for every change and handoff
 
 Read the [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md), [audit findings](docs/46-audit-findings.md), [gate record](docs/47-phase-2-5-handoff.md) and [reader and writer contracts](docs/48-integration-contracts.md) before planning, coding or handing off work.
@@ -43,7 +45,7 @@ PHP CLI was unavailable. WordPress, browser, cache, role, performance, assistive
 | A17 | G2 | Undo omits `_scca_requires_meeting` from the scalar dependency list. A restored or programmatically linked action could reference the batch. | Determine reachability through each writer. Block removal of a referenced draft and report the dependent ID even for legacy links. |
 | A18 | G2 | Bulk desk writes are sequential. Parent state is captured at review, but individual rows are rechecked against their own snapshots as the loop advances. | Rehearse a parent change after confirmation and failure on the second child. Recheck dependencies and reconcile every completed, skipped or failed ID. |
 | A19 | G2 | Structured edits check their own version. Scalar details, page links and partner credit save separately. One group can save even if another is stale. | Reproduce two-editor changes. Preserve the newer data, report partial saves and prevent a stale relationship from granting credit. |
-| A20 | G2 | Selecting a new child without its new meeting silently skips that child in work planning. An edition can still be selected independently. | Preview effective selections and omissions. Reconcile created, reused and excluded item IDs with edition membership before reporting success. |
+| A20 | G2 | The preview warns that omitting a new meeting skips its children. A checked child can still be excluded from the final work list. New items for existing editions require manual inclusion. | Preview effective selections and omissions. Reconcile created, reused and excluded item IDs with edition membership before reporting success. |
 | A21 | G3 | Discovery can accept past pending meetings. Desk child approval uses that same history rule. | Decide how unconfirmed history is labeled. Prove rollover alone cannot imply a meeting occurred or a vote passed. |
 | A22 | G3 | The unfiltered group list can include a meeting or child with no tags or place. Discovery rows require at least one dimension. | Explain a marked meeting missing from the full hub. Define unclassified content handling and test zero, one and two dimensions. |
 | A23 | G3 | A linked item action needs an explicit relationship plus overlapping tags and places. Only the separate meeting dependency binds the action lifecycle globally. | Test independent and bound campaigns after cancellation, correction and expiry. Reject unrelated asks and give staff an exclusion reason. |
