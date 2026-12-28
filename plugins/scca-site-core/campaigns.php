@@ -251,6 +251,36 @@ function scca_campaigns_data() {
     return ['config'=>$cfg,'general_external'=>$general,'modules'=>$modules,'scope'=>$scope];
 }
 
+// Find active scca_issue campaigns linking back to a given post ID or topic slug.
+function scca_related_campaigns($post_id=0,$topic='') {
+    $post_id=absint($post_id);
+    $topic=is_string($topic)?sanitize_key($topic):'';
+    if (!$post_id && $topic==='') return [];
+    $post_tags=$post_id?scca_activity_terms($post_id,'scca_issue_tag'):[];
+    $cfg=scca_campaigns_config();
+    $ordered=[];
+    foreach ($cfg['featured'] as $cid) {
+        if (get_post_type($cid)==='scca_issue' && scca_open($cid)) $ordered[$cid]=get_post($cid);
+    }
+    foreach (scca_records('scca_issue') as $p) {
+        if (!isset($ordered[$p->ID])) $ordered[$p->ID]=$p;
+    }
+    $matches=[];
+    foreach ($ordered as $cid=>$issue) {
+        if ($post_id && $cid===$post_id) continue;
+        $ctags=scca_activity_terms($cid,'scca_issue_tag');
+        $hit=false;
+        if ($topic!=='' && isset($ctags[$topic])) $hit=true;
+        if (!$hit && $post_id) {
+            if ((int)scca_info($cid,'issue')===$post_id) $hit=true;
+            elseif (in_array($post_id,array_map('absint',(array)get_post_meta($cid,'_scca_org_issues',true)),true)) $hit=true;
+            elseif ($post_tags && array_intersect_key($post_tags,$ctags)) $hit=true;
+        }
+        if ($hit) $matches[]=$issue;
+    }
+    return $matches;
+}
+
 // Assemble one campaign for single-scca_issue.php (works even if not pinned on /campaigns/).
 function scca_campaign_module($id) {
     $post=get_post($id);

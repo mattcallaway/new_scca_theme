@@ -178,6 +178,24 @@ $campaigns_url=sca_route('Campaigns','campaigns')?:get_post_type_archive_link('s
         <?php endif;
     endforeach; ?>
 
+    <?php
+    if (function_exists('scca_related_campaigns')) {
+        $rel_campaigns=scca_related_campaigns($id);
+        if ($rel_campaigns): ?>
+        <section class="public-band campaign-band" id="campaign-related">
+            <h2><?php echo count($rel_campaigns)===1?'Related campaign':'Related campaigns'; ?></h2>
+            <div>
+            <?php foreach ($rel_campaigns as $cp): ?>
+                <article>
+                    <h3><a href="<?php echo esc_url(get_permalink($cp->ID)); ?>"><?php echo esc_html($cp->post_title); ?> →</a></h3>
+                    <?php if ($sum=sca_summary($cp)): ?><p><?php echo esc_html($sum); ?></p><?php endif; ?>
+                </article>
+            <?php endforeach; ?>
+            </div>
+        </section>
+    <?php endif;
+    } ?>
+
     <footer class="campaign-foot">
         <p class="campaign-routes">
             <a href="<?php echo esc_url($mod['hub_url']); ?>">Explore all related local activity →</a>

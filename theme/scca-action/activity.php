@@ -137,6 +137,18 @@ function sca_hub_full(){
     echo '<h1>'.esc_html(!$s['valid']?'Selection unavailable':($s['label']?:'Across Sonoma County')).'</h1></header>';
     sca_hub_picker($s,true);
     echo '<div class="hub-layout"><div>';
+    if ($s['valid'] && $s['topic']!=='' && function_exists('scca_related_campaigns')) {
+        $rel=scca_related_campaigns(0,$s['topic']);
+        if ($rel) {
+            echo '<section class="campaign-callout related-campaigns"><h2>'.(count($rel)===1?'Related campaign':'Related campaigns').'</h2>';
+            foreach ($rel as $cp) {
+                echo '<p><strong><a href="'.esc_url(get_permalink($cp->ID)).'">'.esc_html($cp->post_title).' →</a></strong>';
+                if ($sum=sca_summary($cp)) echo '<br>'.esc_html($sum);
+                echo '</p>';
+            }
+            echo '</section>';
+        }
+    }
     $all=array_merge($s['alerts'],$s['upcoming'],$s['recent']);
     $total=count($all);
     if ($total) echo '<p>'.intval($total).' published updates · '.count($s['groups']??[]).' upcoming meetings</p>';
