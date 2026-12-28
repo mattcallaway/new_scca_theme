@@ -5,6 +5,7 @@ if (!function_exists('scca_campaigns_data')) { require get_theme_file_path('inde
 get_header();
 $bundle=scca_campaigns_data();
 $cfg=$bundle['config'];
+$general_external=$bundle['general_external']??[];
 $modules=$bundle['modules'];
 $scope=$bundle['scope'];
 ?>
@@ -49,13 +50,6 @@ $scope=$bundle['scope'];
                 if ($body!=='') echo '<div class="campaign-text">'.(function_exists('do_blocks')?do_blocks(wpautop(wp_kses_post($body))):wpautop(wp_kses_post($body))).'</div>';
                 elseif ($summary=sca_summary($p)) echo '<p>'.esc_html($summary).'</p>';
                 ?>
-                <?php if ($mod['links']): ?>
-                    <ul class="campaign-links">
-                    <?php foreach ($mod['links'] as $ext): ?>
-                        <li><a href="<?php echo esc_url($ext['url']); ?>" rel="noopener"><?php echo esc_html($ext['label']); ?> ↗</a><?php if ($ext['note']!=='') echo ' — '.esc_html($ext['note']); ?></li>
-                    <?php endforeach; ?>
-                    </ul>
-                <?php endif; ?>
             </div>
             <?php if ($has_img): ?>
                 <figure class="documentary"><?php echo get_the_post_thumbnail($pid,'large',['loading'=>'lazy']); ?></figure>
@@ -152,6 +146,16 @@ $scope=$bundle['scope'];
         <?php endif; ?>
 
         <footer class="campaign-foot">
+            <?php if ($mod['links']): ?>
+                <div class="campaign-ext-foot">
+                    <h3>External links &amp; resources</h3>
+                    <ul class="campaign-links">
+                    <?php foreach ($mod['links'] as $ext): ?>
+                        <li><a href="<?php echo esc_url($ext['url']); ?>" rel="noopener"><strong><?php echo esc_html($ext['label']); ?> ↗</strong></a><?php if ($ext['note']!=='') echo ' — '.esc_html($ext['note']); ?></li>
+                    <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
             <?php if ($mod['partners']): ?>
                 <p class="campaign-meta"><strong>Working with:</strong>
                 <?php $plinks=[]; foreach ($mod['partners'] as $partner) $plinks[]='<a href="'.esc_url(get_permalink($partner->ID)).'">'.esc_html($partner->post_title).'</a>'; echo implode(', ',$plinks); ?>
@@ -166,12 +170,12 @@ $scope=$bundle['scope'];
     <?php endforeach; ?>
 <?php endif; ?>
 
-<?php if ($cfg['external']): ?>
+<?php if ($general_external): ?>
 <section class="public-band campaigns-resources">
     <h2>External resources</h2>
     <div>
         <ul class="campaign-links">
-        <?php foreach ($cfg['external'] as $ext): ?>
+        <?php foreach ($general_external as $ext): ?>
             <li><a href="<?php echo esc_url($ext['url']); ?>" rel="noopener"><strong><?php echo esc_html($ext['label']); ?> ↗</strong></a><?php if ($ext['note']!=='') echo ' — '.esc_html($ext['note']); ?></li>
         <?php endforeach; ?>
         </ul>

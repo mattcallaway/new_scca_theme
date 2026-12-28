@@ -133,6 +133,13 @@
 .campaign-stream li{margin:7px 0;line-height:1.45}
 .campaign-meta{font-size:.94rem;color:#42594f}
 .campaign-foot{margin-top:14px;padding-top:10px;border-top:1px solid #d4dfd8}
+.campaign-ext-foot{margin:10px 0 14px}
+.campaign-ext-foot h3{font-size:1.05rem;margin:0 0 6px}
+.campaign-crumbs{font-size:.96rem;margin:0 0 10px}
+.campaign-callout{border-left:5px solid var(--g);background:var(--paper);padding:14px 18px;margin:16px 0}
+.campaign-timeline{margin:0;padding-left:1.25em}
+.campaign-timeline li{padding:12px 0;border-top:1px solid #d4dfd8}
+.campaign-timeline li:first-child{border-top:0;padding-top:0}
 .campaign-archive{border-top:3px solid var(--ink);margin-top:34px;padding-top:16px}
 .campaign-archive summary{cursor:pointer;font-family:Georgia,serif;font-size:1.25rem;font-weight:700;min-height:44px;padding:8px 0}
 @media(min-width:760px){

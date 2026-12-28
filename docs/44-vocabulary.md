@@ -61,7 +61,9 @@ Every key below is shown in full. `scca_info($id,$key)` prepends `_scca_` and ca
 | `_scca_note` | Private staff annotation | Keep separate from public why and item draft points. |
 | `_scca_credit`, `_scca_original` | Page/post headline attribution and legacy news target | Credit has no identified current front-page reader. Original participates in archive exclusion. |
 | `_scca_sample` | Legacy sample marker | Title, visibility and cleanup logic. Different from recognized synthetic weekly keys. |
-| `_scca_issue_links` | Per-issue curated external links (`scca_issue`) | Up to 6 sanitized `{label, url, note}` HTTPS rows rendered on `/campaigns/` alongside editor text blocks. |
+| `_scca_issue_links` | Per-issue curated external links (`scca_issue`) | Up to 8 sanitized `{label, url, note}` HTTPS rows merged with links assigned to that campaign in Command Center. Rendered at the bottom of each campaign section on `/campaigns/` and on `single-scca_issue.php`. |
+| `_scca_campaign_layout` | Per-campaign page modules & callout (`scca_issue`) | `{order: string[], callout: string}` controlling which modular sections appear and their order on `single-scca_issue.php`. |
+| `_scca_campaign_timeline` | Per-campaign timeline milestones (`scca_issue`) | Up to 10 `{date, title, note, url}` rows displayed alongside live verified `scca_outcome` results in `Timeline & recent results`. |
 
 ### Structured post metadata
 
