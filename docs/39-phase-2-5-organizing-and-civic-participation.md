@@ -4,6 +4,8 @@
 
 [Current paired alpha](37-connected-public-experience.md) · [Ideas behind this plan](38-organizing-and-elections-ideas.md) · [Technical map](11-technical-map.md) · [Phase 1 rules](35-phase-1-connect-what-we-built.md) · [Phase 2 design](36-phase-2-redesign-the-public-experience.md)
 
+**December 28 follow-up.** See [From agendas and meeting notes to verified decisions](40-phase-2-5-agenda-minutes-notes-and-decisions.md) for the proposed identity register, matching index, minutes and notes workflow, data dictionary, decision verification and acceptance cases. Use it to refine sections 4.2 and 6 before implementing the outcome pilot. The current weekly importer remains unchanged.
+
 ## 1. What success looks like
 
 A resident follows a weekly email to one hearing. From that page they can tell who decides, submit comment through the right channel, see the result next week and join a group working on the issue. A resident arriving between hearings can still find an official, a recent decision and a useful way to help. The weekly editor records each fact once. A correction follows that fact across the site.
