@@ -11,8 +11,8 @@ if(is_page(4663) && sca_preview_content() && current_user_can('manage_options')
 <?php if(!is_singular()){ ?>
 <h1><?php echo is_search()?'Search results for “'.esc_html(get_search_query()).'”':(is_archive()?wp_kses_post(get_the_archive_title()):'Updates'); ?></h1>
 <?php }
-if(is_post_type_archive(['scca_meeting','scca_event'])){
-    $url=get_post_type_archive_link(get_queried_object()->name);
+if(is_post_type_archive(['scca_meeting','scca_event']) && ($obj=get_queried_object()) && !empty($obj->name)){
+    $url=get_post_type_archive_link($obj->name);
     printf('<p><a href="%s">Today and upcoming</a> · <a href="%s">Past dates</a></p>',esc_url($url),esc_url(add_query_arg('scca_past','1',$url)));
 }
 if(!have_posts()){

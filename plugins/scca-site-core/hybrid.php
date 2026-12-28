@@ -46,15 +46,26 @@ add_action('add_meta_boxes',function(){
     if(!current_user_can('edit_others_posts')) return;
     add_meta_box('scca-links','SCCA homepage links',function($post){
         wp_nonce_field('scca_links_'.$post->ID,'scca_link_token');
+        $snap=[];
+        foreach(scca_link_fields() as $key=>$unused) $snap[$key]=scca_info($post->ID,$key);
+        echo '<input type="hidden" name="scca_links_version" value="'.esc_attr(wp_hash(serialize($snap))).'">';
         foreach(scca_link_fields() as $key=>$label){
             printf('<p><label>%s<input class="widefat" type="%s" name="hybrid_links[%s]" value="%s"></label></p>',esc_html($label),in_array($key,['original','url'],true)?'url':'text',esc_attr($key),esc_attr(scca_info($post->ID,$key)));
         }
     },['page','post'],'normal');
 });
 add_action('save_post',function($id){
-    if(!isset($_POST['scca_link_token'],$_POST['hybrid_links']) || !in_array(get_post_type($id),['page','post'],true) ||
-       !current_user_can('edit_others_posts') || !current_user_can('edit_post',$id) || wp_is_post_autosave($id) ||
+    if(!isset($_POST['scca_link_token'],$_POST['hybrid_links']) || !is_array($_POST['hybrid_links']) || !in_array(get_post_type($id),['page','post'],true) ||
+       !current_user_can('edit_others_posts') || !current_user_can('edit_post',$id) || wp_is_post_autosave($id) || wp_is_post_revision($id) ||
        !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['scca_link_token'])),'scca_links_'.$id)) return;
+    if (isset($_POST['scca_links_version'])) {
+        $snap=[];
+        foreach(scca_link_fields() as $key=>$unused) $snap[$key]=scca_info($id,$key);
+        if (!is_string($_POST['scca_links_version']) || !hash_equals(wp_hash(serialize($snap)),$_POST['scca_links_version'])) {
+            set_transient('scca_org_error_'.get_current_user_id().'_'.$id,__('Another editor changed the homepage links. Reload before retrying.','scca-site-core'),120);
+            return;
+        }
+    }
     foreach(scca_link_fields() as $key=>$label){
         $value=sanitize_text_field(wp_unslash($_POST['hybrid_links'][$key]??''));
         if(in_array($key,['original','url'],true)) $value=scca_link($value);

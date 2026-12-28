@@ -108,7 +108,8 @@ function sca_public_home($s,$lead,$news,$action,$org,$history,$archive){
         sca_link_to(get_permalink($chosen),get_the_title($chosen).' →');echo '</aside>';
     } elseif ($action && $action->ID!==$id && $action->post_type==='scca_action' && scca_info($action->ID,'end')<=scca_clock()->modify('+7 days')->format('Y-m-d')) {
         $used[$action->ID]=true;
-        echo '<aside class="priority"><strong>Take action · through '.esc_html(date_create_immutable(scca_info($action->ID,'end'))->format('M j, Y')).'</strong> ';
+        $end_dt=date_create_immutable(scca_info($action->ID,'end'));
+        echo '<aside class="priority"><strong>Take action'.($end_dt?' · through '.esc_html($end_dt->format('M j, Y')):'').'</strong> ';
         sca_link_to(get_permalink($action),$action->post_title.' →');echo '</aside>';
     }
     echo '<div class="opening'.($photo?' with-photo':'').'"><section class="feature">';
@@ -146,7 +147,8 @@ function sca_public_home($s,$lead,$news,$action,$org,$history,$archive){
                 if (!isset($used[$candidate['parent']?:$candidate['id']])) { $r=$candidate; break; }
             }
             if (!$r) continue;
-            echo '<p class="finder-note">'.($i?'Recent':'Coming up').' · '.esc_html(date_create_immutable($r['date'])->format('M j, Y')).'<br>';
+            $r_dt=date_create_immutable($r['date']);
+            echo '<p class="finder-note">'.($i?'Recent':'Coming up').($r_dt?' · '.esc_html($r_dt->format('M j, Y')):'').'<br>';
             sca_link_to(scca_public_link($r['parent']?:$r['id'],$s,$r['parent']?$r['id']:0),$r['title']);echo '</p>';
         }
         sca_link_to(scca_activity_url($s['place'],$s['topic']),$local?'All updates · '.$scope.' →':'Explore all local activity →');
@@ -228,6 +230,7 @@ function sca_decision_list($s,$preview,$priority){
     foreach ($ids as $id) {
         $group=$s['groups'][$id];
         $when=date_create_immutable(scca_info($id,'date'));
+        if (!$when) continue;
         $url=scca_public_link($id,$s);
         echo '<article class="sitting"><div class="calendar-day">'.esc_html($when->format('M')).'<b>'.esc_html($when->format('j')).'</b></div><div>';
         sca_link_to($url,get_the_title($id),'body-link');

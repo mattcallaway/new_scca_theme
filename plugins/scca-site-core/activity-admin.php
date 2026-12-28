@@ -75,11 +75,20 @@ add_action('add_meta_boxes_scca_item',function($post){
     if (!current_user_can('edit_others_posts')) return;
     add_meta_box('scca-credit','Public attribution',function($post){
         wp_nonce_field('scca_credit_'.$post->ID,'scca_credit_nonce');
+        $snap=[scca_info($post->ID,'public_partners'),(array)get_post_meta($post->ID,'_scca_org_partners',true)];
+        echo '<input type="hidden" name="scca_credit_version" value="'.esc_attr(wp_hash(serialize($snap))).'">';
         echo '<label><input type="checkbox" name="scca_public_credit" value="1" '.checked(scca_info($post->ID,'public_partners'),'1',false).'> Show coalition partners linked to this approved agenda item</label>';
     },'scca_item','side');
 });
 add_action('save_post_scca_item',function($id){
-    if (wp_is_post_autosave($id) || !current_user_can('edit_others_posts') || !current_user_can('edit_post',$id)
+    if (wp_is_post_autosave($id) || wp_is_post_revision($id) || !current_user_can('edit_others_posts') || !current_user_can('edit_post',$id)
         || empty($_POST['scca_credit_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['scca_credit_nonce'])),'scca_credit_'.$id)) return;
+    if (isset($_POST['scca_credit_version'])) {
+        $snap=[scca_info($id,'public_partners'),(array)get_post_meta($id,'_scca_org_partners',true)];
+        if (!is_string($_POST['scca_credit_version']) || !hash_equals(wp_hash(serialize($snap)),$_POST['scca_credit_version'])) {
+            set_transient('scca_org_error_'.get_current_user_id().'_'.$id,__('Another editor changed partner attribution. Reload before retrying.','scca-site-core'),120);
+            return;
+        }
+    }
     update_post_meta($id,'_scca_public_partners',empty($_POST['scca_public_credit'])?'':'1');
 });

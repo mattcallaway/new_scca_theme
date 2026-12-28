@@ -117,6 +117,9 @@ add_action('add_meta_boxes',function(){
     if(!current_user_can('edit_others_posts')) return;
     add_meta_box('scca-details','SCCA · Organizing details',function($post){
         wp_nonce_field('scca_record_'.$post->ID,'scca_token');
+        $snap=[];
+        foreach(scca_fields($post->post_type) as $key=>$unused) $snap[$key]=scca_info($post->ID,$key);
+        echo '<input type="hidden" name="scca_details_version" value="'.esc_attr(wp_hash(serialize($snap))).'">';
         foreach(scca_fields($post->post_type) as $key=>[$kind,$title]){
             $name='scca_values['.$key.']';
             $v=scca_info($post->ID,$key);
@@ -129,9 +132,17 @@ add_action('add_meta_boxes',function(){
     },array_keys(scca_types()),'normal','high');
 });
 add_action('save_post',function($id,$post){
-    if(!isset(scca_types()[$post->post_type],$_POST['scca_token'],$_POST['scca_values']) ||
-       wp_is_post_autosave($id) || !current_user_can('edit_others_posts') || !current_user_can('edit_post',$id) ||
+    if(!isset(scca_types()[$post->post_type],$_POST['scca_token'],$_POST['scca_values']) || !is_array($_POST['scca_values']) ||
+       wp_is_post_autosave($id) || wp_is_post_revision($id) || !current_user_can('edit_others_posts') || !current_user_can('edit_post',$id) ||
        !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['scca_token'])),'scca_record_'.$id)) return;
+    if (isset($_POST['scca_details_version'])) {
+        $snap=[];
+        foreach(scca_fields($post->post_type) as $key=>$unused) $snap[$key]=scca_info($id,$key);
+        if (!is_string($_POST['scca_details_version']) || !hash_equals(wp_hash(serialize($snap)),$_POST['scca_details_version'])) {
+            set_transient('scca_org_error_'.get_current_user_id().'_'.$id,__('Another editor changed the organizing details. Reload before retrying.','scca-site-core'),120);
+            return;
+        }
+    }
     $data=wp_unslash($_POST['scca_values']);
     foreach(scca_fields($post->post_type) as $key=>[$kind]){
         $v=isset($data[$key]) && is_string($data[$key])?trim($data[$key]):'';

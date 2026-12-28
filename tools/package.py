@@ -21,7 +21,7 @@ for folder, name in components:
     dest = out / (name + '-' + version + '.zip')
     if dest.exists():
         raise FileExistsError(f'Preserve {dest}. Supply a fresh output directory.')
-    if (root/'visitor-preview.php').exists() or (root/'staging-preview.php').exists() or list(root.glob('study-*.webp')):
+    if list(root.rglob('visitor-preview.php')) or list(root.rglob('staging-preview.php')) or list(root.rglob('study-*.webp')):
         raise ValueError('Preview assets must stay out of release packages')
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(root.rglob('*')):

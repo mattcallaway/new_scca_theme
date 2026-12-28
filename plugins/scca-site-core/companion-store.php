@@ -190,11 +190,14 @@ function scca_mtw_apply($j,$selected,$changes,$expected) {
     return scca_mtw_lock(function() use ($j,$selected,$changes,$expected){
         $rows=scca_mtw_plan($j);
         scca_mtw_require(hash_equals($expected,wp_hash(serialize($rows))),'The match list changed. Upload again to review.');
-        $work=$used=[];
+        $work=$used=$skipped=[];
         foreach ($rows as $key=>$row) {
             if (!isset($selected[$key]) || $row['state']!=='new' || $row['group']==='body') continue;
             if ($row['parent'] && $rows[$row['parent']]['state']==='new') {
-                if ($row['group']==='item' && !isset($selected[$row['parent']])) continue;
+                if ($row['group']==='item' && !isset($selected[$row['parent']])) {
+                    $skipped[$key]='Parent meeting not selected';
+                    continue;
+                }
                 $work[$row['parent']]=true;
             }
             $work[$key]=true;
@@ -219,7 +222,7 @@ function scca_mtw_apply($j,$selected,$changes,$expected) {
         $batch=wp_insert_post(['post_type'=>'scca_mtw_batch','post_status'=>'private',
             'post_title'=>$j['scope'].' · '.($j['edition']['key']??$j['events'][0]['title'])],true);
         scca_mtw_require(!is_wp_error($batch) && $batch,'Could not start import journal.');
-        $log=['state'=>'working','created'=>[],'counts'=>$j['counts'],'revision'=>$j['edition']['revision']??null,
+        $log=['state'=>'working','created'=>[],'skipped'=>$skipped,'counts'=>$j['counts'],'revision'=>$j['edition']['revision']??null,
             'notes'=>$j['review']['notes']??[],'matches'=>array_count_values(array_column($rows,'state'))];
         scca_mtw_save_batch($batch,$log);
         $items=[];
@@ -252,7 +255,7 @@ function scca_mtw_apply($j,$selected,$changes,$expected) {
                         foreach (array_unique($tags) as $slug) {
                             $term=get_term_by('slug',$slug,'scca_issue_tag');
                             if (!$term) {
-                                $new=wp_insert_term($slug==='smart'?'SMART':ucwords(str_replace('-',' ',$slug)),'scca_issue_tag',['slug'=>$slug]);
+                                $new=wp_insert_term(scca_activity_topics()[$slug]??ucwords(str_replace('-',' ',$slug)),'scca_issue_tag',['slug'=>$slug]);
                                 scca_mtw_require(!is_wp_error($new),'Could not create the reviewed tag.');
                                 $ids[]=$new['term_id'];
                             } else $ids[]=$term->term_id;

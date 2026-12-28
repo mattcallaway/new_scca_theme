@@ -52,8 +52,14 @@ add_filter('the_content',function($body){
     }
     if(in_array(get_post_type($id),['scca_issue','scca_partner'],true)){
         $key=get_post_type($id)==='scca_issue'?'issue':'partner';
-        foreach(get_posts(['post_type'=>array_keys(scca_types()),'posts_per_page'=>-1,'meta_key'=>'_scca_'.$key,'meta_value'=>$id]) as $other)
-            if(($key!=='partner' || !in_array($other->post_type,['scca_action','scca_issue'],true) || scca_info($other->ID,'public_partners')) && scca_open($other->ID) && (!$cta || $cta[0]!==get_permalink($other)))$related[$other->ID]=get_the_title($other);
+        $plural=$key==='issue'?'_scca_org_issues':'_scca_org_partners';
+        $candidates=get_posts(['post_type'=>array_keys(scca_types()),'posts_per_page'=>-1,'meta_query'=>['relation'=>'OR',
+            ['key'=>'_scca_'.$key,'value'=>$id],
+            ['key'=>$plural,'compare'=>'EXISTS']]]);
+        foreach($candidates as $other){
+            $match=(int)scca_info($other->ID,$key)===$id || in_array($id,array_map('absint',(array)get_post_meta($other->ID,$plural,true)),true);
+            if($match && ($key!=='partner' || !in_array($other->post_type,['scca_action','scca_issue'],true) || scca_info($other->ID,'public_partners')) && scca_open($other->ID) && (!$cta || $cta[0]!==get_permalink($other))) $related[$other->ID]=get_the_title($other);
+        }
     }
     if ($open && scca_info($id,'public_partners')) {
         foreach ((array)get_post_meta($id,'_scca_org_partners',true) as $partner) {
