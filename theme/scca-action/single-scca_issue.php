@@ -61,12 +61,18 @@ $campaigns_url=sca_route('Campaigns','campaigns')?:get_post_type_archive_link('s
         <?php endif; ?>
     </div>
 
-    <?php foreach ($layout['order'] as $sec):
+    <?php
+    $limits=$layout['limits']??[];
+    $cap=function($list,$key) use ($limits){
+        $n=(int)($limits[$key]??0);
+        return $n>0?array_slice($list,0,$n):$list;
+    };
+    foreach ($layout['order'] as $sec):
         if ($sec==='actions' && $open && $mod['actions']): ?>
             <section class="public-band campaign-band" id="campaign-actions">
                 <h2>Take action &amp; email campaigns</h2>
                 <div>
-                <?php foreach ($mod['actions'] as $row):
+                <?php foreach ($cap($mod['actions'],'actions') as $row):
                     $cta=scca_destination($row['id'],$scope);
                     $dest=$cta?$cta[0]:scca_public_link($row['id'],$scope);
                     $cta_label=$cta?$cta[1]:'Take action';
@@ -85,7 +91,7 @@ $campaigns_url=sca_route('Campaigns','campaigns')?:get_post_type_archive_link('s
             <section class="public-band campaign-band" id="campaign-meetings">
                 <h2>Upcoming agenda items &amp; meetings</h2>
                 <div>
-                <?php foreach ($mod['items'] as $row):
+                <?php foreach ($cap($mod['items'],'items') as $row):
                     $target=$row['parent']?:$row['id'];
                     $anchor=$row['parent']?$row['id']:0;
                     $dt=date_create_immutable($row['date']);
@@ -102,7 +108,7 @@ $campaigns_url=sca_route('Campaigns','campaigns')?:get_post_type_archive_link('s
             <section class="public-band campaign-band" id="campaign-events">
                 <h2>Upcoming events</h2>
                 <div>
-                <?php foreach ($mod['events'] as $row):
+                <?php foreach ($cap($mod['events'],'events') as $row):
                     $dt=date_create_immutable($row['date']);
                 ?>
                     <article>
@@ -113,25 +119,21 @@ $campaigns_url=sca_route('Campaigns','campaigns')?:get_post_type_archive_link('s
                 <?php endforeach; ?>
                 </div>
             </section>
-        <?php elseif ($sec==='timeline' && ($mod['timeline'] || $mod['outcomes'])): ?>
+        <?php elseif ($sec==='timeline' && ($mod['timeline'] || $mod['outcomes'])):
+            $combined=[];
+            foreach ($mod['timeline'] as $ms) $combined[]=['kind'=>'milestone']+$ms;
+            foreach ($mod['outcomes'] as $out) $combined[]=['kind'=>'outcome','date'=>'Verified result','title'=>$out['title'],'note'=>$out['result'],'url'=>$out['source']];
+        ?>
             <section class="public-band campaign-band" id="campaign-timeline">
                 <h2>Timeline &amp; recent results</h2>
                 <div>
                     <ol class="campaign-timeline">
-                    <?php foreach ($mod['timeline'] as $ms): ?>
+                    <?php foreach ($cap($combined,'timeline') as $entry): ?>
                         <li>
-                            <?php if ($ms['date']!==''): ?><span class="campaign-meta"><strong><?php echo esc_html($ms['date']); ?></strong> · </span><?php endif; ?>
-                            <?php if ($ms['title']!==''): ?><strong><?php echo esc_html($ms['title']); ?></strong><?php endif; ?>
-                            <?php if ($ms['note']!==''): ?><p><?php echo esc_html($ms['note']); ?></p><?php endif; ?>
-                            <?php if ($ms['url']!==''): ?><p><a href="<?php echo esc_url($ms['url']); ?>" rel="noopener">Source / reference ↗</a></p><?php endif; ?>
-                        </li>
-                    <?php endforeach; ?>
-                    <?php foreach ($mod['outcomes'] as $out): ?>
-                        <li>
-                            <span class="campaign-meta"><strong>Verified result</strong> · </span>
-                            <strong><?php echo esc_html($out['title']); ?></strong>
-                            <p><?php echo esc_html($out['result']); ?></p>
-                            <?php if ($out['source']): ?><p><a href="<?php echo esc_url($out['source']); ?>" rel="noopener">Official record ↗</a></p><?php endif; ?>
+                            <?php if ($entry['date']!==''): ?><span class="campaign-meta"><strong><?php echo esc_html($entry['date']); ?></strong> · </span><?php endif; ?>
+                            <?php if ($entry['title']!==''): ?><strong><?php echo esc_html($entry['title']); ?></strong><?php endif; ?>
+                            <?php if ($entry['note']!==''): ?><p><?php echo esc_html($entry['note']); ?></p><?php endif; ?>
+                            <?php if ($entry['url']!==''): ?><p><a href="<?php echo esc_url($entry['url']); ?>" rel="noopener"><?php echo $entry['kind']==='outcome'?'Official record ↗':'Source / reference ↗'; ?></a></p><?php endif; ?>
                         </li>
                     <?php endforeach; ?>
                     </ol>
@@ -141,7 +143,7 @@ $campaigns_url=sca_route('Campaigns','campaigns')?:get_post_type_archive_link('s
             <section class="public-band campaign-band" id="campaign-articles">
                 <h2>Related articles &amp; updates</h2>
                 <div>
-                <?php foreach ($mod['articles'] as $row):
+                <?php foreach ($cap($mod['articles'],'articles') as $row):
                     $dt=date_create_immutable($row['date']);
                 ?>
                     <article>
@@ -156,7 +158,7 @@ $campaigns_url=sca_route('Campaigns','campaigns')?:get_post_type_archive_link('s
                 <h2>Working together</h2>
                 <div>
                     <ul class="campaign-links">
-                    <?php foreach ($mod['partners'] as $partner): ?>
+                    <?php foreach ($cap($mod['partners'],'partners') as $partner): ?>
                         <li><a href="<?php echo esc_url(get_permalink($partner->ID)); ?>"><strong><?php echo esc_html($partner->post_title); ?></strong></a></li>
                     <?php endforeach; ?>
                     </ul>
@@ -167,7 +169,7 @@ $campaigns_url=sca_route('Campaigns','campaigns')?:get_post_type_archive_link('s
                 <h2>External links &amp; resources</h2>
                 <div>
                     <ul class="campaign-links">
-                    <?php foreach ($mod['links'] as $ext): ?>
+                    <?php foreach ($cap($mod['links'],'links') as $ext): ?>
                         <li><a href="<?php echo esc_url($ext['url']); ?>" rel="noopener"><strong><?php echo esc_html($ext['label']); ?> ↗</strong></a><?php if ($ext['note']!=='') echo ' — '.esc_html($ext['note']); ?></li>
                     <?php endforeach; ?>
                     </ul>

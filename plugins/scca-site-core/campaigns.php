@@ -52,11 +52,17 @@ function scca_issue_links($id) {
 function scca_campaign_layout($id) {
     $all=array_keys(scca_campaign_sections());
     $saved=get_post_meta($id,'_scca_campaign_layout',true);
-    if (!is_array($saved)) return ['order'=>$all,'callout'=>''];
+    if (!is_array($saved)) return ['order'=>$all,'callout'=>'','limits'=>[]];
     $order=array_values(array_intersect(array_map('sanitize_key',(array)($saved['order']??[])),$all));
+    $limits=[];
+    foreach ($all as $key) {
+        $n=isset($saved['limits'][$key])?(int)$saved['limits'][$key]:0;
+        $limits[$key]=($n>=1 && $n<=10)?$n:0;
+    }
     return [
         'order'=>$order,
         'callout'=>is_string($saved['callout']??null)?$saved['callout']:'',
+        'limits'=>$limits,
     ];
 }
 
@@ -300,16 +306,23 @@ function scca_campaign_customize($id) {
     <p><textarea name="callout" rows="3" class="large-text" placeholder="Optional highlighted note or organizing callout shown above the campaign modules."><?php echo esc_textarea($layout['callout']); ?></textarea></p>
 
     <h3>Modular page sections &amp; order</h3>
-    <table class="widefat striped" style="max-width:860px">
-    <thead><tr><th>Show</th><th>Order</th><th>Section</th><th>Live data right now</th></tr></thead>
+    <table class="widefat striped" style="max-width:960px">
+    <thead><tr><th>Show</th><th>Order</th><th>Items to display</th><th>Section</th><th>Live data right now</th></tr></thead>
     <tbody>
     <?php $idx=1; foreach ($sections as $key=>$label):
         $on=isset($order_map[$key]);
         $pos=$on?($order_map[$key]+1):($idx+10);
+        $lim=(int)($layout['limits'][$key]??0);
     ?>
         <tr>
             <td><input type="checkbox" name="sections[]" value="<?php echo esc_attr($key); ?>" <?php checked($on); ?>></td>
             <td><input type="number" min="1" max="20" style="width:64px" name="sec_order[<?php echo esc_attr($key); ?>]" value="<?php echo (int)$pos; ?>"></td>
+            <td><select name="sec_limit[<?php echo esc_attr($key); ?>]">
+                <option value="0" <?php selected($lim,0); ?>>All</option>
+                <?php for ($n=1;$n<=10;$n++): ?>
+                    <option value="<?php echo $n; ?>" <?php selected($lim,$n); ?>><?php echo $n; ?></option>
+                <?php endfor; ?>
+            </select></td>
             <td><strong><?php echo esc_html($label); ?></strong></td>
             <td><?php echo esc_html($counts[$key]??''); ?></td>
         </tr>
@@ -462,9 +475,16 @@ add_action('admin_post_scca_campaign_page_save',function(){
     $ranked=[];
     foreach ($picked as $key) $ranked[$key]=isset($orders[$key])?max(1,min(20,(int)$orders[$key])):20;
     asort($ranked,SORT_NUMERIC);
+    $raw_limits=is_array($_POST['sec_limit']??null)?$_POST['sec_limit']:[];
+    $limits=[];
+    foreach ($valid as $key) {
+        $n=isset($raw_limits[$key])?(int)$raw_limits[$key]:0;
+        $limits[$key]=($n>=1 && $n<=10)?$n:0;
+    }
     $layout=[
         'order'=>array_keys($ranked),
         'callout'=>sanitize_textarea_field(wp_unslash((string)($_POST['callout']??''))),
+        'limits'=>$limits,
     ];
     update_post_meta($id,'_scca_campaign_layout',wp_slash($layout));
 
