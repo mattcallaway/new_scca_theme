@@ -8,6 +8,15 @@
 
 **For joint review** · [Independent assessment of the merged source](docs/49-independent-assessment.md) covers the A20 clarification, unresolved staging policy, partner selection and recommended G0–G6 sequence. All findings remain open.
 
+### December 28, 2026 · G1 continuation on gomadr.com
+
+[PR #8](https://github.com/mattcallaway/new_scca_theme/pull/8) now includes the G1 containment candidate at [9aa3667](https://github.com/mattcallaway/new_scca_theme/commit/9aa3667706ef38f85f95e638de814ac4ce88e06a), installed as the clean Core and matching gomadr-marked theme. Both WordPress hosts are verified as https://gomadr.com. The user clarified that visible fictional fixtures and labeled visual placeholders are appropriate on the approved test server. The 10 demo meetings and 60 agenda items were withdrawn, verified absent on signed-out public surfaces, and reactivated. The 10 auto-added demo homepage flags were then cleared to preserve the original three source-backed meeting picks. The Homepage placeholder switch is re-enabled. Public queries and direct REST deny explicitly tagged fixtures on unapproved/mixed hosts; closed content is rendered without stored participation links or forms. Clean/staging packages and real WordPress local runtime checks pass, including roles and mixed hosts. The same staging routes reflected the withdrawal and restoration. No upstream cache HIT was demonstrated, and actual per-role staging login, full legacy/starter provenance inventory and protected/provider closure matrix remain unverified. **G1 remains open; Phase 2.5 remains HOLD, no gate signed off.** See [G1 evidence](docs/51-g1-publication-containment.md). The release pair remains 0.4.0-alpha.1 and the Weekly JSON contract remains 0.1.0-draft.
+
+
+### December 28, 2026 · G1 closeout record and Phase 2.5 kickoff direction
+
+The user asked to fully document G1, commit/push all local work and begin Phase 2.5. [G1 closeout ledger](docs/51-g1-publication-containment.md#continuation-closeout-ledger--december-28-2026--g1-work-recorded-not-signed-off) records the exact eight-file byte-for-byte reconciliation at 9aa3667, four artifact hashes, completed tests, all residual hosted-role/host/preview/provenance/closure/cache cases, their owners and pass thresholds. No application source change or deployment in this continuation. G1 is **NEEDS FIX**, 0/7 signed off; no audit case is falsely closed. PR #8 stays open. Start a distinct Phase 2.5 review-only branch based on this record: planning, synthetic rehearsal and offline tests without enabling new public readers, writes, live fetches, schema, provider transactions or deployment. Continue G0–G6 independently and review activation at G6. On gomadr.com visible labeled fixtures are explicitly approved; no need to close the test site or suppress them. All existing release and weekly input versions remain unchanged.
+
 ## Required reading for every change and handoff
 
 Read the [technical map](docs/11-technical-map.md), [codebase map and maintenance contract](docs/42-codebase-map.md), [function index](docs/43-function-index.md), [vocabulary and flags](docs/44-vocabulary.md), [weekly field dictionary](docs/45-weekly-fields.md), [audit findings](docs/46-audit-findings.md), [gate record](docs/47-phase-2-5-handoff.md) and [reader and writer contracts](docs/48-integration-contracts.md) before planning, coding or handing off work.
@@ -56,6 +65,10 @@ PHP CLI was unavailable. WordPress, browser, cache, role, performance, assistive
 | A28 | G2 | The import change digest depends on serialized input order. Local references are removed but alternate key ordering can still change the digest. | Replay equivalent reordered JSON and distinguish it from a substantive correction. Preserve old keys and snapshots. Never create a duplicate or silently replace staff edits. |
 
 **Unresolved beyond source review.** Verify installed plugin and theme versions, real PHP and WordPress targets, active custom snippets, calendar owner, role changes, cache behavior, legacy links, actual database orphans and restored content. Keep private evidence out of Git. The next owner must record observed outcomes and unresolved exceptions individually. No issue is closed by this handoff.
+
+### December 28, 2026 · G1 candidate installed on gomadr.com
+
+[PR #8](https://github.com/mattcallaway/new_scca_theme/pull/8) records the installed clean Site Core and gomadr-marked theme candidate at `f4ac46c`, after the recovery rehearsal in [PR #7](https://github.com/mattcallaway/new_scca_theme/pull/7). The starter was absent, sampled requests made no tracked writes, and the three homepage selections and two completed batches matched. Signed-out demo visibility, remaining host and role cases, and preview-off and cache transitions are recorded in [the G1 checkpoint and handoff](docs/51-g1-publication-containment.md). The release headers remain 0.4.0-alpha.1 and Weekly JSON remains 0.1.0-draft. G1 and A25 remain open.
 
 ## Earlier checkpoints and future proposals
 

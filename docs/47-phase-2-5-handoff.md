@@ -13,7 +13,7 @@ Baseline [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301
 | Gate | Accountable role | Required evidence | Current status |
 | --- | --- | --- | --- |
 | G0 · Freeze and restore | Release maintainer | Baseline, offline checks, verified restore, installed inventory | NOT TESTED on restored host |
-| G1 · Contain publication | Core and release maintainers | A01, A24, A25 and exposure matrix | NEEDS FIX |
+| G1 · Contain publication | Core and release maintainers | A01, A24, A25 and exposure matrix | NEEDS FIX · candidate installed; remaining runtime evidence in [51](51-g1-publication-containment.md) |
 | G2 · Preserve records | Import and desk maintainers | A02–A04, A17–A20, A28 and fault rehearsals | NEEDS FIX |
 | G3 · Reconcile meanings | Editor and Core maintainer | A06–A10, A21–A23, A26 and eligibility matrix | NEEDS FIX |
 | G4 · Remove ambiguity | Theme and Core maintainers | A11–A16, A27 and compatibility decisions | NEEDS FIX |
@@ -99,3 +99,13 @@ Use one evidence row per case. Store private reports outside Git.
 ## Future work after sign-off
 
 Return to [39](39-phase-2-5-organizing-and-civic-participation.md) for the original limited city and county pilot. Revalidate the baseline, then use [40](40-phase-2-5-agenda-minutes-notes-and-decisions.md) for identity and evidence before public decisions, and [41](41-phase-2-5-priority-deadlines-and-discovery.md) for the separately versioned triage proposal. Retain their original acceptance matrices. No production deployment or Phase 3 decision follows automatically.
+
+
+## G1 checkpoint · 9aa3667
+
+The user-approved gomadr.com fixture visibility policy and two-state staging matrix are in [51](51-g1-publication-containment.md). Final staging posture: marked theme, clean Core, Homepage preview on, 10 active synthetic meetings/60 items, three ordinary homepage selections. Keep the seven-gate hold; no production deployment or newer feature work. Remaining G1 proof includes hosted role cases, legacy/starter provenance and an upstream cache HIT/invalidation test with the operator; record exact scope and results before closing.
+
+
+## G1 closeout and Phase 2.5 preparatory track · December 28
+
+See [51 residual case matrix](51-g1-publication-containment.md#outstanding-g1-evidence-in-execution-order). All eight source/test changes were already pushed and the four package hashes verified. Latest user direction authorizes beginning Phase 2.5. Proceed with a separate draft branch for planning, synthetic editorial rehearsal and offline-only checks; **no new runtime readers, persisted state, writers, schema or live collection/deployment** while activation hold remains. No gate score, release pair or wire version changes. Continue G0–G6 in the stated order. The gomadr.com public fixture policy stands; do not treat visible, labeled demos as failures. G1 residual evidence remains required.

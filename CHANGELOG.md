@@ -1,5 +1,11 @@
 # Changelog
 
+## G1 publication containment follow-up · December 28, 2026
+
+- Candidate 9aa3667 installed on gomadr.com; clean Core omits the starter publisher and matched marked theme enables the test preview.
+- Guard marked fixtures at public query, direct REST, embed, slot and desk boundaries on unapproved or mismatched hosts; preserve approved fictional test content on gomadr.com. Close stored participation links and form/shortcode bodies when organizing records are inactive.
+- Reversible 70-record demo withdrawal/restoration, three original homepage picks retained, switch restored on; signed-out REST/feed/sitemap transition verified. See [G1 evidence](docs/51-g1-publication-containment.md) for runtime, package and cache limitations. G1 and all Phase 2.5 work remain on hold.
+
 ## Merged baseline and audit · December 28, 2026
 
 Merged PR #1 into main at f86c301. The [full handoff](HANDOFF.md) records 28 open findings. [Seven stabilization gates and the QA log](docs/47-phase-2-5-handoff.md) now precede the original Phase 2.5 pilot. Updated the technical map and reference dictionaries and documented [integration contracts](docs/48-integration-contracts.md). This documentation checkpoint changes no runtime file, release version or deployment.

@@ -41,6 +41,8 @@ The [function index](43-function-index.md) counts exact textual mentions. A capa
 
 ## Read-only orphan check for a staging copy
 
+The [G1 publication containment record](51-g1-publication-containment.md) tracks the starter and preview candidate for A01 and A24 and the remaining A25 exposure checks.
+
 1. Record source and installed versions, date, timezone and site identity. Inventory each registered type by status including trash. Report counts and IDs privately. Avoid copying staff notes or raw imports to Git.
 2. Walk every typed reference in [44](44-vocabulary.md) in both directions. Distinguish absent optional values, wrong type, missing target, trashed target, inaccessible target and a legitimate draft. Check meeting to body, item to meeting, outcome to item and next, edition to items, placement to target and action dependencies. Detect self-links and successor cycles.
 3. Compare scalar and plural references, homepage IDs, selected pages, assigned terms, pending suggestions and the fixed location directory. Flag credit changes and links to expired asks separately from broken references.
@@ -75,3 +77,13 @@ The merge at f86c301 preserved all files from 22bb729. A01–A16 remain open. Hi
 - A12–A15 remain candidates. A call probe, a registration, a test mention and a public execution are four distinct kinds of evidence. A16 remains intentionally internal.
 - A04 already logs partial rollback after each successful trash operation. Test the gap between a successful mutation and the next durable log write. Undo does not remove terms created by the batch.
 - A06 concerns staff list sorting and labels. The desk sidebar takes its four IDs from shared scope.
+
+
+## G1 continuation dispositions (PR #8 · 9aa3667)
+
+A01 candidate excludes starter from clean packages and rejects hosts before lock access. A24 matched host and preview toggle behavior passed the staged transition. A25 demo visibility is deliberately permitted on matching approved staging hosts per user clarification; markers on other hosts are suppressed across source query, direct REST and embed paths. Closed-body link/form projections now use readable history rather than active links. See [51](51-g1-publication-containment.md) for exact passes and residual checks. A01, A24 and A25 are **not signed off as a complete G1 gate**; retain all other finding dispositions. No Phase 2.5 work.
+
+
+### G1 residual ledger · December 28 continuation
+
+[51](51-g1-publication-containment.md#outstanding-g1-evidence-in-execution-order) breaks A01, A24 and A25 into reproducible hosted role, ownership, final preview/host, protected/closure, cache and provider cases. No additional finding is closed. Phase 2.5 preparatory work starts separately at the user's direction; runtime activation and release remain gated. All A02–A23, A26–A28 dispositions carry forward unchanged.

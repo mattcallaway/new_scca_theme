@@ -169,3 +169,8 @@ Highest uncertainty lies in official feed coverage, reconciliation and the build
 - WordPress [global styles and settings](https://developer.wordpress.org/themes/core-concepts/global-settings-and-styles/), [portable content types](https://developer.wordpress.org/plugins/post-types/registering-custom-post-types/) and [WP-Cron behavior](https://developer.wordpress.org/plugins/cron/)
 - Bonterra [Online Actions form types](https://community.bonterratech.com/online-actions-20/how-do-i-create-an-online-actions-form-274?fid=20&tid=274) and [form sharing](https://community.bonterratech.com/online-actions-20/how-do-i-use-the-online-action-forms-dashboard-827)
 - [ACF relationship field](https://www.advancedcustomfields.com/resources/relationship/), [The Events Calendar](https://wordpress.org/plugins/the-events-calendar/), [Action Scheduler](https://actionscheduler.org/) and [Redirection](https://wordpress.org/plugins/redirection/)
+
+
+## G1 containment follow-up
+
+The clean Core candidate excludes the starter writer. [Publication containment](51-g1-publication-containment.md) adds a WordPress-level read guard for stored synthetic provenance markers on denied or mismatched hosts, direct REST and embed checks, early closed-content/excerpt filtering, and desk permission checks before lock entry. Generated Lorem ipsum remains a theme-only preview controlled by the Homepage switch. Approved gomadr.com test fixtures may appear publicly as clearly labeled synthetic data. No new Weekly JSON fields or Phase 2.5 features are introduced.

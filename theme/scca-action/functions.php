@@ -60,14 +60,17 @@ function sca_directory(){
     }
 }
 function sca_preview_content(){
+    if (!function_exists('wp_get_environment_type') || !function_exists('scca_placeholder') || !scca_placeholder()) return false;
+    $home=strtolower((string)wp_parse_url(home_url('/'),PHP_URL_HOST));
+    $site=strtolower((string)wp_parse_url(site_url('/'),PHP_URL_HOST));
+    if ($home==='' || $home!==$site || preg_match('/(?:^|\.)scconservationaction\.org\.?$/D',$home)) return false;
+    $test_environment=in_array(wp_get_environment_type(),['local','development','staging'],true);
     $marker=__DIR__.'/staging-preview.php';
     if(is_file($marker)){
         $host=require $marker;
-        return $host && $host===wp_parse_url(home_url('/'),PHP_URL_HOST);
+        return $host===$home && ($test_environment || (function_exists('scca_desk_demo_allowed') && scca_desk_demo_allowed()));
     }
-    return function_exists('wp_get_environment_type') &&
-        in_array(wp_get_environment_type(),['local','development','staging'],true) &&
-        function_exists('scca_placeholder') && scca_placeholder();
+    return $test_environment;
 }
 function sca_lorem(){
     if(sca_preview_content()) echo '<p class="placeholder"><small>Placeholder</small> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>';
@@ -134,7 +137,8 @@ add_action('wp',function(){
 
 function sca_local_page_url($path){
     $page=get_page_by_path($path);
-    return $page && $page->post_status==='publish' && !$page->post_password ? get_permalink($page) : '';
+    return $page && $page->post_status==='publish' && !$page->post_password
+        && (!function_exists('scca_test_only') || !scca_test_only($page->ID)) ? get_permalink($page) : '';
 }
 
 // The legacy widget lists an entire calendar week, including elapsed days.

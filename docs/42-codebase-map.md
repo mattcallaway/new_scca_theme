@@ -83,3 +83,8 @@ Use a disposable WordPress installation for mutation checks. Read setup requirem
 5. Carry the following instruction into **every** subsequent handoff, replacement README and agent brief. Repair links relative to the new file. A handoff missing this instruction is incomplete.
 
 > Read the technical map and documents 42–48 before planning or changing code. Use the established vocabulary. Document new terms and meanings in the same change, distinguish current behavior from future work, and repeat this instruction in every successor handoff. Record source revision, release pair, wire version, unresolved finding IDs, checks run or skipped, and the next verification step.
+
+
+## G1 follow-up boundary
+
+[publication.php](../plugins/scca-site-core/publication.php) is loaded by Core before selection.php. Its public fixture inventory and early closed-body filters cover WordPress query, direct REST, embed and feed paths not owned by the theme. The existing desk allowlist requires matching hosts; approved staging fixtures remain visible intentionally. The [G1 verification](51-g1-publication-containment.md) and [WordPress runtime test](../tests/check-g1-visibility.php) supplement the earlier code map. Do not publish an unapproved fixture or infer provenance from a reused starter ID.

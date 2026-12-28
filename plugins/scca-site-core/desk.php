@@ -90,7 +90,7 @@ function scca_desk_review($op,$ids) {
 function scca_center() {
     if (!current_user_can('edit_others_posts')) wp_die('Editor access required.');
     $tabs=['meetings'=>'Meetings','preview'=>'Public preview','homepage'=>'Homepage','content'=>'Add & edit content'];
-    if (current_user_can('manage_options')) $tabs['setup']='Staging setup';
+    if (function_exists('scca_import_panel') && current_user_can('manage_options') && scca_desk_demo_allowed()) $tabs['setup']='Staging setup';
     $tab=sanitize_key($_GET['tab']??'meetings');
     if (!isset($tabs[$tab])) $tab='meetings';
     ?>
