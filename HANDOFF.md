@@ -1,5 +1,18 @@
 # Sonoma County Conservation Action | Engineering handoff
 
+## Start here · December 28, 2026 · Phase 2.5 planning
+
+Read [the Phase 2.5 implementation plan](docs/39-phase-2-5-organizing-and-civic-participation.md), [technical map](docs/11-technical-map.md) and [decision register](docs/05-roadmap-and-decisions.md). [The organizing ideas](docs/38-organizing-and-elections-ideas.md) explain the longer-term direction. Phase 3 is undecided. The new examples, fields and checks are proposals. No schema change, deployment, paid service or automatic contact is authorized by these documents.
+
+**Baseline.** Use the head of [draft PR 1](https://github.com/mattcallaway/new_scca_theme/pull/1) on `codex/restored-site-recovery`. Commit [c320228](https://github.com/mattcallaway/new_scca_theme/commit/c32022892ae806dc0ec14bfdc974db1d99bad540) contains the paired 0.4.0-alpha.1 build and [422ebcc](https://github.com/mattcallaway/new_scca_theme/commit/422ebcce93dcbeb0a6d1edcb9309a3bd041d6be5) adds the discussion. Confirm installed versions separately. Ignore older independent upgrade advice below for this pair.
+
+1. When development is authorized, reproduce [the alpha baseline](docs/37-connected-public-experience.md) on a disposable restore. Preserve the original ZIPs, old email links, selected IDs and staff settings. Keep issues #2 through #6 open pending real evidence.
+2. Choose one city and one county body with differing contact rules. Trace one approved agenda item through a formal submission route, verified disposition and follow-up. Build private previews first. No public projection from raw internal posts or partial saves into the structured relationship form.
+3. Extend Meetings, Public preview, Homepage and Add & edit content in place. Check the old workflow and role boundaries before activating any public addition. Keep the existing theme composition and unchanged demo isolation.
+4. Follow the sequence and acceptance matrix in sections 7–9 of the plan. New checks begin NOT TESTED. Log device, evidence and owner. Review two weekly cycles before proposing expansion or a Phase 3 scope.
+
+**Known traps.** Upcoming groups drop history. Use the approved historical item selection for outcomes. An agency inbox may not accept formal comments. Check every purpose separately. A published partner cannot establish project consent. Validate actual production PHP before launch and keep addresses out of the pilot.
+
 **December 27, 2026 · Active branch `codex/restored-site-recovery` · [Draft PR 1](https://github.com/mattcallaway/new_scca_theme/pull/1)**
 
 ## Connected public experience · 0.4.0-alpha.1 · December 27, 2026

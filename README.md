@@ -1,5 +1,13 @@
 # Sonoma County Conservation Action | WordPress redevelopment
 
+## Next review · Phase 2.5 · December 28, 2026
+
+[Organizing and civic participation plan](docs/39-phase-2-5-organizing-and-civic-participation.md) · [Technical map](docs/11-technical-map.md) · [Engineering handoff](HANDOFF.md) · [Original discussion](docs/38-organizing-and-elections-ideas.md)
+
+The proposed pilot connects Meetings to Watch to official participation routes, verified outcomes, coalition opportunities and representative lookup. It keeps the current homepage and adds a small follow-up queue to the existing Command Center. Start with one city, one county body and two weekly cycles. Phase 3 is undecided.
+
+**Planning only.** The current installable pair is still 0.4.0-alpha.1. Use [the staging guide](docs/37-connected-public-experience.md) for downloads, open issues and rollback. No new ZIP or live change accompanies this plan.
+
 **December 27, 2026 · Staging theme and Site Core 0.4.0-alpha.1 · Production unchanged**
 
 ## Connected public experience · 0.4.0-alpha.1 · December 27, 2026

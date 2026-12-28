@@ -1,5 +1,18 @@
 # 05 | Planning roadmap, decision register and acceptance gates
 
+## December 28, 2026 · Phase 2.5 planning decisions
+
+[Detailed pilot, sequence and acceptance matrix](39-phase-2-5-organizing-and-civic-participation.md) · [Technical map](11-technical-map.md)
+
+| Decision | Status | Evidence to revisit |
+| --- | --- | --- |
+| Civic participation before Phase 3 | Plan requested. Phase 3 uncommitted. | Two weekly cycles and explicit scope review |
+| Preserve homepage and Command Center | Design constraint. Retain PHP templates, existing tabs and four marked meetings. | Compare inline follow-up and compact homepage placements with actual staff and residents |
+| Public accountability | Proposed opt-in projection from existing internal outcomes, bodies and approved items | Source review, old-anchor tests and immediate withdrawal checks |
+| Coalition discovery | Proposed separate directory, project credit and opportunity eligibility rules | Partner consent and expired-role rehearsal |
+| Representation | Official handoffs first. No street address collection in pilot. | Coverage, privacy, named owner and boundary tests before any GIS decision |
+| Release | No code or package change. Existing 0.4 alpha and gates #2–#6 remain. | New acceptance results, restored-host regression evidence and rollback rehearsal |
+
 ## Connected public experience · 0.4.0-alpha.1 · December 27, 2026
 
 [Install, test results, open issues and remaining plan](37-connected-public-experience.md) · [Site Core ZIP](../dist/scca-site-core-0.4.0-alpha.1.zip) · [gomadr.com theme ZIP](../dist/scca-action-gomadr-0.4.0-alpha.1.zip)

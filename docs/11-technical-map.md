@@ -1,8 +1,25 @@
 # 11 | Technical map for the SCCA organizing hub
 
+## Current implementation and Phase 2.5 · December 28, 2026
+
+[Alpha release evidence](37-connected-public-experience.md) · [Phase 2.5 plan and examples](39-phase-2-5-organizing-and-civic-participation.md) · [Earlier discussion](38-organizing-and-elections-ideas.md)
+
+**Installed architecture to verify against staging.** The paired 0.4.0-alpha.1 source uses a PHP-template theme with theme.json and a portable Site Core plugin. The original block-theme direction below is historical. Preserve this actual boundary during the pilot. The active workflow uses staff-reviewed Weekly JSON. Automated collection and new provider integrations remain proposals.
+
+| Capability | SCCA Action theme | Site Core additions proposed | Existing WordPress or external service |
+| --- | --- | --- | --- |
+| Authority and contacts | One meeting link, detail instructions, copyable links | Reviewed projection of internal body, purpose-specific overrides, expiry and verification | Public agency sources and official comment channels |
+| Outcomes | Two compact results below meetings, old anchor and scoped hub status | Existing internal outcome plus decision date, motion, review, supersession, recap and closure | Editorial verification of minutes, recording or official action summary |
+| Staff follow-up | No admin ownership | Extend desk.php and selection.php with inline tasks, same-scope preview and safe review handlers | Existing roles, edit screens and nonces |
+| Partner discovery | Accessible results, filters, opportunities and scoped returns | Approved service area, project attribution and eligible action or event relationships | Original profiles and reviewed external signups |
+| Representation and elections | Manual directory and dated guide links | Future seat, term and cycle relationships after pilot | Official lookups first. GIS, geocoding and address processing deferred |
+| Delivery and assurance | Guard new render calls and preserve links without scripts | Additive opt-in metadata, request-level batching and separate feature switches | Existing caches, test harness and staging rollback |
+
+**Dependency order.** Snapshot the paired build, test review rules and one complete decision, then extend the current public and staff surfaces. Add coalition discovery and official lookups once that journey is reliable. No new required plugin, account system, address database, supporter synchronization or cron dependency. Validate existing runtime and provider gates in [the release log](37-connected-public-experience.md#remaining-plan-and-release-gates).
+
 December 27, 2026. Planning recommendation for review. No purchases, plugin changes or implementation are implied. This map refines [architecture](04-technical-architecture.md) using [migration findings](08-backup-audit-and-meeting-renewal.md), the [Command Center](09-wordpress-command-center.md) and [mobile requirements](10-mobile-first.md).
 
-## Recommended stack
+## Original recommended stack · December 27 planning baseline
 
 Build a custom WordPress block theme and a single portable plugin called **SCCA Site Core**. Give the plugin separate modules with independent tests and an import pause switch. Keep one staff workspace. Use WordPress for ordinary publishing and EveryAction for supporter transactions. Start with no required new paid plugin. Existing subscriptions, development, hosting and support still carry costs.
 
@@ -84,7 +101,7 @@ Provide copyable public links and approved text for staff initially. Keep email 
 
 Let staff select a verified destination by meaningful name, owner and purpose. Support hosted links first, then approved embed patterns. A binding holds no submissions. Keep action availability independent of the broader issue. Validate destination, deadline and recipient, provide a pause control, and close stale calls to action wherever they appear. Distinguish SCCA attendance pledges from official public comment and registration.
 
-## One workflow across the stack
+## Earlier proposed automation workflow across the stack
 
 A council agenda arrives. A scheduled worker fetches it and Site Core matches the meeting. An organizer uses WordPress admin on a phone to correct a time, select an agenda item and attach an approved action. Site Core keeps the correction and publishes linked references after review. The block theme displays the item near the top of the homepage. EveryAction handles the advocacy form. When the deadline passes, Site Core removes the action while the issue and meeting remain available.
 
