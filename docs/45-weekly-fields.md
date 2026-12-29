@@ -1,6 +1,6 @@
 # 45 | Weekly JSON field dictionary
 
-**Canonical baseline:** [00-canonical-baseline.md](00-canonical-baseline.md) · [Audit home](42-codebase-map.md) · [Data dictionary](44-vocabulary.md) · [Weekly schema](../plugins/scca-site-core/companion.schema.json) · [Reader](../plugins/scca-site-core/companion.php) · [Write mapping](../plugins/scca-site-core/companion-store.php)
+**Canonical baseline:** [00-canonical-baseline.md](00-canonical-baseline.md) · **Playbook:** [30-edition-import.md](30-edition-import.md) · [Audit home](42-codebase-map.md) · [Data dictionary](44-vocabulary.md) · [Weekly schema](../plugins/scca-site-core/companion.schema.json) · [Reader](../plugins/scca-site-core/companion.php) · [Write mapping](../plugins/scca-site-core/companion-store.php)
 
 **Current 0.1.0-draft only.** Enumerated from the committed schema. Required means required inside its containing object when present. Optional does not imply nullable. Brackets denote list members. Literal enum and constant values are exact. The parser also checks cross-references and dates. The [future triage fields](41-phase-2-5-priority-deadlines-and-discovery.md) are not accepted.
 
