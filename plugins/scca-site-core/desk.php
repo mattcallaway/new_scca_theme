@@ -262,3 +262,65 @@ add_filter('handle_bulk_actions-edit-scca_meeting',function($url,$action,$ids){
     $key=substr($action,5);
     return strpos($action,'scca_')===0 && isset(scca_desk_actions()[$key])?scca_desk_url(['op'=>$key,'ids'=>implode(',',wp_parse_id_list($ids))]):$url;
 },10,3);
+
+function scca_dashboard_widget() {
+    if (!current_user_can('edit_others_posts')) return;
+    $today=scca_clock()->format('Y-m-d');
+    [$meetings,$items]=scca_desk_records();
+    $active=$review=$paused=0;
+    foreach ($meetings as $m) {
+        $d=scca_info($m->ID,'date');
+        $past=$d && $d<$today;
+        if (scca_open($m->ID) && !$past) $active++;
+        elseif (scca_info($m->ID,'paused')) $paused++;
+        $st=scca_desk_counts($m,$items[$m->ID]??[]);
+        if (!$past && ($m->post_status==='draft' || $st['awaiting'] || $st['tags'])) $review++;
+    }
+    $watched=count(scca_scope([])['watched']??[]);
+    $campaigns=function_exists('scca_campaigns_config')?count(array_filter(scca_campaigns_config()['featured'],function($id){return get_post_type($id)==='scca_issue' && scca_open($id);})):0;
+    if (!$campaigns) $campaigns=count(scca_records('scca_issue'));
+    $partners=function_exists('scca_coalitions_list')?count(scca_coalitions_list(false)):0;
+    $last_batch=get_posts(['post_type'=>'scca_mtw_batch','post_status'=>'private','posts_per_page'=>1,'orderby'=>'date','order'=>'DESC','no_found_rows'=>true]);
+    $cfg=scca_config();
+
+    echo '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px">';
+    $cards=[
+        ['Active meetings',$active,scca_desk_url(['view'=>'active'])],
+        ['On homepage',min(4,$watched).' / 4',scca_desk_url(['view'=>'home'])],
+        ['Needs review',$review,scca_desk_url(['view'=>'review'])],
+        ['Active campaigns',$campaigns,scca_desk_url(['tab'=>'campaigns'])],
+        ['Coalition partners',$partners,scca_desk_url(['tab'=>'coalitions'])],
+        ['Paused meetings',$paused,scca_desk_url(['view'=>'paused'])],
+    ];
+    foreach ($cards as $c) {
+        printf('<a href="%s" style="display:block;padding:10px 12px;border:1px solid #dcdcde;border-radius:4px;text-decoration:none;background:#f6f7f7"><span style="display:block;font-size:12px;color:#50575e">%s</span><strong style="font-size:20px;color:#134e39">%s</strong></a>',
+            esc_url($c[2]),esc_html($c[0]),esc_html((string)$c[1]));
+    }
+    echo '</div>';
+
+    if ($last_batch) {
+        $b=$last_batch[0];
+        $log=get_post_meta($b->ID,'_scca_log',true);
+        $state=is_array($log)?($log['state']??'recorded'):'recorded';
+        printf('<p style="margin:6px 0"><strong>Last Weekly JSON:</strong> <a href="%s">%s</a> (%s · %s)</p>',
+            esc_url(admin_url('admin.php?page=scca-weekly&batch='.$b->ID)),
+            esc_html($b->post_title),esc_html($state),esc_html(get_the_date('M j, Y',$b)));
+    }
+
+    $alerts=[];
+    if (empty($cfg['donate'])) $alerts[]='<a href="'.esc_url(scca_desk_url(['tab'=>'homepage'])).'">Add Donate URL</a>';
+    if (!empty($cfg['lorem'])) $alerts[]='<a href="'.esc_url(scca_desk_url(['tab'=>'homepage'])).'">Lorem ipsum placeholders are ON</a>';
+    if ($alerts) echo '<p style="margin:8px 0;padding:8px 10px;background:#fcf9e8;border-left:3px solid #dba617"><strong>Site checks:</strong> '.implode(' · ',$alerts).'</p>';
+
+    echo '<p style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0">';
+    printf('<a class="button button-primary" href="%s">Open Command Center →</a>',esc_url(scca_desk_url()));
+    printf('<a class="button" href="%s">Import Weekly JSON</a>',esc_url(admin_url('admin.php?page=scca-weekly')));
+    printf('<a class="button" href="%s">Campaigns</a>',esc_url(scca_desk_url(['tab'=>'campaigns'])));
+    printf('<a class="button" href="%s">Coalitions</a>',esc_url(scca_desk_url(['tab'=>'coalitions'])));
+    echo '</p>';
+}
+add_action('wp_dashboard_setup',function(){
+    if (current_user_can('edit_others_posts')) {
+        wp_add_dashboard_widget('scca_command_center_summary','SCCA Command Center','scca_dashboard_widget');
+    }
+});

@@ -2,7 +2,7 @@
 
 [Audit home](42-codebase-map.md) · [Fields and flags](44-vocabulary.md) · [Findings](46-audit-findings.md)
 
-Rechecked on merged `main` (December 29, 2026). The index covers all **149** named PHP functions across `plugins/scca-site-core/` and `theme/scca-action/` (including `publication.php`, `campaigns.php`, `coalitions.php`, and `scca_activity_bust()`), plus hook/registration sites and test suites. See [integration contracts](48-integration-contracts.md) for control flow and [46-audit-findings.md](46-audit-findings.md) for all 28 dispositions. Core means `plugins/scca-site-core` and Theme means `theme/scca-action`. Links point to definitions.
+Rechecked on merged `main` (December 29, 2026). The index covers all **150** named PHP functions across `plugins/scca-site-core/` and `theme/scca-action/` (including `publication.php`, `campaigns.php`, `coalitions.php`, and `scca_activity_bust()`), plus hook/registration sites and test suites. See [integration contracts](48-integration-contracts.md) for control flow and [46-audit-findings.md](46-audit-findings.md) for all 28 dispositions. Core means `plugins/scca-site-core` and Theme means `theme/scca-action`. Links point to definitions.
 
 ## plugins/scca-site-core/activity-admin.php
 
@@ -126,6 +126,7 @@ Rechecked on merged `main` (December 29, 2026). The index covers all **149** nam
 | [L37](../plugins/scca-site-core/desk.php#L37) `function scca_desk_review($op,$ids)` | Render proposed desk changes and confirmation | [Core/desk.php L118](../plugins/scca-site-core/desk.php#L118) | 0 |
 | [L90](../plugins/scca-site-core/desk.php#L90) `function scca_center()` | Dispatch tabs and desk review | [Core/admin.php L4](../plugins/scca-site-core/admin.php#L4) | 0 |
 | [L123](../plugins/scca-site-core/desk.php#L123) `function scca_desk_list()` | Filter, count, sort and paginate meetings | [Core/desk.php L119](../plugins/scca-site-core/desk.php#L119) | 0 |
+| [L264](../plugins/scca-site-core/desk.php#L264) `function scca_dashboard_widget()` | Render read-only SCCA Command Center summary widget on the main WordPress Dashboard | [Core/desk.php L316](../plugins/scca-site-core/desk.php#L316) | 0 |
 
 ## plugins/scca-site-core/display.php
 
