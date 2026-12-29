@@ -20,7 +20,7 @@ function sca_hub_selection(){
 add_filter('pre_get_document_title',function($title){
     if (!is_front_page() || !function_exists('scca_scope') || (!sca_hub_request() && !isset($_GET['scca_place']) && !isset($_GET['scca_topic']))) return $title;
     $s=sca_hub_selection();
-    return esc_html((!$s['valid']?'Selection unavailable':($s['label']?:'Local activity')).' | '.get_bloginfo('name'));
+    return (!$s['valid']?'Selection unavailable':($s['label']?:'Local activity')).' | '.get_bloginfo('name');
 });
 add_action('wp',function(){
     if (!sca_hub_request()) return;
@@ -129,13 +129,6 @@ function sca_hub_result($s){
     }
     echo '</div>';
 }
-function sca_hub_home(){
-    $s=sca_hub_selection();
-    echo '<section id="local-finder" aria-labelledby="local-title"><div class="ey">Organize with SCCA</div><h2 id="local-title">Find local activity</h2>';
-    sca_hub_picker($s);
-    sca_hub_result($s);
-    echo '</section>';
-}
 function sca_hub_full(){
     $s=sca_hub_selection();
     $page=sca_hub_page();
@@ -144,6 +137,18 @@ function sca_hub_full(){
     echo '<h1>'.esc_html(!$s['valid']?'Selection unavailable':($s['label']?:'Across Sonoma County')).'</h1></header>';
     sca_hub_picker($s,true);
     echo '<div class="hub-layout"><div>';
+    if ($s['valid'] && $s['topic']!=='' && function_exists('scca_related_campaigns')) {
+        $rel=scca_related_campaigns(0,$s['topic']);
+        if ($rel) {
+            echo '<section class="campaign-callout related-campaigns"><h2>'.(count($rel)===1?'Related campaign':'Related campaigns').'</h2>';
+            foreach ($rel as $cp) {
+                echo '<p><strong><a href="'.esc_url(get_permalink($cp->ID)).'">'.esc_html($cp->post_title).' →</a></strong>';
+                if ($sum=sca_summary($cp)) echo '<br>'.esc_html($sum);
+                echo '</p>';
+            }
+            echo '</section>';
+        }
+    }
     $all=array_merge($s['alerts'],$s['upcoming'],$s['recent']);
     $total=count($all);
     if ($total) echo '<p>'.intval($total).' published updates · '.count($s['groups']??[]).' upcoming meetings</p>';
@@ -168,7 +173,7 @@ function sca_hub_full(){
     }
     echo '</div><aside><h2>Keep exploring</h2>';
     if ($s['place']) echo '<a href="'.esc_url(scca_activity_url($s['place'])).'">All '.esc_html(scca_jurisdictions()[$s['place']]).' activity</a>';
-    if ($s['topic']) echo '<a href="'.esc_url(scca_activity_url('',$s['topic'])).'">'.esc_html(sca_topic_label($s['topic'],scca_activity_data()['topics'][$s['topic']])).' across the county</a>';
+    if ($s['topic'] && $s['place']) echo '<a href="'.esc_url(scca_activity_url('',$s['topic'])).'">'.esc_html(sca_topic_label($s['topic'],scca_activity_data()['topics'][$s['topic']])).' across the county</a>';
     echo '<a href="'.esc_url(scca_activity_url()).'">All places and issues</a>';
     if ($cal=sca_local_page_url('city-county-board-calendar')) echo '<a href="'.esc_url($cal).'">Full calendar · all issues →</a>';
     if ($join=sca_local_page_url('get-involved')) echo '<a href="'.esc_url($join).'">Volunteer with SCCA →</a>';

@@ -1,6 +1,6 @@
 # 45 | Weekly JSON field dictionary
 
-[Audit home](42-codebase-map.md) · [Data dictionary](44-vocabulary.md) · [Weekly schema](../plugins/scca-site-core/companion.schema.json) · [Reader](../plugins/scca-site-core/companion.php) · [Write mapping](../plugins/scca-site-core/companion-store.php)
+**Canonical baseline:** [00-canonical-baseline.md](00-canonical-baseline.md) · **Playbook:** [30-edition-import.md](30-edition-import.md) · [Audit home](42-codebase-map.md) · [Data dictionary](44-vocabulary.md) · [Weekly schema](../plugins/scca-site-core/companion.schema.json) · [Reader](../plugins/scca-site-core/companion.php) · [Write mapping](../plugins/scca-site-core/companion-store.php)
 
 **Current 0.1.0-draft only.** Enumerated from the committed schema. Required means required inside its containing object when present. Optional does not imply nullable. Brackets denote list members. Literal enum and constant values are exact. The parser also checks cross-references and dates. The [future triage fields](41-phase-2-5-priority-deadlines-and-discovery.md) are not accepted.
 
@@ -195,11 +195,11 @@
 
 ## Parser checks beyond a schema-only review
 
-[Parser and semantic validation](../plugins/scca-site-core/companion.php#L24) · [Preview controls](../plugins/scca-site-core/companion-admin.php#L66) · [Apply and snapshots](../plugins/scca-site-core/companion-store.php#L173)
+[Parser and semantic validation](../plugins/scca-site-core/companion.php#L24) · [Preview controls](../plugins/scca-site-core/companion-admin.php#L66) · [Apply and snapshots](../plugins/scca-site-core/companion-store.php#L189)
 
 - Upload a JSON file up to 1 MiB. Decode depth is 24. Unknown keys fail. The reader validates plain text, URL credentials, HTTPS, real dates and Pacific time round trips in addition to schema constraints. The narrow historical S3 exception is for source-link evidence only.
 - Outside an event fragment, supply a keyed Monday–Sunday edition. A correction requires a nonempty revision. An event fragment must have events and zero meetings and items. Validate counts against actual arrays. The array limits of 30 meetings, 80 items and 15 events still apply even though individual count fields permit larger numbers.
 - References must be unique across groups. A coverage meeting reference must resolve within its jurisdiction. Meeting dates belong to the edition. Validate the primary number plus alternatives against the same parent. An event end must be later than its start.
 - The import form edits title, description, summary, why, points, tags, related issue and action IDs, explicit tag assignment and homepage review where applicable. Suggested tag edits allow up to 25 lowercase hyphenated slugs of at most 64 characters each. These staff choices are separate from the upload.
-- Reconcile selected, reused, held, omitted and created rows by group. Selecting a child without selecting its new parent can omit that child from the work list. Existing matches do not receive refreshed text from this path. Reordering source object properties can change comparison even if the identity key is stable. See A20 and A28.
-- The current format has no numeric priority, minutes, staff task or verified participation deadline contract. [G2](47-phase-2-5-handoff.md) must pass on current fixtures. Only after all gates may a new version be implemented and tested alongside this format.
+- Reconcile selected, reused, held, omitted and created rows by group. Selecting a child without selecting its new parent omits that child and logs it in `$log['skipped']` (`A20`). Existing matches do not receive refreshed text from this path. Source object property order is canonicalized via `scca_mtw_canonical()` before hashing (`A28`).
+- The current format has no numeric priority, minutes, staff task or verified participation deadline contract. [G2](47-phase-2-5-handoff.md) must pass on current fixtures. Per [00-canonical-baseline.md](00-canonical-baseline.md) §1 #6, any new schema version (`0.2.0-draft`) is deferred until **after production cutover**.

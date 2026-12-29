@@ -10,7 +10,7 @@ function scca_import_panel(){
     $count=wp_count_posts('post')->publish;
     ?>
     <section id="scca-import">
-    <h2>Hybrid staging setup · 0.2.1</h2>
+    <h2>Hybrid staging setup · 0.4.0-alpha.1</h2>
     <p>Public site <strong><?php echo esc_html($urls[0]); ?></strong> · WordPress <?php echo esc_html($urls[1]); ?><br>
     Media <?php echo esc_html($urls[2]); ?> · <?php echo $ready?'Writable':'Check upload permissions'; ?></p>
     <?php if(count(array_unique($hosts))>1 || in_array('scconservationaction.org',$hosts,true)): ?>
@@ -18,7 +18,7 @@ function scca_import_panel(){
     <?php endif; ?>
     <p>Published now: <?php echo (int)wp_count_posts('page')->publish; ?> pages, <?php echo (int)$count; ?> posts, <?php echo (int)wp_count_posts('scca_meeting')->publish; ?> meetings.</p>
     <p>After an Updraft restore, review existing pages before adding starter content. You can select them directly in Homepage below. This tool does not migrate backups or rewrite the database.</p>
-    <p>Test sites only. Publishes up to 14 records and 16 images, and turns on public Lorem ipsum on first setup. Save homepage changes first. Keep this tab open while running. Repeat checks preserve existing content.</p>
+    <p>Test sites only. Publishes up to 14 records and 16 images. Public Lorem ipsum stays off by default until enabled in Homepage settings. Save homepage changes first. Keep this tab open while running. Repeat checks preserve existing content.</p>
     <button class="button button-primary" id="scca-start" type="button">Start / recheck import</button>
     <button class="button" id="scca-resume" type="button">Resume</button>
     <button class="button" id="scca-pause" type="button" disabled>Pause</button>
@@ -29,7 +29,7 @@ function scca_import_panel(){
     <noscript>Enable JavaScript to run the importer.</noscript>
     </section>
     <?php
-    wp_enqueue_script('scca-import',plugins_url('import.js',__FILE__),[],'0.2.1',true);
+    wp_enqueue_script('scca-import',plugins_url('import.js',__FILE__),[],'0.4.0-alpha.1',true);
     wp_localize_script('scca-import','sccaImport',['nonce'=>wp_create_nonce('scca_import'),'state'=>$state]);
 }
 function scca_import_image($key,$data){
@@ -96,6 +96,7 @@ function scca_import_entry($key,$entry){
     return $result.' #'.$id;
 }
 function scca_import_step($mode,$run,$cursor){
+    if (!scca_desk_demo_allowed()) throw new RuntimeException('Starter content is unavailable on this site.');
     $state=get_option('scca_job',[]);
     $pack=is_readable(__DIR__.'/starter.json')?json_decode(file_get_contents(__DIR__.'/starter.json'),true):null;
     if(count((array)($pack['images']??[]))!==16 || count((array)($pack['entries']??[]))!==14)
@@ -119,9 +120,8 @@ function scca_import_step($mode,$run,$cursor){
         $state['next']=$keys[$cursor+1]??'';
         if(!$state['next']){
             $c=scca_config();
-            if(empty($c['starter_ready'])){
-                $c['lorem']=true;
-                if(!$state['errors'])$c['starter_ready']=true;
+            if(empty($c['starter_ready']) && !$state['errors']){
+                $c['starter_ready']=true;
                 update_option('scca_config',$c);
             }
         }
@@ -130,6 +130,7 @@ function scca_import_step($mode,$run,$cursor){
     return $state;
 }
 add_action('wp_ajax_scca_import',function(){
+    if (!scca_desk_demo_allowed()) wp_send_json_error('Starter content is unavailable on this site.',403);
     check_ajax_referer('scca_import','nonce');
     foreach(['manage_options','publish_pages','publish_posts','upload_files'] as $cap)
         if(!current_user_can($cap))wp_send_json_error('Administrator with publishing and upload access required.',403);

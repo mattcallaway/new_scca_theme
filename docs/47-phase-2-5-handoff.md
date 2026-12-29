@@ -1,38 +1,38 @@
-# 47 | Phase 2.5 handoff and mandatory stabilization benchmarks
+# 47 | Stabilization handoff and mandatory benchmarks
 
-**STOP · Original Phase 2.5 feature work is blocked.** Resolve the audit first. Start with a recoverable baseline, then isolate staging writes and test public exposure. No new civic directory, contact projection, decision feed, minutes importer, task queue, rating field or writer version until G0–G6 all pass on one candidate. These gates override earlier “start here” instructions.
+**Canonical baseline:** [00-canonical-baseline.md](00-canonical-baseline.md) · **STOP · ALL Phase 2.5 feature work (`docs/38`–`41`, `codex/phase-2-5-pilot`) is deferred until after production cutover.** Resolve the audit and complete G0–G6 + P0 recovery + production cutover first. No new civic directory, contact projection, decision feed, minutes importer, task queue, rating field or writer version (`0.2.0-draft`) before production cutover.
 
-Read [the full 28-finding handoff](../HANDOFF.md#full-audit-record-for-the-next-maintainer), [technical map](11-technical-map.md), [system map](42-codebase-map.md), [function index](43-function-index.md), [vocabulary](44-vocabulary.md), [wire dictionary](45-weekly-fields.md), [evidence](46-audit-findings.md) and [integration contracts](48-integration-contracts.md). Reuse established terms. Document every new term, alias, flag and reader in the same change. Carry this requirement, the gate status and all open IDs into **every subsequent handoff**.
+Read [00-canonical-baseline.md](00-canonical-baseline.md), [the full 28-finding handoff](../HANDOFF.md#full-audit-record-for-the-next-maintainer), [technical map](11-technical-map.md), [system map](42-codebase-map.md), [function index](43-function-index.md), [vocabulary](44-vocabulary.md), [wire dictionary](45-weekly-fields.md), [evidence](46-audit-findings.md), [integration contracts](48-integration-contracts.md), and [independent assessment](49-independent-assessment.md). Reuse established terms and follow the 7 Anti-Drift Check Valves in [AGENTS.md](../AGENTS.md).
 
-Baseline [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) · 0.4.0-alpha.1 pair · 0.1.0-draft input · December 28, 2026. This is a remediation plan. The thresholds below are proposed engineering acceptance criteria adopted for this handoff. They are not measured performance claims.
+Baseline [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) (`main` at `2ed0051`; `reconcile/canonical-baseline` → `feature/dynamic-campaigns` fixes 19/28 findings in code, smoke-verified `5/5` live on `gomadr.com`, and **all 9 PHP test suites including full G2 rehearsal passed locally on disposable WordPress 7.2 + PHP 8.3.38 SQLite**) · 0.4.0-alpha.1 pair · 0.1.0-draft input · December 29, 2026.
 
-[Independent assessment for joint review](49-independent-assessment.md) · Read before G0. Resolve the staging fixture policy before mutation rehearsals. The assessment changes no acceptance thresholds or sign-offs.
+[Independent assessment for joint review](49-independent-assessment.md) · Point-in-time Dec 28 assessment at `d5d6a14` (note: the staging fixture policy is now resolved in [00-canonical-baseline.md](00-canonical-baseline.md) §1 #3).
 
 ## Work order and scorecard
 
 | Gate | Accountable role | Required evidence | Current status |
 | --- | --- | --- | --- |
-| G0 · Freeze and restore | Release maintainer | Baseline, offline checks, verified restore, installed inventory | NOT TESTED on restored host |
-| G1 · Contain publication | Core and release maintainers | A01, A24, A25 and exposure matrix | NEEDS FIX |
-| G2 · Preserve records | Import and desk maintainers | A02–A04, A17–A20, A28 and fault rehearsals | NEEDS FIX |
-| G3 · Reconcile meanings | Editor and Core maintainer | A06–A10, A21–A23, A26 and eligibility matrix | NEEDS FIX |
-| G4 · Remove ambiguity | Theme and Core maintainers | A11–A16, A27 and compatibility decisions | NEEDS FIX |
-| G5 · Bound growth | Performance reviewer | A05 and reproducible measurements | NOT TESTED |
-| G6 · Independent acceptance | Engineering and editorial reviewers | All 28 dispositions, earlier release checks, rollback proof and approvals | NOT TESTED |
+| G0 · Freeze and restore | Release maintainer | Baseline, offline checks, verified restore, installed inventory | NEARLY READY (staging DB restore & ZIPs PASS; final merged inventory + 320 px no-JS recheck pending) |
+| G1 · Contain publication | Core and release maintainers | A01, A24, A25 and exposure matrix | READY FOR SIGN-OFF ON BRANCH (`check-g1-publication` + `check-g1-visibility` 59/59 PASS on WP 7.2/PHP 8.3.38 + live two-state `gomadr.com` PASS) |
+| G2 · Preserve records | Import and desk maintainers | A02–A04, A17–A20, A28 and fault rehearsals | READY FOR SIGN-OFF ON BRANCH (`check-companion` 32/32 + `check-desk` 15/15 + `check-g2-rehearsal` 23/23 PASS on WP 7.2/PHP 8.3.38 including 30m/80i max-scale & real Dec 7 → Dec 7 REVISED) |
+| G3 · Reconcile meanings | Editor and Core maintainer | A06–A10, A21–A23, A26 and eligibility matrix | READY FOR SIGN-OFF ON BRANCH (`check-organizing` 25/25 + `check-activity` 20/20 + `check-connected` 90 intersections PASS; owner approved `A21`–`A23` keep-current-behavior policy dispositions Dec 29, 2026) |
+| G4 · Remove ambiguity | Theme and Core maintainers | A11–A16, A27 and compatibility decisions | READY FOR SIGN-OFF ON BRANCH (`check-home` + `check-connected` + `check-recovery` PASS; `A11`–`A16` & `A27` dispositions recorded) |
+| G5 · Bound growth | Performance reviewer | A05 and reproducible measurements | READY FOR SIGN-OFF ON BRANCH (100/1k/10k SQLite benchmark + `scca_activity_data()` version-busted transient cache: 10k warm p95 `81.4ms` / `2` queries; 1k cold p95 `942.9ms`; 30m/80i apply `6.12s` / undo `14.02s`; all 9/9 PHP suites PASS) |
+| G6 · Independent acceptance | Engineering and editorial reviewers | All 28 dispositions, earlier release checks, rollback proof and approvals | HOLD pending PR merge to `main`, G5/policy dispositions, and remaining pre-cutover editorial/host items |
 
 **Pass rule.** Use PASS, NEEDS FIX or NOT TESTED. Missing proof blocks advancement. Fix confirmed defects and rerun the affected gates. For a suspected orphan or intentional difference, close only with an explicit retain, retire or consolidate decision, source and runtime evidence, owner and regression coverage. Deferral alone cannot close a finding. A changed candidate invalidates affected passes. Rerun the complete release suite on the final pair. Track proposed features separately so passing these gates does not require implementing the features they precede.
 
 ## QA log · December 28, 2026
 
-| Check on f86c301 | Result | Scope |
+| Check | Result | Scope & Revision |
 | --- | --- | --- |
-| GitHub compare from 22bb729 | PASS | One merge commit, zero file differences |
-| Source reference review | PASS | 129 named PHP declarations, 68 hook and registration sites and 105 schema paths with required flags matched. Four helpers have no other reviewed code references and one has three test lines only. |
-| `python3 tests/check-recovery.py` | PASS | Snapshot inventory, URL preview and template checks |
-| `python3 tests/check-release.py dist` | PASS | Current clean plugin and theme ZIP parity |
-| `python3 tests/check-staging.py` | PASS | Offline packaging and host checks. Runtime preview policy still requires G1. |
-| `node --check` on menu.js, activity.js, desk.js and import.js | PASS | Syntax only |
-| PHP lint, WordPress, browser, restored-host and load tests | NOT TESTED | No PHP CLI or disposable WordPress installation here. No claim about active site behavior. |
+| GitHub compare from 22bb729 | PASS | `f86c301`: one merge commit, zero file differences |
+| `python tests/check-recovery.py`, `check-staging.py`, `check-release.py` | PASS | `reconcile/canonical-baseline` (`d9e96de`): clean plugin (`scca-site-core`, starter stripped), clean theme, and `gomadr.com` staging theme ZIPs all verified |
+| `node --check` on menu.js, activity.js, desk.js and import.js | PASS | Syntax verified on `reconcile/canonical-baseline` |
+| **Post-install live smoke on `gomadr.com` (WP 7.2 / PHP 7.4.33)** | **PASS** | `VERIFIED LIVE` (`d9e96de`): Homepage (`200`, `0` console/PHP errors, `0` image 404s — previous 2 thumbnail 404s resolved by `sca_has_photo`), desktop `1440px` & mobile `390px` responsive + menu toggle (`P0-01`), `/?scca_hub=1`, active & past meeting details (zero double-escaped entities), archives, Command Center 4 tabs (`Staging setup` absent, `A06` zero `12:00 am`, `A19` `scca_details_version` present), and `Tools → SCCA visitor preview` all passed. |
+| **Live P0 recovery & staging hygiene on `gomadr.com`** | **MOSTLY PASS** | `VERIFIED LIVE`: `PASS` on `/` (73/73 `200`/`304`, `0` console errors, `AccessiYes` deactivated, footer `Contact Us` → `/contact-us/`), `/?scca_place=santa-rosa` (`4977`–`4979` visible), `/city-county-board-calendar/` (`0` ORB errors, `0` `12:00am` via Snippet ID `6` fix; 0 Jan 2027 events in legacy feed yet), Snippet ID `5` guarded with `mid_revision_table_v1` (missing brace fixed), `/scca-board-staff/` (`4059`, 1 `<h1>`, `0` JS errors), `/campaigns/` (`1006`, 1 `<h1>`, `0` JS errors), `/get-involved/`, `/donate/` (single `at.js`), `/scca-p0-404-check/`. Anchored `//conservationaction.org` & `//www.conservationaction.org` dry-run returned `0` cells in `wp6i_posts`/`wp6i_postmeta` (`/gnd-es/` `1737` is `Draft`). Remaining pre-cutover items: `Donate`/`Join` URLs, `/canvass-hub/` (`4663`) disposition, reCAPTCHA domain on `/contact-us/`, EOL PHP `7.4.33`. |
+| **Disposable WordPress 7.2 + PHP 8.3.38 SQLite full PHP test suite (`feature/dynamic-campaigns`, Dec 29, 2026)** | **PASS (9/9 suites)** | `VERIFIED LOCAL`: `php -l` 40/40 PHP files (`0` errors); `tools/package.py` + `check-release.py` (`PASS`); `check-home.php` (`PASS`); `check-g1-publication.php` (`PASS`); `check-g1-visibility.php` (59/59 `PASS` on clean packaged plugin); `check-organizing.php` (25/25 `PASS`); `check-activity.php` (20/20 `PASS`); `check-desk.php` (15/15 `PASS`); `check-connected.php` (90 homepage intersections `PASS`); `check-companion.php` (32/32 `PASS` on extracted `nov16.json` + synthetic `event_fragment.json`); **`check-g2-rehearsal.php`** (23/23 `PASS`: UTF-8 BOM resilience, same-day regular+special sessions, identical titles across bodies, 3× `A28` shuffled-key replay, `held`/`cancelled` conflicts, `A17` `_scca_requires_meeting` undo guard, `A20` unselected-parent `$log['skipped']`, `A03` live-lock protection & `>300s` stale-lock recovery, `A18` desk parent snapshot check, anonymous denial, `30`m/`80`i max-scale `141` drafts apply in `6.12s` & undo in `14.02s`, and real `Dec 7 Rev 1` → `Dec 7 REVISED` correction adding `5` new items under existing meetings with `5` conflicts preserved and clean reverse rollback). |
+| **G5 `100` / `1,000` / `10,000`-item read benchmark (`tests/check-g5-benchmark.php`, WP 7.2 + PHP 8.3.38 SQLite, Dec 29, 2026)** | **PASS (Warm + 100/1k Cold)** | `VERIFIED LOCAL`: Baseline uncached `scca_activity_data()` p95 was `119.9 ms` (`100` items, `25` queries, `50 MB`), `942.9 ms` (`1,000` items, `25` queries, `62 MB`), and `11,750 ms` (`10,000` items, `25` queries, `196 MB`, `desk_ms` `979.9 ms`). Added version-busted transient cache (`scca_activity_bust()` + generation counter + host-isolated key) and meeting-meta memoization in `activity.php` (`A05`): `10,000`-item warm p95 dropped **144×** to **`81.4 ms`** (`2` SQL queries; `home_ms` `59.95 ms`, `pop_ms` `8.47 ms`, `sparse_ms` `4.29 ms`, peak `244 MB` / `512 MB` = `47.7%`; cold rebuild `9.06s` on 5-year 10k SQLite dataset). All **9/9** PHP test suites re-ran and passed (`0` failures) proving cache invalidation parity. |
 
 ## G0 · Establish a reproducible baseline
 
@@ -96,6 +96,6 @@ Use one evidence row per case. Store private reports outside Git.
 | --- | --- | --- | --- | --- | --- |
 | G0 restore | Pending | Unassigned | Compare private snapshot | No restored-host evidence yet | NOT TESTED |
 
-## Future work after sign-off
+## Future work after production cutover
 
-Return to [39](39-phase-2-5-organizing-and-civic-participation.md) for the original limited city and county pilot. Revalidate the baseline, then use [40](40-phase-2-5-agenda-minutes-notes-and-decisions.md) for identity and evidence before public decisions, and [41](41-phase-2-5-priority-deadlines-and-discovery.md) for the separately versioned triage proposal. Retain their original acceptance matrices. No production deployment or Phase 3 decision follows automatically.
+Per [00-canonical-baseline.md](00-canonical-baseline.md) §1 (#6, #7a), **only after G0–G6 sign-off AND production cutover** may the team revisit [39](39-phase-2-5-organizing-and-civic-participation.md), [40](40-phase-2-5-agenda-minutes-notes-and-decisions.md), or [41](41-phase-2-5-priority-deadlines-and-discovery.md) (and the parked `codex/phase-2-5-pilot` branch). No production deployment or Phase 3 decision follows automatically.

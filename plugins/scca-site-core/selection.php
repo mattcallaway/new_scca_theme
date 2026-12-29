@@ -3,8 +3,7 @@
 defined('ABSPATH') || exit;
 
 function scca_test_only($id) {
-    return (scca_info($id,'sample') || strpos(scca_info($id,'org_source_key'),'scca-demo:')===0)
-        && !scca_desk_demo_allowed();
+    return $id && !scca_desk_demo_allowed() && in_array((int)$id,scca_fixture_ids(),true);
 }
 
 function scca_selection_input() {
@@ -40,7 +39,7 @@ function scca_scope($input) {
             foreach (array_filter(array_map('absint',$links)) as $ref) {
                 if (get_post_type($ref)==='scca_partner' && scca_open($ref) && !scca_info($ref,'sample')) {
                     $s['partners'][$ref]=get_post($ref);
-                    $s['partner_work'][$ref]=$row;
+                    if (!isset($s['partner_work'][$ref])) $s['partner_work'][$ref]=$row;
                 }
             }
         }
@@ -145,7 +144,8 @@ function scca_meeting_page($id,$body) {
     }
     if ($active && !$demo && ($cta=scca_destination($id,$s))) echo '<p><a class="scca-button" href="'.esc_url($cta[0]).'">'.esc_html($cta[1]).'</a></p>';
     // A closed occurrence keeps readable history without old forms or active links.
-    return ob_get_clean().($s['filtered']?'':($active && !$demo?$body:wpautop(esc_html(wp_strip_all_tags($body)))));
+    $closed_body=function_exists('scca_closed_projection') && scca_closed_projection(get_post($id))?$body:esc_html(wp_strip_all_tags($body));
+    return ob_get_clean().($s['filtered']?'':($active && !$demo?$body:wpautop($closed_body)));
 }
 
 function scca_preview_scope() {

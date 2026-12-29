@@ -1,6 +1,6 @@
 # 44 | SCCA vocabulary, records and controls
 
-**Rechecked on main f86c301 · December 28, 2026.** [Audit home](42-codebase-map.md) · [Functions](43-function-index.md) · [Wire contract](45-weekly-fields.md) · [Conflicts](46-audit-findings.md)
+**Canonical baseline:** [00-canonical-baseline.md](00-canonical-baseline.md) · **Updated on `reconcile/canonical-baseline` · December 28, 2026.** [Audit home](42-codebase-map.md) · [Functions](43-function-index.md) · [Wire contract](45-weekly-fields.md) · [Conflicts](46-audit-findings.md)
 
 Use the first column as the preferred wording for new handoffs, issue descriptions, tests and staff help. Existing keys stay intact until a reviewed migration. “Future” reserves a concept without creating a working field.
 
@@ -18,20 +18,20 @@ Use the first column as the preferred wording for new handoffs, issue descriptio
 | Action | `scca_action` | Public ask. “Alert” means an eligible action in discovery. “Take Action” is the label. A destination link alone is not an action record. |
 | Event | `scca_event` | Attendance opportunity distinct from a government meeting. |
 | Partner | `scca_partner` | Public organization. “Coalitions” is the collection label. Project credit requires its own review. |
-| Weekly edition | `scca_edition` | Internal editorial selection for a week. Never use this as the identity of the meeting or its agenda. |
+| Working Edition | `scca_edition` | Internal non-public staff working list for a week (not a frozen public email snapshot). Never use this as the identity of the meeting or its agenda. |
 | Placement | `scca_placement` | Internal proposed promotion record. The current homepage reads settings and meeting marks independently. |
 | Outcome | `scca_outcome` | Internal result tied to an item. Reviewed public decisions, individual motions and evidence revisions are future work. |
 | Import batch | `scca_mtw_batch` | Private operational journal. Several attempts may concern the same edition. |
 | Selection | `scca_activity_selection()` | Validated place and issue selection plus ranked result lanes. |
 | Scope | `scca_scope()` | Selection enriched with meeting groups, partners and marked order. Input file `scope` separately means document kind. |
-| Activity hub | `scca_hub=1` | Paged public result view. Activity hubs in admin is a second, older item approval surface. |
+| Activity hub | `scca_hub=1` | Paged public result view. Activity hubs in admin is a second, older Show-in-Hubs toggle surface. |
 | Published | WordPress `publish` | Publication status of one record. It does not imply eligibility, approval or placement. |
 | Active | `scca_open()` | Public type passes current date, status, protection, pause and dependency checks. Historical discovery is a separate test. |
-| Approved item | `_scca_public_item` | Explicit permission to surface an otherwise eligible internal agenda summary. |
+| Show in Hubs | `_scca_public_item` | Explicit permission to surface an otherwise eligible internal agenda summary in Activity Hubs. Do not call this "Approve". |
 | Marked meeting | `_scca_watch` | A candidate for the first four chronological slots. Avoid calling this “scheduled” or “published”. |
-| Featured priority | `scca_config.lead` | Regional editorial feature. Different from an import review request or the proposed 1–3 importance scale. |
-| Homepage review flag | `_scca_mtw_priority` | String `review` written from the import checkbox. It does not rank, publish or mark a record. |
-| Organizing priority | Future `triage.priority` | Proposed 1–3 importance rating in document 41. Never reinterpret the checkbox value 1 as an importance rating. |
+| Homepage Lead | `scca_config.lead` | Regional editorial feature on the homepage. Do not call this "Priority". |
+| Review Flag | `_scca_mtw_priority` | String `review` written from the import checkbox. It does not rank, publish or mark a record. Do not call this "Priority". |
+| Organizing priority | Deferred (Phase 2.5, doc 41) | Proposed 1–3 importance rating (deferred until after production cutover). Never reinterpret the checkbox value 1 as an importance rating. |
 
 ## Records, fields and sources of truth
 
@@ -53,7 +53,7 @@ Every key below is shown in full. `scca_info($id,$key)` prepends `_scca_` and ca
 | `_scca_source` | Meeting agenda URL | Official source link. Different from provenance and child source. |
 | `_scca_issue`, `_scca_action`, `_scca_partner` | One related public record ID of each kind, except its own type | Legacy related links and CTA fallback. Do not silently mirror to plural fields. |
 | `_scca_requires_meeting` | Optional action dependency, one meeting ID | Invalid, closed or demo parent blocks dependent action. A mere link from the item does not create this binding. |
-| `_scca_public_partners` | Public partner credit on issues, actions and items | Permission separate from item approval and organization publication |
+| `_scca_public_partners` | Public partner credit on issues, actions and items | Permission separate from Show in Hubs and organization publication |
 | `_scca_public_item` | Internal item permission | Written by desk or hub approvals. Needs parent and child eligibility too. |
 | `_scca_url`, `_scca_label` | Public URL and link text on organizing records or page/post link box | Direct link wins when eligible. HTTPS syntax does not certify a provider. |
 | `_scca_end` | Last active Pacific day, inclusive | Required on actions. Optional on other public types. No exact comment cutoff is implemented. |
@@ -61,6 +61,9 @@ Every key below is shown in full. `scca_info($id,$key)` prepends `_scca_` and ca
 | `_scca_note` | Private staff annotation | Keep separate from public why and item draft points. |
 | `_scca_credit`, `_scca_original` | Page/post headline attribution and legacy news target | Credit has no identified current front-page reader. Original participates in archive exclusion. |
 | `_scca_sample` | Legacy sample marker | Title, visibility and cleanup logic. Different from recognized synthetic weekly keys. |
+| `_scca_issue_links` | Per-issue curated external links (`scca_issue`) | Up to 8 sanitized `{label, url, note}` HTTPS rows merged with links assigned to that campaign in Command Center. Rendered at the bottom of each campaign section on `/campaigns/` and on `single-scca_issue.php`. |
+| `_scca_campaign_layout` | Per-campaign page modules, limits & callout (`scca_issue`) | `{order: string[], limits: Record<string, 0..10>, callout: string}` controlling which modular sections appear, their order, and per-section display limit (`0` = All, or `1`–`10`) on `single-scca_issue.php`. |
+| `_scca_campaign_timeline` | Per-campaign timeline milestones (`scca_issue`) | Up to 10 `{date, title, note, url}` rows displayed alongside live verified `scca_outcome` results in `Timeline & recent results`. |
 
 ### Structured post metadata
 
@@ -94,7 +97,7 @@ Each suffix below expands to `_scca_org_<suffix>`. References are local post IDs
 | --- | --- |
 | WordPress publication | `draft`, `pending`, `future`, `private` and `publish` appear in editorial reads. `trash` participates in removal. A password suppresses public eligibility. WordPress scheduled publication differs from meeting schedule. |
 | Meeting schedule | `pending` unconfirmed, `scheduled` confirmed, `changed` requires recheck, `cancelled` cancelled, `held` completed. Blank legacy status passes the schedule gate. Historical discovery permits held or pending only for elapsed dates with other gates satisfied. |
-| Desk tabs | `meetings` default, `preview` read-only visitor diagnostics, `homepage` settings, `content` shortcuts, `setup` administrator starter |
+| Desk tabs | `meetings` default, `preview` read-only visitor diagnostics, `homepage` settings, `campaigns` Dynamic Campaigns Hub & per-campaign customizer, `coalitions` Coalitions partner manager, `content` shortcuts, `setup` staging-only administrator starter |
 | Desk views | `all`, `review`, `active`, `paused`, `home`, `past`, `demo`. Sets overlap. Home count includes eligible overflow beyond four. |
 | Meeting operations | `activate` publishes, schedules and clears pause. `resume` clears pause where allowed. `pause` suppresses. `show` and `hide` only change watch. |
 | Item operations | `tags` adds reviewed suggestions. `approve` publishes and sets public_item. `withdraw` clears public_item while keeping underlying content. |
@@ -114,16 +117,17 @@ Each suffix below expands to `_scca_org_<suffix>`. References are local post IDs
 | `scca_config` | Option with lead ID, from, until, intro, donate, join, order, lorem, starter_ready, slots and labels. Empty dates permit open ends. The four order entries must be a permutation of action, issue, event, partner. |
 | `scca_config.slots` | action, organize, history, board, land, news and contact. Post IDs selected through the hybrid controls. |
 | `scca_config.labels` | eyebrow, action, organize, decisions, news, history, calendar, more and name. See findings for unused labels. |
+| `scca_campaigns`, `scca_coalitions` | Options for Dynamic Campaigns (`intro`, ordered `featured`, campaign-assignable `external`, `show_archive`) and Coalitions page (`intro`, `show_archive`). |
 | `scca_previous`, `scca_samples`, `scca_location_keys` | Previous settings snapshot, old sample IDs, seeded location keys |
 | `scca_job`, `scca_starter_ids`, `scca_starter_media` | Job run, total, log, errors and next key, plus entry and image ID maps. Starter is independent of Weekly JSON. |
-| `scca_import_lock`, `scca_mtw_busy` | Starter option lock with 180-second stale check and shared weekly/desk operation lock with finally cleanup. Different recovery behavior. |
+| `scca_import_lock`, `scca_mtw_busy` | Starter option lock with 180-second stale check and shared weekly/desk operation lock with 300-second stale-lock recovery plus finally cleanup. |
 | `scca_mtw_{user}_{token}`, `scca_mtw_notice_{user}`, `scca_org_error_{user}_{id}` | Hour-long preview and short-lived per-user notices for import and structured saves. Never copy tokens into reports. |
 
 ### Request and rendering contracts
 
 - Public GET keys are `scca_hub=1`, `scca_place`, `scca_topic`, `scca_slice`, `scca_past=1` and legacy `scca_panel=activity`. Missing selection dimensions mean all. Invalid arrays, repeated or unknown filter values fail closed in the current scope path. `#agenda-<item ID>` links to approved content within the parent. `#local-finder` and `#meetings` are in-page destinations.
-- Admin page slugs include `scca`, `scca-weekly`, `scca-hubs` and staging `scca-visitor`. Desk requests use `tab`, `view`, `q`, `pg`, `record`, `op` and `ids`. Confirmation submits reviewed selection and signature. Setup uses AJAX run, mode and cursor. `scca_trace` is diagnostic only.
-- Transport action names are `scca_settings`, `scca_weekly`, `scca_desk` and `scca_review_hubs` under admin-post plus `scca_import` under authenticated AJAX. Post editor inputs include `scca_values`, `scca_token`, `hybrid_links`, `scca_link_token`, `scca_org`, `scca_org_complete`, `scca_org_version`, `scca_org_nonce`, `scca_public_credit` and `scca_credit_nonce`. Nonces are request checks, not publication flags.
+- Admin page slugs include `scca`, `scca-weekly`, `scca-hubs` and staging `scca-visitor`. Desk requests use `tab`, `campaign`, `view`, `q`, `pg`, `record`, `op` and `ids`. Confirmation submits reviewed selection and signature. Setup uses AJAX run, mode and cursor. `scca_trace` is diagnostic only.
+- Transport action names are `scca_settings`, `scca_campaigns_save`, `scca_campaign_page_save`, `scca_weekly`, `scca_desk` and `scca_review_hubs` under admin-post plus `scca_import` under authenticated AJAX. Post editor inputs include `scca_values`, `scca_token`, `scca_details_version`, `hybrid_links`, `scca_link_token`, `scca_links_version`, `scca_org`, `scca_org_complete`, `scca_org_version`, `scca_org_nonce`, `scca_public_credit`, `scca_credit_nonce`, `scca_credit_version`, `scca_issue_links`, `scca_issue_links_nonce`, `scca_issue_links_version`, `scca_campaigns_version`, and `scca_campaign_page_version`. Nonces are request checks, not publication flags.
 - Activity rows carry `id`, `kind`, `title`, `date`, `sort`, `places`, `tags`, `text`, `why`, `body`, `number`, `source` and `parent`. The public row body is a meeting label, not an internal body post. Parent is a local ID. The selection returns `place`, `topic`, `valid`, `label`, `alerts`, `upcoming` and `recent`. Scope adds `filtered`, `by_type`, `groups`, `watched`, `partners` and `partner_work`.
 - Public “deadline” today means an inclusive date on an eligible record. Future internal `review_by`, `act_by` and evidence-based `deadlines` remain distinct. See [document 41](41-phase-2-5-priority-deadlines-and-discovery.md).
 
@@ -145,12 +149,12 @@ Each suffix below expands to `_scca_org_<suffix>`. References are local post IDs
 | `run`, `cursor`, `next` | Starter run identifier, expected number of attempted steps and next entry key. Errors are logged separately from progress. |
 | `desk_when`, `desk_state`, `desk_items` | Meeting post-list columns for Pacific date, visibility and agenda items. These are derived labels. |
 | `rows`, `skip`, `op`, `today` | Desk plan including row operations and excluded IDs with reasons. Each change contains `meta`, `tags`, `status`, `hash` and a parent snapshot where applicable. |
-| `created`, `trashed`, `counts`, `matches`, `revision`, `notes`, `state` | Private batch log. Created maps IDs to snapshots. Trashed tracks rollback. Counts describe the submission and matches describe planning outcomes. Neither counts successfully published records. |
+| `created`, `skipped`, `trashed`, `counts`, `matches`, `revision`, `notes`, `state` | Private batch log. Created maps IDs to snapshots. Skipped logs items omitted when their new parent meeting was unchecked. Trashed tracks rollback. Counts describe the submission and matches describe planning outcomes. Neither counts successfully published records. |
 | `#local-activity`, `#local-result`, `#activity-ID`, `#scca-about` | Full picker target, legacy summary, result row and support band. Preserve the separate meeting anchor `#agenda-ID`. |
 
 ### Controlled language for handoffs
 
-Use **assign tags**, **publish and approve item**, **mark meeting**, **activate meeting**, **credit partner**, **flag for homepage review** and **select regional lead** as separate verbs. Never use “approve everything” or “make live” as an acceptance criterion. Say **staff review time** for private follow-up, **public cutoff** for a verified participation method and **last active day** for the current inclusive date.
+Use **Create Tag**, **Publish**, **Show in Hubs**, **mark meeting**, **activate meeting**, **credit partner**, **Review Flag**, and **Homepage Lead** as separate terms (matching [00-canonical-baseline.md](00-canonical-baseline.md) §2). Never use “approve” as a catch-all or “make live” as an acceptance criterion. Say **staff review time** for private follow-up, **public cutoff** for a verified participation method and **last active day** for the current inclusive date.
 
 | Future vocabulary only | Definition owner | Existing value to preserve |
 | --- | --- | --- |

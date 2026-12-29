@@ -4,6 +4,7 @@ add_action('after_setup_theme',function(){
     foreach(['title-tag','post-thumbnails','responsive-embeds','wp-block-styles','align-wide','custom-logo','automatic-feed-links'] as $support)add_theme_support($support);
     register_nav_menu('primary','Primary navigation');
 });
+add_filter('get_the_archive_title_prefix','__return_empty_string');
 add_action('wp_enqueue_scripts',function(){
     wp_enqueue_style('scca-action',get_stylesheet_uri(),[],wp_get_theme()->get('Version'));
     wp_enqueue_style("scca-hybrid",get_theme_file_uri("hybrid.css"),["scca-action"],wp_get_theme()->get("Version"));
@@ -60,14 +61,17 @@ function sca_directory(){
     }
 }
 function sca_preview_content(){
+    if (!function_exists('wp_get_environment_type') || !function_exists('scca_placeholder') || !scca_placeholder()) return false;
+    $home=strtolower((string)wp_parse_url(home_url('/'),PHP_URL_HOST));
+    $site=strtolower((string)wp_parse_url(site_url('/'),PHP_URL_HOST));
+    if ($home==='' || $home!==$site || preg_match('/(?:^|\.)scconservationaction\.org\.?$/D',$home)) return false;
+    $test_environment=in_array(wp_get_environment_type(),['local','development','staging'],true);
     $marker=__DIR__.'/staging-preview.php';
     if(is_file($marker)){
         $host=require $marker;
-        return $host && $host===wp_parse_url(home_url('/'),PHP_URL_HOST);
+        return $host===$home && ($test_environment || (function_exists('scca_desk_demo_allowed') && scca_desk_demo_allowed()));
     }
-    return function_exists('wp_get_environment_type') &&
-        in_array(wp_get_environment_type(),['local','development','staging'],true) &&
-        function_exists('scca_placeholder') && scca_placeholder();
+    return $test_environment;
 }
 function sca_lorem(){
     if(sca_preview_content()) echo '<p class="placeholder"><small>Placeholder</small> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>';
@@ -76,15 +80,6 @@ function sca_slot($key,$fallback=''){
     $id=scca_config()['slots'][$key]??0;
     if(scca_eligible($id))return get_post($id);
     return $fallback?(scca_records($fallback,1)[0]??null):null;
-}
-function sca_cta($r,$class='more'){
-    $cta=scca_destination($r->ID);
-    $url=$cta?$cta[0]:get_permalink($r);
-    printf('<a class="%s" href="%s">%s →</a>',esc_attr($class),esc_url($url),esc_html($cta?$cta[1]:sca_label('more')));
-}
-function sca_copy($r){
-    if(!$r || !sca_summary($r)){sca_lorem();return;}
-    echo '<p>'.esc_html(sca_summary($r)).'</p>';
 }
 add_filter('the_content',function($content){
     if(is_singular() && in_the_loop() && is_main_query() && !post_password_required() && trim(get_post_field('post_content',get_the_ID()))===''){
@@ -134,18 +129,14 @@ add_action('wp',function(){
 
 function sca_local_page_url($path){
     $page=get_page_by_path($path);
-    return $page && $page->post_status==='publish' && !$page->post_password ? get_permalink($page) : '';
+    return $page && $page->post_status==='publish' && !$page->post_password
+        && (!function_exists('scca_test_only') || !scca_test_only($page->ID)) ? get_permalink($page) : '';
 }
-
-// The legacy widget lists an entire calendar week, including elapsed days.
-function sca_week_context($markup,$today){
-    preg_match_all('~\b(\d{1,2})/(\d{1,2})/(\d{4})\b~',wp_strip_all_tags($markup),$dates,PREG_SET_ORDER);
-    if(!$dates)return 'Weekly calendar';
-    foreach($dates as $parts){
-        if(!checkdate((int)$parts[1],(int)$parts[2],(int)$parts[3]) ||
-            sprintf('%04d-%02d-%02d',$parts[3],$parts[1],$parts[2]) >= $today)return 'This week';
-    }
-    return 'Earlier this week';
+function sca_has_photo($id){
+    $thumb=get_post_thumbnail_id($id);
+    if(!$thumb) return false;
+    $file=get_attached_file($thumb);
+    return $file && is_file($file);
 }
 
 if(is_admin() && sca_preview_content() && is_file(__DIR__.'/visitor-preview.php')){

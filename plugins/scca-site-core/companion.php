@@ -53,6 +53,7 @@ function scca_mtw_check($v,$rule,$path) {
 
 function scca_mtw_parse($raw) {
     scca_mtw_require(is_string($raw) && strlen($raw)<=1048576,'Use a JSON file of at most 1 MiB.');
+    if (substr($raw,0,3)==="\xEF\xBB\xBF") $raw=substr($raw,3);
     $obj=json_decode($raw,false,24);
     scca_mtw_require(json_last_error()===JSON_ERROR_NONE,'Cannot read JSON. '.json_last_error_msg());
     $schema=json_decode(file_get_contents(__DIR__.'/companion.schema.json'),true);

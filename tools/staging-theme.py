@@ -2,7 +2,7 @@
 from pathlib import Path
 import re,sys,zipfile
 host,out=sys.argv[1:]
-if not re.fullmatch('[a-z0-9.-]+',host) or host.endswith('scconservationaction.org'):
+if not re.fullmatch('[a-z0-9.-]+',host) or host.rstrip('.').endswith('scconservationaction.org'):
     raise SystemExit('Supply a staging hostname only')
 root=Path(__file__).resolve().parents[1]/'theme/scca-action'
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:

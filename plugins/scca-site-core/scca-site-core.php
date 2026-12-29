@@ -51,8 +51,12 @@ function scca_open($id) {
     if (get_post_type($id)==='scca_meeting' && !in_array(get_post_meta($id,'_scca_org_status',true),['','scheduled'],true)) return false;
     $today=scca_clock()->format('Y-m-d');
     $date=scca_info($id,'date');
-    if (in_array(get_post_type($id),['scca_meeting','scca_event'],true) && (!scca_valid_date($date) || $date<$today)) return false;
     $end=scca_info($id,'end');
+    if (get_post_type($id)==='scca_meeting' && (!scca_valid_date($date) || $date<$today)) return false;
+    if (get_post_type($id)==='scca_event') {
+        $last=scca_valid_date($end) && $end>=$date?$end:$date;
+        if (!scca_valid_date($date) || $last<$today) return false;
+    }
     if (get_post_type($id)==='scca_action') {
         if (!scca_valid_date($end) || !scca_link(scca_info($id,'url'))) return false;
         $bound=(int)scca_info($id,'requires_meeting');
@@ -63,20 +67,16 @@ function scca_open($id) {
 }
 function scca_records($type,$limit=0) {
     $q=['post_type'=>$type,'post_status'=>'publish','has_password'=>false,'posts_per_page'=>-1,'no_found_rows'=>true];
-    if(in_array($type,['scca_meeting','scca_event'],true)){
+    if($type==='scca_meeting'){
         $q+=['meta_key'=>'_scca_date','meta_value'=>scca_clock()->format('Y-m-d'),'meta_compare'=>'>=','orderby'=>'meta_value','order'=>'ASC'];
     }
     $rows=array_values(array_filter(get_posts($q),function($r){return scca_open($r->ID);}));
-    if(isset($q['meta_key'])) usort($rows,function($a,$b){
+    if(in_array($type,['scca_meeting','scca_event'],true)) usort($rows,function($a,$b){
         $first=scca_info($a->ID,'date').scca_sort_time($a->ID);
         $second=scca_info($b->ID,'date').scca_sort_time($b->ID);
         return strcmp($first,$second);
     });
     return $limit?array_slice($rows,0,$limit):$rows;
-}
-function scca_week(){
-    $end=scca_clock()->modify('sunday this week')->format('Y-m-d');
-    return array_filter(scca_records('scca_meeting'),function($r) use ($end){return scca_info($r->ID,'watch') && scca_info($r->ID,'date')<=$end;});
 }
 function scca_fields($type) {
     $f=[];
@@ -113,6 +113,9 @@ add_action('add_meta_boxes',function(){
     if(!current_user_can('edit_others_posts')) return;
     add_meta_box('scca-details','SCCA · Organizing details',function($post){
         wp_nonce_field('scca_record_'.$post->ID,'scca_token');
+        $snap=[];
+        foreach(scca_fields($post->post_type) as $key=>$unused) $snap[$key]=scca_info($post->ID,$key);
+        echo '<input type="hidden" name="scca_details_version" value="'.esc_attr(wp_hash(serialize($snap))).'">';
         foreach(scca_fields($post->post_type) as $key=>[$kind,$title]){
             $name='scca_values['.$key.']';
             $v=scca_info($post->ID,$key);
@@ -125,9 +128,17 @@ add_action('add_meta_boxes',function(){
     },array_keys(scca_types()),'normal','high');
 });
 add_action('save_post',function($id,$post){
-    if(!isset(scca_types()[$post->post_type],$_POST['scca_token'],$_POST['scca_values']) ||
-       wp_is_post_autosave($id) || !current_user_can('edit_others_posts') || !current_user_can('edit_post',$id) ||
+    if(!isset(scca_types()[$post->post_type],$_POST['scca_token'],$_POST['scca_values']) || !is_array($_POST['scca_values']) ||
+       wp_is_post_autosave($id) || wp_is_post_revision($id) || !current_user_can('edit_others_posts') || !current_user_can('edit_post',$id) ||
        !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['scca_token'])),'scca_record_'.$id)) return;
+    if (isset($_POST['scca_details_version'])) {
+        $snap=[];
+        foreach(scca_fields($post->post_type) as $key=>$unused) $snap[$key]=scca_info($id,$key);
+        if (!is_string($_POST['scca_details_version']) || !hash_equals(wp_hash(serialize($snap)),$_POST['scca_details_version'])) {
+            set_transient('scca_org_error_'.get_current_user_id().'_'.$id,__('Another editor changed the organizing details. Reload before retrying.','scca-site-core'),120);
+            return;
+        }
+    }
     $data=wp_unslash($_POST['scca_values']);
     foreach(scca_fields($post->post_type) as $key=>[$kind]){
         $v=isset($data[$key]) && is_string($data[$key])?trim($data[$key]):'';
@@ -155,4 +166,7 @@ require_once __DIR__.'/activity.php';
 require_once __DIR__.'/desk-actions.php';
 require_once __DIR__.'/desk.php';
 
+require_once __DIR__.'/publication.php';
 require_once __DIR__.'/selection.php';
+require_once __DIR__.'/campaigns.php';
+require_once __DIR__.'/coalitions.php';

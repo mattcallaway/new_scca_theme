@@ -11,7 +11,9 @@ function scca_desk_date($id) {
     $date=scca_info($id,'date');
     if (!scca_valid_date($date)) return 'Date needed';
     $time=scca_info($id,'time');
-    return date_create_immutable($date)->format('D, M j, Y').(preg_match('/^\d\d:\d\d$/D',$time)?' · '.gmdate('g:i a',strtotime($time.' UTC')):'');
+    $label=date_create_immutable($date)->format('D, M j, Y');
+    if ($time==='00:00' && !scca_info($id,'midnight_verified')) return $label.' · Time to be confirmed';
+    return $label.(preg_match('/^\d\d:\d\d$/D',$time)?' · '.gmdate('g:i a',strtotime($time.' UTC')):'');
 }
 function scca_desk_state($m) {
     $id=$m->ID;
@@ -89,8 +91,8 @@ function scca_desk_review($op,$ids) {
 
 function scca_center() {
     if (!current_user_can('edit_others_posts')) wp_die('Editor access required.');
-    $tabs=['meetings'=>'Meetings','preview'=>'Public preview','homepage'=>'Homepage','content'=>'Add & edit content'];
-    if (current_user_can('manage_options')) $tabs['setup']='Staging setup';
+    $tabs=['meetings'=>'Meetings','preview'=>'Public preview','homepage'=>'Homepage','campaigns'=>'Campaigns','coalitions'=>'Coalitions','content'=>'Add & edit content'];
+    if (function_exists('scca_import_panel') && current_user_can('manage_options') && scca_desk_demo_allowed()) $tabs['setup']='Staging setup';
     $tab=sanitize_key($_GET['tab']??'meetings');
     if (!isset($tabs[$tab])) $tab='meetings';
     ?>
@@ -106,6 +108,8 @@ function scca_center() {
     if (isset($_GET['changed'])) echo '<p role="status" class="desk-success">'.absint($_GET['changed']).' records updated. '. '<a href="'.esc_url(home_url('/')).'">Check public site ↗</a></p>';
     if ($tab==='preview') scca_preview_scope();
     elseif ($tab==='homepage') scca_home_settings();
+    elseif ($tab==='campaigns' && function_exists('scca_campaigns_settings')) scca_campaigns_settings();
+    elseif ($tab==='coalitions' && function_exists('scca_coalitions_settings')) scca_coalitions_settings();
     elseif ($tab==='setup') { echo '<p>Starter content for test sites only. Use Import weekly JSON for meetings.</p>';scca_import_panel(); }
     elseif ($tab==='content') {
         echo '<section><h2>Content library</h2>';
@@ -129,7 +133,7 @@ function scca_desk_list() {
     foreach ($meetings as $id=>$m) {
         $date=scca_info($id,'date');
         $past=$date && $date<$today;
-        $dates[$id]=($past?'1':'0').$date.(scca_info($id,'time')?:'99');
+        $dates[$id]=($past?'1':'0').$date.scca_sort_time($id);
         $sets['all'][]=$id;
         if ($past) $sets['past'][]=$id;
         elseif (scca_open($id)) {
