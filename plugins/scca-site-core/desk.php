@@ -229,7 +229,7 @@ function scca_desk_list() {
 
 add_action('admin_enqueue_scripts',function(){
     $screen=get_current_screen();
-    if (!$screen || ($screen->id!=='toplevel_page_scca' && $screen->id!=='edit-scca_meeting')) return;
+    if (!$screen || !in_array($screen->id,['toplevel_page_scca','edit-scca_meeting','scca_page_scca-weekly','edit-scca_placement','scca_page_scca-hubs'],true)) return;
     wp_enqueue_style('scca-desk',plugins_url('desk.css',__FILE__),[],'0.4.0-alpha.1');
     wp_enqueue_script('scca-desk',plugins_url('desk.js',__FILE__),[],'0.4.0-alpha.1',true);
 });
