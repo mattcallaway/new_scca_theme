@@ -33,8 +33,8 @@ if (current_user_can('manage_options') && !function_exists('scca_scope')) echo '
 if (function_exists('scca_scope')) sca_public_home(sca_hub_selection(),$lead,$news,$action,$org,$history,$archive);
 else {
     echo '<div class="wrap reading"><h1>'.esc_html(get_bloginfo('name')).'</h1>';
-    if ($lead) sca_row($lead);
-    foreach ($news as $story) sca_row($story);
+    if ($lead) sca_row($lead,'h2');
+    foreach ($news as $story) sca_row($story,'h2');
     echo '</div>';
 }
 get_footer();

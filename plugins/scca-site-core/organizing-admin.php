@@ -140,7 +140,7 @@ add_action('manage_scca_placement_posts_custom_column',function($col,$id){
         echo esc_html($slots[$d['slot']??'']??'—');
     } elseif ($col==='scca_pl_window') {
         $parts=[];
-        if (!empty($d['start']) || !empty($d['end'])) $parts[]=($d['start']?:'Now').' → '.($d['end']?:'Open');
+        if (!empty($d['start']) || !empty($d['end'])) $parts[]=(!empty($d['start'])?$d['start']:'Now').' → '.(!empty($d['end'])?$d['end']:'Open');
         if (!empty($d['review'])) $parts[]='Review by '.$d['review'];
         echo esc_html($parts?implode(' · ',$parts):'—');
     } elseif ($col==='scca_pl_areas') {

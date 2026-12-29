@@ -47,8 +47,10 @@ $scope=$bundle['scope'];
                 <h2><a href="<?php echo esc_url(get_permalink($pid)); ?>"><?php echo esc_html($p->post_title); ?></a></h2>
                 <?php
                 $body=trim((string)$p->post_content);
-                if ($body!=='') echo '<div class="campaign-text">'.(function_exists('do_blocks')?do_blocks(wpautop(wp_kses_post($body))):wpautop(wp_kses_post($body))).'</div>';
-                elseif ($summary=sca_summary($p)) echo '<p>'.esc_html($summary).'</p>';
+                if ($body!=='') {
+                    $rendered=(function_exists('has_blocks') && has_blocks($body) && function_exists('do_blocks'))?do_blocks($body):wpautop($body);
+                    echo '<div class="campaign-text">'.wp_kses_post($rendered).'</div>';
+                } elseif ($summary=sca_summary($p)) echo '<p>'.esc_html($summary).'</p>';
                 ?>
             </div>
             <?php if ($has_img): ?>
@@ -67,7 +69,8 @@ $scope=$bundle['scope'];
                 <?php foreach (array_slice($mod['actions'],0,4) as $row):
                     $cta=scca_destination($row['id'],$scope);
                     $dest=$cta?$cta[0]:scca_public_link($row['id'],$scope);
-                    $end_dt=date_create_immutable(scca_info($row['id'],'end'));
+                    $end_str=scca_info($row['id'],'end');
+                    $end_dt=$end_str!==''?date_create_immutable($end_str):false;
                 ?>
                     <li>
                         <a href="<?php echo esc_url($dest); ?>"><strong><?php echo esc_html($row['title']); ?></strong></a>
@@ -85,7 +88,7 @@ $scope=$bundle['scope'];
                 <?php foreach (array_slice($mod['items'],0,5) as $row):
                     $target=$row['parent']?:$row['id'];
                     $anchor=$row['parent']?$row['id']:0;
-                    $dt=date_create_immutable($row['date']);
+                    $dt=!empty($row['date'])?date_create_immutable($row['date']):false;
                 ?>
                     <li>
                         <?php if ($dt) echo '<span class="campaign-meta">'.esc_html($dt->format('M j')).' · </span>'; ?>
@@ -102,7 +105,7 @@ $scope=$bundle['scope'];
                 <h3>Upcoming events</h3>
                 <ul>
                 <?php foreach (array_slice($mod['events'],0,4) as $row):
-                    $dt=date_create_immutable($row['date']);
+                    $dt=!empty($row['date'])?date_create_immutable($row['date']):false;
                 ?>
                     <li>
                         <?php if ($dt) echo '<span class="campaign-meta">'.esc_html($dt->format('M j, Y')).' · </span>'; ?>
@@ -118,7 +121,7 @@ $scope=$bundle['scope'];
                 <h3>Related articles &amp; updates</h3>
                 <ul>
                 <?php foreach (array_slice($mod['articles'],0,4) as $row):
-                    $dt=date_create_immutable($row['date']);
+                    $dt=!empty($row['date'])?date_create_immutable($row['date']):false;
                 ?>
                     <li>
                         <?php if ($dt) echo '<span class="campaign-meta">'.esc_html($dt->format('M j, Y')).' · </span>'; ?>

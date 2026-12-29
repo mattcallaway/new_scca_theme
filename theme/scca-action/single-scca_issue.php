@@ -8,6 +8,7 @@ $id=get_the_ID();
 if (function_exists('scca_test_only') && scca_test_only($id)) continue;
 $open=scca_open($id);
 $data=scca_campaign_module($id);
+if (!$data) continue;
 $mod=$data['module'];
 $scope=$data['scope'];
 $layout=$mod['layout'];
@@ -44,7 +45,8 @@ $campaigns_url=sca_route('Campaigns','campaigns')?:get_post_type_archive_link('s
             if (!$open || scca_info($id,'sample')) {
                 echo wpautop(function_exists('scca_closed_text')?scca_closed_text($raw):esc_html(wp_strip_all_tags($raw)));
             } elseif ($raw!=='') {
-                echo '<div class="campaign-text">'.(function_exists('do_blocks')?do_blocks(wpautop(wp_kses_post($raw))):wpautop(wp_kses_post($raw))).'</div>';
+                $rendered=(function_exists('has_blocks') && has_blocks($raw) && function_exists('do_blocks'))?do_blocks($raw):wpautop($raw);
+                echo '<div class="campaign-text">'.wp_kses_post($rendered).'</div>';
             } elseif ($summary=sca_summary(get_post($id))) {
                 echo '<p>'.esc_html($summary).'</p>';
             }
@@ -76,7 +78,8 @@ $campaigns_url=sca_route('Campaigns','campaigns')?:get_post_type_archive_link('s
                     $cta=scca_destination($row['id'],$scope);
                     $dest=$cta?$cta[0]:scca_public_link($row['id'],$scope);
                     $cta_label=$cta?$cta[1]:'Take action';
-                    $end_dt=date_create_immutable(scca_info($row['id'],'end'));
+                    $end_str=scca_info($row['id'],'end');
+                    $end_dt=$end_str!==''?date_create_immutable($end_str):false;
                 ?>
                     <article>
                         <h3><a href="<?php echo esc_url(scca_public_link($row['id'],$scope)); ?>"><?php echo esc_html($row['title']); ?></a></h3>
@@ -94,7 +97,7 @@ $campaigns_url=sca_route('Campaigns','campaigns')?:get_post_type_archive_link('s
                 <?php foreach ($cap($mod['items'],'items') as $row):
                     $target=$row['parent']?:$row['id'];
                     $anchor=$row['parent']?$row['id']:0;
-                    $dt=date_create_immutable($row['date']);
+                    $dt=!empty($row['date'])?date_create_immutable($row['date']):false;
                 ?>
                     <article>
                         <?php if ($dt): ?><time><?php echo esc_html($dt->format('D, M j, Y')); ?><?php if (!empty($row['body'])) echo ' · '.esc_html($row['body']); ?></time><?php endif; ?>
@@ -109,7 +112,7 @@ $campaigns_url=sca_route('Campaigns','campaigns')?:get_post_type_archive_link('s
                 <h2>Upcoming events</h2>
                 <div>
                 <?php foreach ($cap($mod['events'],'events') as $row):
-                    $dt=date_create_immutable($row['date']);
+                    $dt=!empty($row['date'])?date_create_immutable($row['date']):false;
                 ?>
                     <article>
                         <?php if ($dt): ?><time><?php echo esc_html($dt->format('D, M j, Y')); ?></time><?php endif; ?>
@@ -144,7 +147,7 @@ $campaigns_url=sca_route('Campaigns','campaigns')?:get_post_type_archive_link('s
                 <h2>Related articles &amp; updates</h2>
                 <div>
                 <?php foreach ($cap($mod['articles'],'articles') as $row):
-                    $dt=date_create_immutable($row['date']);
+                    $dt=!empty($row['date'])?date_create_immutable($row['date']):false;
                 ?>
                     <article>
                         <?php if ($dt): ?><time><?php echo esc_html($dt->format('F j, Y')); ?></time><?php endif; ?>

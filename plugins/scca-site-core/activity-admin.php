@@ -65,7 +65,7 @@ function scca_hub_admin() {
             echo '<details><summary>Review public text</summary><p>'.esc_html($f['summary']??'').'</p><p>'.esc_html($f['why']??'').'</p><p>'.esc_html($f['source']??'').'</p></details></section>';
         }
         echo '<button class="button button-primary" name="decision" value="include">Include selected in hubs</button> <button class="button" name="decision" value="remove">Remove selected from hubs</button></form>';
-        echo wp_kses_post(paginate_links(['base'=>admin_url('admin.php?page=scca-hubs&hub_page=%#%'),'format'=>'','current'=>$page,'total'=>$q->max_num_pages]));
+        echo wp_kses_post((string)paginate_links(['base'=>admin_url('admin.php?page=scca-hubs&hub_page=%#%'),'format'=>'','current'=>$page,'total'=>$q->max_num_pages]));
     }
     echo '</div>';
 }

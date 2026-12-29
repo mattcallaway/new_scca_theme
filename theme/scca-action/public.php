@@ -12,7 +12,7 @@ function sca_routes(){
     $routes=[];
     $location=get_nav_menu_locations()['primary']??0;
     foreach ($location?(wp_get_nav_menu_items($location)?:[]):[] as $entry) {
-        if ($entry->type==='post_type' && !scca_eligible($entry->object_id)) continue;
+        if ($entry->type==='post_type' && function_exists('scca_eligible') && !scca_eligible($entry->object_id)) continue;
         if (!$entry->url || $entry->url==='#') continue;
         $title=wp_strip_all_tags($entry->title);
         $routes[$title]=$entry->url;
@@ -38,9 +38,13 @@ function sca_task_nav(){
             'SCCA meeting archive'=>get_post_type_archive_link('scca_meeting'),
             'Find by place'=>$home.'#local-finder']],
         'Issues'=>[scca_activity_url(),['Issue background'=>get_post_type_archive_link('scca_issue')]],
-        'Campaigns'=>[sca_route('Campaigns','campaigns')?:get_post_type_archive_link('scca_issue'),function_exists('scca_campaigns_data')?(function(){
+        'Campaigns'=>[sca_route('Campaigns','campaigns')?:get_post_type_archive_link('scca_issue'),function_exists('scca_campaigns_config')?(function(){
             $sub=[];
-            foreach (scca_campaigns_data()['modules'] as $mod) $sub[$mod['post']->post_title]=get_permalink($mod['post']->ID);
+            $cfg=scca_campaigns_config();
+            $ids=$cfg['featured']?:array_map(function($p){return $p->ID;},scca_records('scca_issue'));
+            foreach ($ids as $cid) {
+                if (get_post_type($cid)==='scca_issue' && scca_open($cid)) $sub[get_the_title($cid)]=get_permalink($cid);
+            }
             return $sub;
         })():[]],
         'Get Involved'=>[sca_route('Get Involved','get-involved')?:get_post_type_archive_link('scca_event'),[
@@ -86,7 +90,7 @@ function sca_public_home($s,$lead,$news,$action,$org,$history,$archive){
     if ($local) {
         $lead=$org=$action=$history=null;
         $featured=$alert??$s['upcoming'][0]??$s['recent'][0]??null;
-        $news=array_map('get_post',array_keys($types['post']??[]));
+        $news=array_filter(array_map('get_post',array_keys($types['post']??[])));
     } else {
         if (!$action && $alert) $action=get_post($alert['id']);
         if (!$action) $action=scca_records('scca_action',1)[0]??null;
@@ -111,9 +115,9 @@ function sca_public_home($s,$lead,$news,$action,$org,$history,$archive){
         && scca_info($chosen,'date')>=scca_clock()->format('Y-m-d') && in_array(scca_info($chosen,'org_status'),['changed','cancelled'],true)) {
         echo '<aside class="priority"><strong>Meeting '.esc_html(scca_info($chosen,'org_status')).'</strong> ';
         sca_link_to(get_permalink($chosen),get_the_title($chosen).' →');echo '</aside>';
-    } elseif ($action && $action->ID!==$id && $action->post_type==='scca_action' && scca_info($action->ID,'end')<=scca_clock()->modify('+7 days')->format('Y-m-d')) {
+    } elseif ($action && $action->ID!==$id && $action->post_type==='scca_action' && ($act_end=scca_info($action->ID,'end'))!=='' && $act_end<=scca_clock()->modify('+7 days')->format('Y-m-d')) {
         $used[$action->ID]=true;
-        $end_dt=date_create_immutable(scca_info($action->ID,'end'));
+        $end_dt=date_create_immutable($act_end);
         echo '<aside class="priority"><strong>Take action'.($end_dt?' · through '.esc_html($end_dt->format('M j, Y')):'').'</strong> ';
         sca_link_to(get_permalink($action),$action->post_title.' →');echo '</aside>';
     }
@@ -152,7 +156,7 @@ function sca_public_home($s,$lead,$news,$action,$org,$history,$archive){
                 if (!isset($used[$candidate['parent']?:$candidate['id']])) { $r=$candidate; break; }
             }
             if (!$r) continue;
-            $r_dt=date_create_immutable($r['date']);
+            $r_dt=!empty($r['date'])?date_create_immutable($r['date']):false;
             echo '<p class="finder-note">'.($i?'Recent':'Coming up').($r_dt?' · '.esc_html($r_dt->format('M j, Y')):'').'<br>';
             sca_link_to(scca_public_link($r['parent']?:$r['id'],$s,$r['parent']?$r['id']:0),$r['title']);echo '</p>';
         }
@@ -170,7 +174,7 @@ function sca_public_home($s,$lead,$news,$action,$org,$history,$archive){
     foreach ($order as $kind) {
         $type='scca_'.$kind;
         if ($local) {
-            $rows=$kind==='partner'?$s['partners']:array_map('get_post',array_keys($types[$type]??[]));
+            $rows=$kind==='partner'?$s['partners']:array_filter(array_map('get_post',array_keys($types[$type]??[])));
         } else {
             $rows=scca_records($type);
             if ($kind==='issue' && function_exists('scca_campaigns_config')) {
@@ -185,7 +189,7 @@ function sca_public_home($s,$lead,$news,$action,$org,$history,$archive){
         }
         $list=[];
         foreach ($rows as $p) {
-            if (isset($used[$p->ID]) || !scca_eligible($p->ID)) continue;
+            if (!$p || isset($used[$p->ID]) || !scca_eligible($p->ID)) continue;
             $list[]=$p;$used[$p->ID]=true;
             if (count($list)===3) break;
         }
@@ -245,7 +249,8 @@ function sca_decision_list($s,$preview,$priority){
     }
     foreach ($ids as $id) {
         $group=$s['groups'][$id];
-        $when=date_create_immutable(scca_info($id,'date'));
+        $d_str=scca_info($id,'date');
+        $when=$d_str!==''?date_create_immutable($d_str):false;
         if (!$when) continue;
         $url=scca_public_link($id,$s);
         echo '<article class="sitting"><div class="calendar-day">'.esc_html($when->format('M')).'<b>'.esc_html($when->format('j')).'</b></div><div>';

@@ -45,7 +45,7 @@ if (is_singular('post') && !post_password_required() && function_exists('scca_re
     if(!scca_open(get_the_ID())) {
         echo '<article class="entry"><strong>'.esc_html(scca_info(get_the_ID(),'org_status')==='cancelled'?'Meeting cancelled':'Inactive or past').'</strong>';
         echo '<h2><a href="'.esc_url(get_permalink()).'">'.esc_html(get_the_title()).'</a></h2>'.esc_html(scca_when(get_the_ID())).'</article>';
-    } else sca_row(get_post());
+    } else sca_row(get_post(),'h2');
 }else{ ?><article class="entry"><?php if(get_post_type()==='post') echo '<time>'.esc_html(get_the_date('F j, Y')).'</time>'; ?><h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2><?php the_excerpt(); ?></article><?php }}
 if(!is_singular())the_posts_pagination(); ?>
 </div><?php get_footer(); ?>

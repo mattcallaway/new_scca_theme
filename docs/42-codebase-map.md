@@ -2,9 +2,9 @@
 
 **Canonical baseline:** [00-canonical-baseline.md](00-canonical-baseline.md) · **Phase 2.5 feature work is deferred until after production cutover.** [Stabilization handoff and seven required gates](47-phase-2-5-handoff.md) · [Complete 28-finding record](../HANDOFF.md#full-audit-record-for-the-next-maintainer) · [Integration contracts](48-integration-contracts.md) · [Independent assessment](49-independent-assessment.md).
 
-**Second-pass checks.** Recovery inventory and URL checks, current clean ZIP parity, staging packaging and all four JavaScript syntax checks passed. PHP CLI, a disposable WordPress runtime and browser fixtures were unavailable for this review. No restored database, deployed cache or external snippet inventory was tested. Record the next run in 47.
+**Verification status (Dec 29, 2026 on merged `main`):** All **9/9 PHP test suites** (`check-home`, `check-g1-publication`, `check-g1-visibility`, `check-organizing`, `check-activity`, `check-desk`, `check-connected`, `check-companion`, `check-g2-rehearsal`), the **G5 100/1k/10k benchmark** (`check-g5-benchmark.php`), `php -l` (`40/40`), `tools/package.py` + `check-release.py`, `check-staging.py`, `check-recovery.py`, `check-mtw-extract.py`, and `node --check` (`4/4`) all **PASS** on disposable WordPress `7.2` + PHP `8.3.38` SQLite, plus live staging smoke verification on `gomadr.com`. See [47-phase-2-5-handoff.md](47-phase-2-5-handoff.md) for the complete scorecard.
 
-**Read first for changes to the site.** December 28, 2026 · [source snapshot 8989369](https://github.com/mattcallaway/new_scca_theme/tree/8989369ecdc565b110968f7f93d089870b5a1ea3) · paired 0.4.0-alpha.1 · Weekly JSON 0.1.0-draft. The reviewed source is now on main at f86c301. Confirm installed versions and content separately.
+**Read first for changes to the site.** December 29, 2026 · merged `main` (`0.4.0-alpha.1` pair · Weekly JSON `0.1.0-draft`). Confirm installed versions and content separately on `gomadr.com` and production.
 
 | Question | Authority |
 | --- | --- |
@@ -62,7 +62,8 @@ flowchart TD
 | Homepage | [front-page.php](../theme/scca-action/front-page.php), [public.php](../theme/scca-action/public.php) | Resolves lead and fallbacks, routes full hub requests and renders connected sections. Without slot support falls back to index. Test partial version combinations separately. |
 | Discovery | [theme activity.php](../theme/scca-action/activity.php), [activity.js](../theme/scca-action/activity.js) | Filter forms, links, result previews, paging and full results. Preserve shareable GET URLs and keyboard access with scripts disabled. |
 | Other pages | [index.php](../theme/scca-action/index.php), [display.php](../plugins/scca-site-core/display.php) | Loop, single views, archive navigation and related content. Test direct permalinks separately from homepage suppression. |
-| Shared presentation | [functions.php](../theme/scca-action/functions.php), [header](../theme/scca-action/header.php), [menu](../theme/scca-action/menu.js), [footer](../theme/scca-action/footer.php), [footer content](../theme/scca-action/footer-content.php), [404](../theme/scca-action/404.php) | Assets, labels, navigation, fallback links and error recovery. Check theme.json, style.css, hybrid.css, activity.css and public.css together. Desk styles and interaction belong to Core. |
+| Shared presentation | [functions.php](../theme/scca-action/functions.php), [header](../theme/scca-action/header.php), [menu](../theme/scca-action/menu.js), [footer](../theme/scca-action/footer.php), [footer content](../theme/scca-action/footer-content.php), [404](../theme/scca-action/404.php) | Assets, labels, navigation, fallback links and error recovery. Check `theme.json`, `style.css`, `hybrid.css`, `activity.css` and `public.css` together. Desk styles and interaction ([desk.css](../plugins/scca-site-core/desk.css), [desk.js](../plugins/scca-site-core/desk.js)) and schema ([companion.schema.json](../plugins/scca-site-core/companion.schema.json)) belong to Core. |
+| Weekly JSON extractor | [mtw-extract.py](../tools/mtw-extract.py) | Zero-dependency Python 3 local HTML-to-JSON extractor, `MTWBuilder`, EveryAction pre-send stripper (`--strip-email`), and 1:1 `companion.schema.json` + `companion.php` validator. |
 
 ## Verification routes
 
@@ -70,8 +71,10 @@ Use a disposable WordPress installation for mutation checks. Read setup requirem
 
 | Change | Evidence to collect |
 | --- | --- |
-| Content model or import | [Organizing](../tests/check-organizing.php), [companion](../tests/check-companion.php). Repeat the same upload, edit a draft, retry undo, verify IDs and the batch log. |
+| Content model or import | [Organizing](../tests/check-organizing.php), [companion](../tests/check-companion.php), [G2 rehearsal](../tests/check-g2-rehearsal.php), [extractor](../tests/check-mtw-extract.py). Repeat the same upload, edit a draft, retry undo, verify IDs and the batch log. |
+| G1 publication & visibility | [G1 publication](../tests/check-g1-publication.php), [G1 visibility](../tests/check-g1-visibility.php). Verify clean starter exclusion, host-mismatch denial, REST/oEmbed/sitemap containment, and closed-CPT text projection. |
 | Desk or eligibility | [Desk](../tests/check-desk.php), [home](../tests/check-home.php), [activity](../tests/check-activity.php). Check restricted roles, stale confirmation, withdrawal and expired records. |
+| Performance & scale | [G5 benchmark](../tests/check-g5-benchmark.php). Seed `100` / `1,000` / `10,000` agenda items and measure cold/warm p95, SQL query count, memory, and desk render time. |
 | Connected experience | [Connected PHP](../tests/check-connected.php), [browser](../tests/check-connected-browser.py). Compare preview and signed-out mobile results at a fixed Pacific time. Check links, focus, history, empty filters and cache isolation. |
 | Restored content | [Reconciliation](../tools/reconcile.py), [recovery checks](../tests/check-recovery.py). Historical snapshot counts are fixture expectations. Review builder output and links manually. |
 | Packaging | [Builder](../tools/package.py), [release check](../tests/check-release.py). Supply the current output directory. No argument checks the historical release. Confirm both headers and clean ZIP contents. |

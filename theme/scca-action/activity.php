@@ -49,15 +49,16 @@ function sca_hub_picker($s,$full=false){
     if (!$s['valid'] || $s['place'] || $s['topic']) echo '<a class="clear-scope" href="'.esc_url($full?scca_activity_url():home_url('/#local-finder')).'">Clear both filters</a>';
 }
 function sca_hub_badge($r){
-    $type=['post'=>'News','scca_item'=>'Agenda item','scca_action'=>'Action alert','scca_issue'=>'Issue background',
-        'scca_event'=>'Event','scca_meeting'=>'Meeting'][$r['kind']];
-    $date=$r['date'];
+    $map=['post'=>'News','scca_item'=>'Agenda item','scca_action'=>'Action alert','scca_issue'=>'Issue background',
+        'scca_event'=>'Event','scca_meeting'=>'Meeting'];
+    $type=$map[$r['kind']]??'Update';
+    $date=(string)($r['date']??'');
     if ($r['kind']==='scca_action') {
         $type.=' · Through';
         $date=scca_info($r['id'],'end');
-    } elseif ($r['number']!=='') $type.=' '.$r['number'];
-    $dt=new DateTimeImmutable($date,scca_clock()->getTimezone());
-    return $type.($r['kind']==='scca_action'?' ':' · ').$dt->format('M j, Y');
+    } elseif (!empty($r['number'])) $type.=' '.$r['number'];
+    $dt=$date!==''?date_create_immutable($date,scca_clock()->getTimezone()):false;
+    return $dt?$type.($r['kind']==='scca_action'?' ':' · ').$dt->format('M j, Y'):$type;
 }
 function sca_hub_row($r,$brief=false){
     $item=$r['kind']==='scca_item';

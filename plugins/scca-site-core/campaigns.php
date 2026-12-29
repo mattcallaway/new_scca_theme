@@ -91,7 +91,7 @@ add_action('add_meta_boxes_scca_issue',function($post){
         wp_nonce_field('scca_issue_links_'.$post->ID,'scca_issue_links_nonce');
         echo '<input type="hidden" name="scca_issue_links_version" value="'.esc_attr(wp_hash(serialize($links))).'">';
         echo '<p class="description">Optional HTTPS resources displayed at the bottom of this campaign section and on its campaign page. You can also arrange modules in <a href="'.esc_url(scca_desk_url(['tab'=>'campaigns','campaign'=>$post->ID])).'">Command Center → Campaigns</a>.</p>';
-        for ($i=0;$i<6;$i++) {
+        for ($i=0;$i<8;$i++) {
             $row=$links[$i]??['label'=>'','url'=>'','note'=>''];
             echo '<p style="border-top:1px solid #dcdcde;padding-top:8px">';
             printf('<label>Link %d label <input type="text" class="widefat" name="scca_issue_links[%d][label]" value="%s"></label><br>',$i+1,$i,esc_attr($row['label']));
@@ -214,6 +214,7 @@ function scca_campaigns_outcomes_index() {
     if ($index!==null) return $index;
     $index=[];
     foreach (get_posts(['post_type'=>'scca_outcome','post_status'=>'publish','has_password'=>false,'posts_per_page'=>-1,'no_found_rows'=>true]) as $out) {
+        if (scca_test_only($out->ID) || scca_info($out->ID,'sample') || scca_info($out->ID,'paused')) continue;
         $d=scca_structure_read($out->ID);
         $item_id=(int)($d['item']??0);
         if (!$item_id || empty($d['result'])) continue;
@@ -272,8 +273,9 @@ function scca_related_campaigns($post_id=0,$topic='') {
         $hit=false;
         if ($topic!=='' && isset($ctags[$topic])) $hit=true;
         if (!$hit && $post_id) {
-            if ((int)scca_info($cid,'issue')===$post_id) $hit=true;
-            elseif (in_array($post_id,array_map('absint',(array)get_post_meta($cid,'_scca_org_issues',true)),true)) $hit=true;
+            if ((int)scca_info($post_id,'issue')===$cid) $hit=true;
+            elseif (in_array($cid,array_map('absint',(array)get_post_meta($post_id,'_scca_org_issues',true)),true)) $hit=true;
+            elseif ((int)scca_info($cid,'action')===$post_id || in_array($post_id,array_map('absint',(array)get_post_meta($cid,'_scca_org_actions',true)),true)) $hit=true;
             elseif ($post_tags && array_intersect_key($post_tags,$ctags)) $hit=true;
         }
         if ($hit) $matches[]=$issue;

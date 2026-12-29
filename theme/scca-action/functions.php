@@ -31,18 +31,19 @@ function sca_title($r){
     $title=get_the_title($r);
     return esc_html(strpos($title,'[Demo] ')===0?substr($title,7):$title);
 }
-function sca_row($r){
+function sca_row($r,$tag='h3'){
     $id=$r->ID;
+    $h=in_array($tag,['h2','h3','h4'],true)?$tag:'h3';
     echo '<article class="entry">';
     if($when=scca_when($id))echo '<div class="when">'.esc_html($when).'</div>';
     if(scca_info($id,'sample'))echo '<small>Staging example</small>';
-    echo '<h3><a href="'.esc_url(get_permalink($r)).'">'.sca_title($r).'</a></h3>';
+    echo '<'.$h.'><a href="'.esc_url(get_permalink($r)).'">'.sca_title($r).'</a></'.$h.'>';
     if($item=scca_info($id,'item'))echo '<strong>'.esc_html($item).'</strong>';
     echo '<p>'.esc_html(sca_summary($r)).'</p>';
     if($why=scca_info($id,'why'))echo '<p>'.esc_html($why).'</p>';
     $issue=(int)scca_info($id,'issue');
     if($issue && $r->post_type==='scca_meeting' && scca_open($issue))echo '<a href="'.esc_url(get_permalink($issue)).'">Issue background</a> ';
-    if($url=scca_info($id,'source'))echo '<a href="'.esc_url($url).'">Official agenda</a> ';
+    if(strpos(scca_info($id,'org_source_key'),'scca-demo:')!==0 && ($url=scca_link(scca_info($id,'source'))))echo '<a href="'.esc_url($url).'">Official agenda</a> ';
     if($cta=scca_destination($id))echo '<a href="'.esc_url($cta[0]).'">'.esc_html($cta[1]).' →</a>';
     echo '</article>';
 }

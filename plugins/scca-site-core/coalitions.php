@@ -191,12 +191,20 @@ add_action('admin_post_scca_coalition_save',function(){
         'post_type'=>'scca_partner',
         'post_title'=>$name,
         'post_excerpt'=>$desc,
-        'post_content'=>$desc,
         'post_status'=>'publish',
         'menu_order'=>$order,
     ];
-    if ($id) { $args['ID']=$id; $res=wp_update_post(wp_slash($args),true); }
-    else { $res=wp_insert_post(wp_slash($args),true); }
+    if ($id) {
+        $args['ID']=$id;
+        $existing=get_post($id);
+        if (!$existing || trim($existing->post_content)==='' || trim($existing->post_content)===trim($existing->post_excerpt)) {
+            $args['post_content']=$desc;
+        }
+        $res=wp_update_post(wp_slash($args),true);
+    } else {
+        $args['post_content']=$desc;
+        $res=wp_insert_post(wp_slash($args),true);
+    }
     if (is_wp_error($res) || !$res) {
         wp_safe_redirect(scca_desk_url(['tab'=>'coalitions','err'=>'Could not save partner.'])); exit;
     }
@@ -213,7 +221,9 @@ add_action('admin_post_scca_coalition_save',function(){
     $picked_places=array_values(array_intersect(array_map('sanitize_key',(array)($_POST['places']??[])),$valid_places));
     wp_set_object_terms($pid,$picked_places,'scca_location',false);
 
-    $picked_tags=array_values(array_filter(array_map('sanitize_key',(array)($_POST['tags']??[]))));
+    $valid_tags=get_terms(['taxonomy'=>'scca_issue_tag','hide_empty'=>false,'fields'=>'slugs']);
+    if (is_wp_error($valid_tags)) $valid_tags=[];
+    $picked_tags=array_values(array_intersect(array_map('sanitize_key',(array)($_POST['tags']??[])),$valid_tags));
     wp_set_object_terms($pid,$picked_tags,'scca_issue_tag',false);
 
     wp_safe_redirect(scca_desk_url(['tab'=>'coalitions','saved'=>1])); exit;

@@ -3,8 +3,8 @@
 defined('ABSPATH') || exit;
 
 add_action('init',function(){
-    foreach (['post','scca_event','scca_meeting'] as $type) register_taxonomy_for_object_type('scca_issue_tag',$type);
-    register_taxonomy('scca_location',['post','scca_meeting','scca_event'],[
+    foreach (['post','scca_event','scca_meeting','scca_partner'] as $type) register_taxonomy_for_object_type('scca_issue_tag',$type);
+    register_taxonomy('scca_location',['post','scca_meeting','scca_event','scca_partner'],[
         'labels'=>['name'=>__('SCCA locations','scca-site-core'),'singular_name'=>__('SCCA location','scca-site-core')],
         'hierarchical'=>true,'public'=>false,'rewrite'=>false,'query_var'=>false,
         'show_ui'=>true,'show_in_rest'=>true,'show_admin_column'=>true,
@@ -81,7 +81,7 @@ function scca_activity_bust() {
     $bumped=true;
     update_option('scca_activity_ver',(string)((int)get_option('scca_activity_ver',0)+1),false);
 }
-foreach (['save_post','before_delete_post','trashed_post','untrashed_post','set_object_terms','updated_post_meta','added_post_meta','deleted_post_meta','update_option_scca_config'] as $scca_hook) {
+foreach (['save_post','before_delete_post','trashed_post','untrashed_post','set_object_terms','edited_term','delete_term','updated_post_meta','added_post_meta','deleted_post_meta','add_option_scca_config','update_option_scca_config'] as $scca_hook) {
     add_action($scca_hook,'scca_activity_bust');
 }
 
@@ -91,7 +91,7 @@ function scca_activity_data() {
     $today=scca_clock()->format('Y-m-d');
     $ver=(string)get_option('scca_activity_ver','0');
     $gen=(int)($GLOBALS['scca_act_gen']??0);
-    $staging=function_exists('scca_staging_allowed') && scca_staging_allowed()?'1':'0';
+    $staging=function_exists('scca_desk_demo_allowed') && scca_desk_demo_allowed()?'1':'0';
     $ckey='scca_act_'.md5($ver.'|'.$today.'|'.$staging);
     $lkey=$ckey.':'.$gen;
     if (isset($cache[$lkey])) return $cache[$lkey];

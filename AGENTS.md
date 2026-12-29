@@ -21,11 +21,11 @@ Key locked decisions (see [00-canonical-baseline.md](docs/00-canonical-baseline.
 6. **Branch Hygiene:** One branch per active gate/task from `main`; never stack future-phase experiments on unmerged stabilization branches.
 7. **5-Line Handoff:** Every handoff must state: (1) Goal served, (2) Any locked decision changed (`NO` unless owner-approved), (3) Verified vs. unverified checks, (4) Exact commit + `gomadr.com` installed versions, (5) Single next step.
 
-## First task · Stabilize merged main before production cutover
+## First task · Complete G6 cutover checklist on merged `main`
 
-**HOLD · 0 of 7 gates signed off on `main`.** Start with a verified private restore (G0), then prevent unintended writes and public exposure (G1), then complete G2–G6 and close P0 recovery items (preserving `main`'s approved front-page layout). Follow [00-canonical-baseline.md](docs/00-canonical-baseline.md), [47-phase-2-5-handoff.md](docs/47-phase-2-5-handoff.md), [48-integration-contracts.md](docs/48-integration-contracts.md), and [49-independent-assessment.md](docs/49-independent-assessment.md). The [full audit record](HANDOFF.md#full-audit-record-for-the-next-maintainer) covers A01–A28. All Phase 2.5 goals in documents 38–41 are **deferred until after production cutover**. This order supersedes earlier instructions below.
+**G1–G5 verified `PASS` on merged `main` (`28/28` findings dispositioned; `9/9` PHP test suites + G5 `100`/`1k`/`10k` benchmark PASS locally on WP `7.2` / PHP `8.3.38`; G0 DB restore & live smoke PASS on `gomadr.com`).** Remaining before production cutover (G6): final staging ZIP install check, `Donate`/`Join` URLs, `/canvass-hub/` disposition, production reCAPTCHA check, and PHP upgrade plan off EOL `7.4.33`. Follow [00-canonical-baseline.md](docs/00-canonical-baseline.md), [47-phase-2-5-handoff.md](docs/47-phase-2-5-handoff.md), [48-integration-contracts.md](docs/48-integration-contracts.md), and [49-independent-assessment.md](docs/49-independent-assessment.md). All Phase 2.5 goals in documents 38–41 and Phase 3/4 in [54-post-cutover-phase-3-4-blueprint.md](docs/54-post-cutover-phase-3-4-blueprint.md) remain **deferred until after production cutover**. This order supersedes earlier instructions below.
 
-[PR #1](https://github.com/mattcallaway/new_scca_theme/pull/1) merged into main at [f86c301](https://github.com/mattcallaway/new_scca_theme/commit/f86c301dd3b53b183aa88dd78f8e02d0b0940d38) (`main` is at `2ed0051`). The release pair remains 0.4.0-alpha.1 with Weekly JSON 0.1.0-draft. Merge and documentation updates do not deploy WordPress.
+The release pair remains `0.4.0-alpha.1` with Weekly JSON `0.1.0-draft`. Merge and documentation updates do not deploy WordPress.
 
 ## Required reading for every change and handoff
 
