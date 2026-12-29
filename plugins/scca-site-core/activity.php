@@ -74,17 +74,48 @@ function scca_activity_topics() {
         'climate'=>'Climate','housing'=>'Housing','land-use'=>'Land Use','trees'=>'Trees','habitat'=>'Habitat'];
 }
 
+function scca_activity_bust() {
+    static $bumped=false;
+    $GLOBALS['scca_act_gen']=($GLOBALS['scca_act_gen']??0)+1;
+    if ($bumped) return;
+    $bumped=true;
+    update_option('scca_activity_ver',(string)((int)get_option('scca_activity_ver',0)+1),false);
+}
+foreach (['save_post','before_delete_post','trashed_post','untrashed_post','set_object_terms','updated_post_meta','added_post_meta','deleted_post_meta','update_option_scca_config'] as $scca_hook) {
+    add_action($scca_hook,'scca_activity_bust');
+}
+
 // Keep dates from the occurrence rather than the time of a historical import.
 function scca_activity_data() {
-    static $cache;
-    if ($cache!==null) return $cache;
+    static $cache=[];
     $today=scca_clock()->format('Y-m-d');
+    $ver=(string)get_option('scca_activity_ver','0');
+    $gen=(int)($GLOBALS['scca_act_gen']??0);
+    $staging=function_exists('scca_staging_allowed') && scca_staging_allowed()?'1':'0';
+    $ckey='scca_act_'.md5($ver.'|'.$today.'|'.$staging);
+    $lkey=$ckey.':'.$gen;
+    if (isset($cache[$lkey])) return $cache[$lkey];
+    if ($gen===0) {
+        $stored=get_transient($ckey);
+        if (is_array($stored) && isset($stored['rows'],$stored['meetings'])) {
+            return $cache[$lkey]=$stored;
+        }
+    }
     $topics=scca_activity_topics();
-    $rows=$meetings=$covered=$children=[];
+    $rows=$meetings=$covered=$children=$m_meta=[];
     $published=['post_status'=>'publish','has_password'=>false,'posts_per_page'=>-1,'ignore_sticky_posts'=>true];
     $records=get_posts($published+['post_type'=>['scca_meeting','scca_action','scca_issue','scca_event','scca_item']]);
     foreach ($records as $p) {
-        if ($p->post_type==='scca_meeting' && scca_activity_meeting($p,$today)) $meetings[$p->ID]=$p;
+        if ($p->post_type==='scca_meeting' && scca_activity_meeting($p,$today)) {
+            $meetings[$p->ID]=$p;
+            $md=scca_info($p->ID,'date');
+            $m_meta[$p->ID]=[
+                'date'=>$md,
+                'sort'=>scca_sort_time($p->ID),
+                'places'=>scca_activity_places($p),
+                'body'=>preg_replace('/\s*·\s*'.preg_quote($md,'/').'(?=\s|$)/u','',$p->post_title),
+            ];
+        }
     }
     // Skip untagged news at query time, including the entire legacy archive before backfill.
     $posts=get_posts($published+['post_type'=>'post','tax_query'=>['relation'=>'OR',
@@ -94,39 +125,46 @@ function scca_activity_data() {
         $id=$p->ID;
         $kind=$p->post_type;
         $parent=0;
-        $date=get_post_time('Y-m-d',false,$p);
-        $sort=get_post_time('H:i:s',false,$p);
-        $number=$body=$why=$source='';
+        $date=$sort=$number=$body=$why=$source='';
         $title=$p->post_title;
-        $places=scca_activity_places($p);
         $tags=scca_activity_terms($id,'scca_issue_tag');
         $text=$p->post_excerpt?:$p->post_content;
         if ($kind==='scca_item') {
             $parent=(int)get_post_meta($id,'_scca_org_meeting',true);
             $m=$meetings[$parent]??null;
-            if (!scca_activity_item_ready($p,$m,$today)) continue;
-            $data=scca_structure_read($id);
-            $number=$data['number']??'';
-            $text=$data['summary']??'';
-            $why=$data['why']??'';
-            $source=$data['source']??'';
-            $body=preg_replace('/\s*·\s*'.preg_quote(scca_info($parent,'date'),'/').'(?=\s|$)/u','',$m->post_title);
-            $date=scca_info($parent,'date');
-            $sort=scca_sort_time($parent);
-            $places=scca_activity_places($m);
+            if (!$m || get_post_meta($id,'_scca_public_item',true)!=='1') continue;
+            $number=(string)get_post_meta($id,'_scca_org_number',true);
+            $text=(string)get_post_meta($id,'_scca_org_summary',true);
+            $why=(string)get_post_meta($id,'_scca_org_why',true);
+            $source=(string)get_post_meta($id,'_scca_org_source',true);
+            $mm=$m_meta[$parent];
+            $body=$mm['body'];
+            $date=$mm['date'];
+            $sort=$mm['sort'];
+            $places=$mm['places'];
             $children[$parent][$id]=compact('id','kind','title','date','sort','places','tags','text','why','body','number','source','parent');
         } elseif ($kind==='scca_meeting') {
             if (!isset($meetings[$id])) continue;
-            $date=scca_info($id,'date');
-            $sort=scca_sort_time($id);
+            $mm=$m_meta[$id];
+            $date=$mm['date'];
+            $sort=$mm['sort'];
+            $places=$mm['places'];
         } elseif ($kind==='scca_event') {
             $date=scca_info($id,'date');
             if (!scca_valid_date($date) || ($date>=$today && !scca_open($id))) continue;
             $sort=scca_sort_time($id);
+            $places=scca_activity_places($p);
         } elseif (in_array($kind,['scca_action','scca_issue'],true)) {
             $end=scca_info($id,'end');
             if (!scca_open($id) || ($end!=='' && !scca_valid_date($end))) continue;
             if ($kind==='scca_action' && $end==='') continue;
+            $date=get_post_time('Y-m-d',false,$p);
+            $sort=get_post_time('H:i:s',false,$p);
+            $places=scca_activity_places($p);
+        } else {
+            $date=get_post_time('Y-m-d',false,$p);
+            $sort=get_post_time('H:i:s',false,$p);
+            $places=scca_activity_places($p);
         }
         if (!$places && !$tags) continue;
         if ($parent) $covered[$parent]=true;
@@ -134,7 +172,9 @@ function scca_activity_data() {
         $rows[$id]=compact('id','kind','title','date','sort','places','tags','text','why','body','number','source','parent');
     }
     natcasesort($topics);
-    return $cache=compact('rows','topics','covered','today','children','meetings');
+    $result=compact('rows','topics','covered','today','children','meetings');
+    if ($gen===0) set_transient($ckey,$result,900);
+    return $cache[$lkey]=$result;
 }
 
 function scca_activity_selection($input,$data) {
